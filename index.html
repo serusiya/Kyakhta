@@ -1086,7 +1086,7 @@ const ODDS={
   ,chanceMeet:{name:'拜訪巧遇（07zza_chancemeet.js）：機率、好感增幅、優先挑同類的機率',p:0.1,gainMin:5,gainMax:10,sameKind:0.7}
   ,escort:{name:'陪同·朋友請你引薦官員（07zzb_escort.js）：機率、冷卻、官員官階上限與好感門檻、朋友與官員好感增減、婉拒與失約扣好感、貪欲門檻、牽連機率與旬數、風聲',p:0.2,cd:12,maxRank:3,offAff:60,friendHi:10,friendLo:5,offHiMin:2,offHiMax:3,offBad:5,offCost:1,decline:10,skip:5,greedy:65,riskP:0.25,riskMin:6,riskMax:18,riskHeat:1}
   ,kyaTrade:{name:'口外交易（07zzz_trade.js，簡易版）：表情門檻與臉色偏差、俄商一批幾旬、大小俄商人數、小俄商開自由單的機率、大俄商貨量倍數、性格係數、開價是底線的幾成（俄、蒙）、八甲單的貨值（盧布）與細茶、綢布的比例與出現機率、皮的搭配、自由單貨值與上限、蒙古人要的貨與貨值（茶帖）、座商加價、進度（每旬％、差距每 5% 的倍率、下限、大俄商較慢、蒙古較快）、好感門檻與增幅、拜訪花費（盧布、茶帖）、開局家底',
-    batchLen:4.5,bigN1:[9,10],smallN1:[4,5],bigN:3,smallN:[10,12],freeP:0.3,bigMul:2.5,pf:[0.9,1.1],openRu:[0.4,0.7],openMg:[0.4,1.0],
+    batchLen:4.5,bigN1:[9,10],smallN1:[4,5],bigN:3,smallN:[10,12],freeP:0.3,bigMul:2.5,pf:[0.8,1.3],openRu:[0.4,0.7],openMg:[0.4,1.0],
     bjV:[900,1600],fineP:0.5,fineMax:0.25,silkP:0.5,silkMax:0.2,foxBig:0.3,foxSmall:0.15,freeV:[400,900],freeCap:2,
     mgBrick:0.9,mgOthers:['cloth','silk','herb','sundry'],mgFine:0.2,mgV:[240,540],seatPrem:[1.05,1.2],   // 蒙古座商要的貨：磚茶出現機率、其他候選、細茶出現機率（拉開跨區價差與單筆貨量）
     base:28,step:0.65,floor:0.12,bigSlow:0.75,mgFast:1.8,affTrade:30,affWin:10,startMax:25,
@@ -1404,11 +1404,11 @@ const LINES={
     },
     staff:{
       look:[
-        ['「他笑得合不攏嘴，怕是喊少了。」','「掌櫃，看他眉開眼笑的，咱們還有往上加的餘地。」','「這口價他樂得直點頭，估計低過他心裡的數了。」'],
-        ['「這價他會點頭。」','「看他神色平穩，照這口價談得下來。」','「不偏不倚，這價正合他意。」'],
-        ['「他在算，得磨幾旬。」','「看他眉頭打結，這筆生意得慢慢跟他拉鋸。」','「價錢卡在當中，一時半刻他還不肯鬆口。」'],
-        ['「他直搖頭，怕是喊多了。」','「掌櫃，他臉色不大好看，這價怕是壓到他的底了。」','「他一直擦汗，再往高喊怕要僵住。」'],
-        ['「再這樣喊，他怕要送客。」','「掌櫃，這價差得太遠，他臉都沉下來了。」','「看他都要起身了，咱們還是收一點吧。」']
+        ['「掌櫃，這口價比行內公道價低了一大截，咱們太吃虧了。」','「照這價換，連行市公道價都沒摸到，還能往高喊。」','「這價遠低於公道價，白白把賺頭讓出去了。」'],
+        ['「這價比行內公道價略低一些，怕是有點讓步過頭。」','「比公道價少了半成一成，除非這人出了名難纏，否則可以再加。」','「這口價偏低，還沒到行裡的公道價。」'],
+        ['「這差不多就是恰克圖的行內公道價，不偏不倚。」','「照行裡公道價算剛剛好；想不想再往上探他的讓價空間，看掌櫃拿主意。」','「正合行內公道價，至於這位客商肯讓多少，得看他臉色了。」'],
+        ['「這比公道價高了一兩成，得看這位老兄心裡肯讓到哪裡。」','「高出公道價一些了；若是爽快客商還能談，鐵板客商怕要磨。」','「比公道價多要了些賺頭，留神他的神色。」'],
+        ['「這價高過行內公道價一大截，非得遇上肯大讓的客商才拿得下來。」','「比公道價多喊了兩三成以上，怕要耗上好幾旬，掌櫃斟酌著來。」','「這口價遠超公道價，看他肯不肯咬牙鬆口了。」']
       ],
       risk:['「這價低過八甲價了……傳到甲首耳裡可不得了。」','「掌櫃，這是私下讓價，八甲查起來要停市的。」','「關老爺在上，私下破了八甲公價，同業會告到衙門去的。」'],
       liar:['「這人臉上一套、心裡一套，掌櫃別全信。」','「他慣會做戲，這副神色未必是真的。」','「掌櫃留神，他嘴上喊苦，眼神可精明著呢。」'],
@@ -5114,11 +5114,18 @@ const UI_TXT={
   ,'dl.grade.2':'公道'
   ,'dl.grade.3':'勉強'
   ,'dl.grade.4':'吃虧'
-  ,'dl.note.0':'這筆買賣做得極漂亮，茶路就該這般大賺！'
-  ,'dl.note.1':'價錢拿捏得當，賺頭頗豐，辦得妥貼。'
-  ,'dl.note.2':'中規中矩，不偏不倚，尚稱公道。'
-  ,'dl.note.3':'耗時偏久或讓步多了些，下回再拿捏緊一點。'
-  ,'dl.note.4':'這價實在讓得太寬了，切記莫再做吃虧買賣。'
+  ,'dl.note.0':'把這位客商的讓價底線都逼出來了，真是好本事！'
+  ,'dl.note.1':'價錢正好落在對方的讓價點上，拿捏得極準。'
+  ,'dl.note.2':'穩當成交，不過這人似乎還留了一點讓價餘地。'
+  ,'dl.note.3':'此客其實還能再讓一兩成，下回不妨喊高些試試。'
+  ,'dl.note.4':'這人讓價空間寬得很，掌櫃喊得太保守、白白少賺了！'
+  ,'dl.fairTag':'相對公道價 {p}'
+  ,'dl.conc1':'讓價初探：曾以公道價 {p} 成交（{h}）'
+  ,'dl.concHintHi':'似已近底線'
+  ,'dl.concHintMid':'尚可微調試探'
+  ,'dl.concHintLo':'似仍有讓價空間'
+  ,'dl.concEst':'估計讓價區間：公道價 {a} ～ {b}（已成交 {n} 筆）'
+  ,'dl.concSure':'摸清讓價區間：公道價 {a} ～ {b}（已成交 {n} 筆）'
   ,'dl.btnNext':'確認，看下一筆（{n}／{t}）'
   ,'dl.btnReport':'確認，進入後半旬報'
   ,'dl.btnClose':'確認收起'
@@ -6232,7 +6239,8 @@ const CHANGELOG=[
     '開局首頁標題「口外事情」左側改為駱駝圖示，後方四字以無底框純文字依序立體翻轉傾斜飄動，呈現迎風起伏的柔和波浪感。',
     '新增「限時急單與突發商機」：約每季隨機出現一至兩次、期限二至三旬的高利機會（含俄商急缺高價換貨、王府大牧主急收、衙門查沒貨物交辦、過境駝隊急售清倉與限時湊貨急單），於主畫面顯示急單卡，消耗一點行動點數即可當場交割，不佔夥計名額，過期或婉拒皆無懲罰。',
     '撥什庫人物卡新增「查沒貨物交辦」請託：可請撥什庫將查獲充公的貨物以約五五折現銀交你處理（貨物行市上限 300 兩，冷卻九旬）。',
-    '出遊功能調整：移除溫泉選項並將「寺社」改稱「寺廟」（含山門、大殿與功德箱等口外在地化用語），廟中人物保留和尚、將巫女改為道士，並新增喇嘛與對應祈福及問候台詞。'
+    '出遊功能調整：移除溫泉選項並將「寺社」改稱「寺廟」（含山門、大殿與功德箱等口外在地化用語），廟中人物保留和尚、將巫女改為道士，並新增喇嘛與對應祈福及問候台詞。',
+    '交易談判改採「公道價尺規＋商人個人固定讓價空間」機制：每位俄商與蒙古商人在該局內擁有固定的個人讓價點（公道價 −20% 到 +30%，高低可差五成）；出撥子與大管帳改依行內公道價給建議，東家呈報單紅印章改以是否談出對方真實讓價點評等；累積成交兩三筆後，商人人物卡與交易卡片會自動顯示逐步收斂的「估計讓價區間」。'
   ]},
   {date:'2026年11月30日',items:[
     '恰克圖同業增加為每局十五至二十家：約一半是晉商；其餘按京幫最多、客幫其次、口外商最少分配。番付、例會與交易大廳都會使用這批同業。',
@@ -10867,7 +10875,7 @@ function showDealPaper(recs,idx,onDone){
     +'<div class="dl-sec"><div class="tiny muted">'+UT('dl.giveLbl')+'</div><div class="small"><b>'+esc(kyaBasketTxt(rc.give))+'</b> <span class="tiny muted">'+UT('dl.est',{v:fmt(rc.giveAg)})+'</span></div>'
     +'<div class="tiny muted" style="margin-top:4px">'+UT('dl.getLbl')+'</div><div class="small"><b>'+esc(kyaBasketTxt(rc.get))+'</b> <span class="tiny muted">'+UT('dl.est',{v:fmt(rc.getAg)})+'</span></div>'
     +'<div class="tiny" style="margin-top:4px">'+UT('dl.net',{v:(diff>=0?'+':'−')+fmt(Math.abs(diff))})+'</div></div>'
-    +'<div class="dl-sec"><div class="tiny"><b>'+UT('dl.procHead')+'</b>　'+UT('dl.procSum',{w:rc.weeks,p0:rc.p0,p1:rc.pEnd})+'</div>'+editsHtml+'</div>'
+    +'<div class="dl-sec"><div class="tiny"><b>'+UT('dl.procHead')+'</b>　'+UT('dl.procSum',{w:rc.weeks,p0:rc.p0,p1:rc.pEnd})+(rc.fairPct!==undefined?'｜'+UT('dl.fairTag',{p:kyaSignPct(rc.fairPct)}):'')+'</div>'+editsHtml+'</div>'
     +'<div class="dl-stamp-row"><div class="tiny"><div class="muted">'+UT('dl.bossNoteLbl')+'</div><div class="small" style="margin-top:2px">'+UT('dl.note.'+rc.grade)+'</div></div>'
     +'<div class="dl-stamp">'+UT('dl.grade.'+rc.grade)+'</div></div>'
     +'<button class="pixel-btn btn-gold" style="width:100%;margin-top:8px" data-act="dlNext">'+btnTxt+'</button></div>';
@@ -16002,16 +16010,16 @@ function kyaRollRu(key){
   const bigs=drawPool('big',bn),smalls=drawPool('merchant',sn);
   const y=Math.floor(key/4),Y=kyaBjY(y);
   const mk=(c,big)=>{
-    const free=!big&&rd()<T.freeP,mul=big?T.bigMul:1,pf=T.pf[0]+rd()*(T.pf[1]-T.pf[0]),open=T.openRu[0]+rd()*(T.openRu[1]-T.openRu[0]);
+    const free=!big&&rd()<T.freeP,mul=big?T.bigMul:1,pf=kyaMerPf(c.id),open=T.openRu[0]+rd()*(T.openRu[1]-T.openRu[0]);
     if(!free){
       const V=(T.bjV[0]+rd()*(T.bjV[1]-T.bjV[0]))*mul,fine=rd()<T.fineP?rd()*T.fineMax:0,cs=rd()<T.silkP?rd()*T.silkMax:0;
       const want=kyaSplit(V,[['brickTea',1-fine-cs],['fineTea',fine],[rd()<0.5?'silk':'cloth',cs]],'ru');
       const Vw=kyaVal(want,'ru'),fox=big?T.foxBig:T.foxSmall;
-      return {cid:c.id,big,kind:'bj',want,shares:[['squirrel',1-fox],['foxSable',fox]],bottomV:Vw*pf,openF:open,bjV:Vw*Y};
+      return {cid:c.id,big,kind:'bj',want,shares:[['squirrel',1-fox],['foxSable',fox]],fairV:Vw,bottomV:Vw*pf,openF:open,bjV:Vw*Y};
     }
     const V=T.freeV[0]+rd()*(T.freeV[1]-T.freeV[0]);
     const want=kyaSplit(V,[['herb',0.5],['sundry',0.5]],'ru'),Vw=kyaVal(want,'ru');
-    return {cid:c.id,big:false,kind:'free',want,quotes:['woolen','hardware','ruble'],bottomV:Vw*pf,openF:open};
+    return {cid:c.id,big:false,kind:'free',want,quotes:['woolen','hardware','ruble'],fairV:Vw,bottomV:Vw*pf,openF:open};
   };
   K.prevRu=K.ru.map(m=>m.cid);
   K.ru=bigs.map(c=>mk(c,true)).concat(smalls.map(c=>mk(c,false)));
@@ -16029,8 +16037,8 @@ function kyaRollMg(key){
     for(let i=0;i<nOther&&pool.length;i++){const j=Math.floor(rd()*pool.length);ks.push(pool[j]);pool.splice(j,1)}
     if(rd()<T.mgFine&&ks.length<3)ks.push('fineTea');
     const pays=ks.map(k=>({[k]:Math.max(1,Math.round(V/KG[k].mg))}));
-    const prem=T.seatPrem[0]+rd()*(T.seatPrem[1]-T.seatPrem[0]),pf=T.pf[0]+rd()*(T.pf[1]-T.pf[0]);
-    K.mg[s.cid]={cid:s.cid,kind:'mg',pays,want:pays[0],quotes:cat.sell.slice(),bottomV:V*pf/prem,openF:T.openMg[0]+rd()*(T.openMg[1]-T.openMg[0])};
+    const prem=T.seatPrem[0]+rd()*(T.seatPrem[1]-T.seatPrem[0]),pf=kyaMerPf(s.cid),fairV=V/prem;
+    K.mg[s.cid]={cid:s.cid,kind:'mg',pays,want:pays[0],quotes:cat.sell.slice(),fairV,bottomV:fairV*pf,openF:T.openMg[0]+rd()*(T.openMg[1]-T.openMg[0])};
   });
   K.mgKey=key;
 }
@@ -16060,17 +16068,23 @@ function kyaSync(){
 function kyaDeal(cid){const K=kyaEnsure();return K.ru.find(m=>m.cid===cid)||K.mg[cid]||null}
 const kyaDoneKey=(d)=>d.kind==='mg'?'mg'+kyaEnsure().mgKey+d.cid:'ru'+kyaEnsure().batchKey+d.cid;
 
-/* ---------- 報價 ---------- */
-/** 某張單子、選定的報價（自由單、蒙古）與百分比 p 換到的貨。 */
+/* ---------- 報價與個人讓價空間（2026-12-01 續一百一十） ---------- */
+/** 這位商人終身固定的個人讓價係數（公道價 −20% 到 +30%，即 0.80～1.30）。 */
+function kyaMerPf(cid){
+  const T=ODDS.kyaTrade,rd=seeded('kyaPf|'+cid+'|'+gameSeed());
+  return T.pf[0]+rd()*(T.pf[1]-T.pf[0]);
+}
+/** 某張單子、選定的報價（自由單、蒙古）與百分比 p 換到的貨；同時回傳相對商人底線的 gap 與相對公道價的 fairGap。 */
 function kyaOffer(d,pick,p){
   const bonus=d.kind==='bj'?1:kyaBonus(d.cid),side=d.kind==='mg'?'mg':'ru';
   const shares=d.kind==='bj'?d.shares:[[pick,1]];
   const bottom=kyaSplitF(d.bottomV*bonus,shares,side);
+  const fairBase=(d.fairV||(d.bottomV/kyaMerPf(d.cid)))*bonus;
   const open={};Object.entries(bottom).forEach(([k,q])=>open[k]=Math.max(1,Math.round(q*d.openF)));
   const ask={};Object.entries(open).forEach(([k,q])=>ask[k]=Math.max(1,Math.round(q*(1+p))));
-  const openV=kyaVal(open,side),bottomV=kyaVal(bottom,side);
+  const openV=kyaVal(open,side),bottomV=kyaVal(bottom,side),askV=kyaVal(ask,side);
   const cap=d.kind==='bj'?Math.max(0,Math.floor((d.bjV/openV-1)*20)/20):ODDS.kyaTrade.freeCap;
-  return {open,ask,gap:kyaVal(ask,side)/Math.max(0.01,bottomV)-1,cap};
+  return {open,ask,gap:askV/Math.max(0.01,bottomV)-1,fairGap:askV/Math.max(0.01,fairBase)-1,cap};
 }
 /** 不取整的拆法（算底線用）。 */
 function kyaSplitF(V,shares,side){const o={};shares.forEach(([k,w])=>{o[k]=V*w/(k==='ruble'?1:KG[k][side])});return o}
@@ -16109,11 +16123,11 @@ function kyaVoid(b,key,vars){
 }
 /** 以城內行市基準價折算一籃貨的白銀估值（盧布約折 2 兩）。 */
 const kyaSilverVal=bk=>Object.entries(bk||{}).reduce((a,[k,q])=>a+(k==='ruble'?q*2:q*((ODDS.kyaMkt&&ODDS.kyaMkt.base&&ODDS.kyaMkt.base[k])||KG[k].val||0)),0);
-/** 東家對這筆成交的評價（0 大賺、1 上佳、2 公道、3 勉強、4 吃虧）。 */
+/** 東家對這筆成交的評價（0 大賺、1 上佳、2 公道、3 勉強、4 吃虧）：衡量是否談出這位商人的真實讓價空間。 */
 function kyaEvalGrade(giveAg,getAg,gap,weeks){
-  const ratio=getAg/Math.max(1,giveAg);
-  const sc=(ratio>=3.2?2:ratio>=2.2?1:ratio>=1.4?0:-1)+(gap>=0.05?2:gap>=-0.05?1:gap>=-0.2?0:-1)-(weeks>=5?1:0);
-  return sc>=3?0:sc===2?1:sc===1?2:sc===0?3:4;
+  let g=gap>=0.04?0:gap>=-0.05?1:gap>=-0.14?2:gap>=-0.25?3:4;
+  if(g===0&&weeks>=6)g=1;
+  return g;
 }
 /** 成交：換到的貨入庫、好感 +10、記錄詳細帳目（每個商人保留最近 10 筆）、這位商人本批（本月）不再交易。 */
 function kyaSettle(b){
@@ -16128,6 +16142,7 @@ function kyaSettle(b){
     staffName:b.staffName||(emp?emp.name:''),staffRank:b.staffRank||(emp?emp.rank:''),
     give:Object.assign({},b.lock),get:Object.assign({},o.ask),giveAg,getAg,
     weeks,p0:Math.round((b.p0||0)*100),pEnd:Math.round((b.p||0)*100),
+    fairPct:Math.round((o.fairGap||0)*100),
     edits:(b.edits||[]).slice(),grade:kyaEvalGrade(giveAg,getAg,o.gap,weeks)
   };
   r.deals=r.deals||[];r.deals.unshift(rec);if(r.deals.length>10)r.deals.length=10;
@@ -16204,10 +16219,12 @@ function kyaRead(d,sid){
   const spread=Math.max(T.readMin,T.readMax-sk*T.readPer);
   return {bias:(rd()*2-1)*spread,see:rd()<sk/T.seeDiv,liar:kyaLiar(d.cid)};
 }
-/** 某個喊價下：real 真表情、app 看起來的表情、risk 八甲單私下讓價、liar／see 做戲與看穿。 */
+/** 相對公道價的段位（0 遠低於公道價、1 略低、2 貼近公道價、3 略高、4 遠高）：夥計只看行內公道價。 */
+const kyaFairTier=fg=>fg<=-0.15?0:fg<=-0.04?1:fg<=0.08?2:fg<=0.20?3:4;
+/** 某個喊價下：real 真表情、app 看起來的表情、fair 相對公道價段位、risk 八甲單私下讓價、liar／see 做戲與看穿。 */
 function kyaLook(d,pick,p,sid){
   const o=kyaOffer(d,pick,p),R0=kyaRead(d,sid);
-  return {real:kyaTierOf(o.gap),app:kyaTierOf((R0.liar?-o.gap:o.gap)+R0.bias),risk:d.kind==='bj'&&p<o.cap-1e-9,liar:R0.liar,see:R0.see};
+  return {real:kyaTierOf(o.gap),app:kyaTierOf((R0.liar?-o.gap:o.gap)+R0.bias),fair:kyaFairTier(o.fairGap),risk:d.kind==='bj'&&p<o.cap-1e-9,liar:R0.liar,see:R0.see};
 }
 /** 依鍵固定挑一句台詞（同一個情況不會一拖就換句）。 */
 const kyaLine=(path,key)=>{const L=Ls(path);return L[mxSeed(key)%L.length]||''};
@@ -16271,7 +16288,7 @@ function kyaStaffSay(sid,mode,L,pace){
   else if(mode==='real'){path='kya.staff.real.'+L.real;ex=['frown','calm','frown','sweat','sweat'][L.real];key+=L.real}
   else if(L.risk){path='kya.staff.risk';ex='sweat'}
   else if(L.liar&&L.see){path='kya.staff.liar';ex='frown'}
-  else{path='kya.staff.look.'+L.app;ex=['calm','calm','frown','sweat','sweat'][L.app];key+=L.app}
+  else{path='kya.staff.look.'+L.fair;ex=['frown','frown','calm','calm','sweat'][L.fair];key+=L.fair}
   const line=kyaLine(path,key);
   const chat=mode==='pace'?'':kyaStaffChat(e);
   return kyaSay(portraitEmp(e,48,ex),'<b>'+esc(e.name)+'</b>　'+rankName(e.rank),line,chat);
@@ -16322,6 +16339,7 @@ function kyaCardHtml(d,side){
   else btn='<button class="pixel-btn btn-sm btn-gold" data-act="kyaTalk" data-cid="'+d.cid+'">'+UT('kt.talk')+'</button>';
   return '<div class="card" style="display:flow-root">'+portraitHtml(d.cid,44)+'<div class="row"><b>'+esc(c.name)+'</b><span class="tag gray">'+tag+'</span></div>'
     +'<div class="tiny muted">'+esc(c.title||'')+'　'+UT('kt.aff',{a:Math.round(a)})+(kyaBonus(d.cid)>1&&d.kind!=='bj'?UT('kt.bonus',{b:Math.round((kyaBonus(d.cid)-1)*100)}):'')+'</div>'
+    +kyaConcEstHtml(d.cid)
     +'<div class="tiny">'+UT(kyaPays(d).length>1?'kt.wantsPick':'kt.wants',{g:kyaPaysTxt(d)})+(kyaHaveAny(d)?'':UT('kt.short'))+'</div>'
     +'<div class="tiny">'+UT(d.kind==='bj'?'kt.offerBj':'kt.offerFree',{g:give})+'</div>'
     +'<div class="row" style="justify-content:flex-end;margin-top:3px">'+btn+'</div></div>';
@@ -16497,15 +16515,31 @@ function kyaHall(side){
 SHEETS.ruHall=()=>kyaHall('ru');
 SHEETS.mgHall=()=>kyaHall('mg');
 ACT.hallTab=el=>{const tk=el.dataset.side+'HallTab';UI.s[tk]=UI.s[tk]===el.dataset.k?null:el.dataset.k;sfx.tap();refreshSheet()};
-/** 商人人物卡：最近十筆往來帳目（可展開並點開獨立報告紙）。 */
+const kyaSignPct=n=>(n>0?'+':n<0?'−':'')+Math.abs(Math.round(n))+'%';
+/** 依累積成交次數估計這位商人的讓價區間（相對公道價 −20%～+30%）：1 筆初探、2～3 筆估計區間、4 筆以上摸清。 */
+function kyaConcEstHtml(cid){
+  const list=(R(cid).deals||[]),n=list.length;if(!n)return '';
+  if(n===1){
+    const d0=list[0],fp=d0.fairPct!==undefined?d0.fairPct:0;
+    const hk=d0.grade<=1?'dl.concHintHi':d0.grade===2?'dl.concHintMid':'dl.concHintLo';
+    return '<div class="tiny" style="color:#7a4b14;margin-top:2px">🔍 '+UT('dl.conc1',{p:kyaSignPct(fp),h:UT(hk)})+'</div>';
+  }
+  const pfPct=Math.round((kyaMerPf(cid)-1)*100);
+  const half=n===2?8:n===3?5:3;
+  const rd=seeded('kyaEst|'+cid+'|'+gameSeed()),jit=Math.round((rd()*2-1)*Math.min(3,half-1));
+  const lo=clamp(pfPct-half+jit,-20,30),hi=clamp(pfPct+half+jit,-20,30);
+  const a=Math.min(lo,hi),b=Math.max(lo,hi);
+  return '<div class="tiny" style="color:#7a4b14;margin-top:2px">🔍 '+UT(n>=4?'dl.concSure':'dl.concEst',{a:kyaSignPct(a),b:kyaSignPct(b),n})+'</div>';
+}
+/** 商人人物卡：讓價探明區間＋最近十筆往來帳目（可展開並點開獨立報告紙）。 */
 function kyaMerDealsHtml(cid){
   const list=(R(cid).deals||[]);if(!list.length)return '';
   const open=UI.s.merDeals===cid;
-  let h='<div class="dl-mer-box"><div class="row" style="cursor:pointer" data-act="merDealsTog" data-cid="'+cid+'"><span class="tiny"><b>'+UT('dl.merHead',{n:list.length})+'</b></span><span class="tiny muted">'+(open?'▴':'▾')+'</span></div>';
+  let h='<div class="dl-mer-box">'+kyaConcEstHtml(cid)+'<div class="row" style="cursor:pointer;margin-top:2px" data-act="merDealsTog" data-cid="'+cid+'"><span class="tiny"><b>'+UT('dl.merHead',{n:list.length})+'</b></span><span class="tiny muted">'+(open?'▴':'▾')+'</span></div>';
   if(open){
     h+='<div class="dl-mer-list">'+list.map((d,i)=>'<div class="dl-mer-row" data-act="merDealPaper" data-cid="'+cid+'" data-i="'+i+'">'
       +'<span class="tiny muted">'+UT('dl.dateShort',{y:d.y+1,m:d.m,c:NM('cycle',d.c)||d.c})+'</span>'
-      +'<span class="tiny dl-mer-swap">'+UT('kt.swap',{a:kyaTopTxt(d.give,d.side),b:kyaTopTxt(d.get,d.side)})+'</span>'
+      +'<span class="tiny dl-mer-swap">'+UT('kt.swap',{a:kyaTopTxt(d.give,d.side),b:kyaTopTxt(d.get,d.side)})+(d.fairPct!==undefined?' <span class="muted">('+kyaSignPct(d.fairPct)+')</span>':'')+'</span>'
       +'<span class="dl-tag-red">'+UT('dl.grade.'+d.grade)+'</span></div>').join('')+'</div>';
   }
   return h+'</div>';
