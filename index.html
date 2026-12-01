@@ -319,10 +319,18 @@ button,.pill,.mkt-row,.loc,.tag.clk,.ibtn,.hbtn,[data-act],[data-chg],nav#bottom
 .mv-wrap{padding:0 10px 14px}
 .mv-est{border-color:#b8892f}
 .pixel-btn.mv-go{display:block;width:100%;margin-top:8px;padding:10px 8px;font-size:16px}
-/* 開局標題「問屋事情」漸層流動（第二百六十二節）：主題金色為主，夾暖白流光、一點朱紅 */
-#start h1 .ttl-flow{background:linear-gradient(90deg,var(--gold2),var(--gold),var(--paper),var(--gold2),var(--red),var(--gold),var(--gold2));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:ttlFlow 3s linear infinite}
-@keyframes ttlFlow{from{background-position:200% 0}to{background-position:0 0}}
-@media (prefers-reduced-motion:reduce){#start h1 .ttl-flow{animation:none}}
+/* 開局標題「口外事情」純文字飄動效果（續一百零七）：駱駝後方純文字依序立體翻轉傾斜波浪（1.7 秒一週期），無底框無旗桿，沿用站內金色主題色 */
+#start h1{display:flex;align-items:center;justify-content:center;gap:6px;margin:8px 0 4px}
+#start h1 .ttl-camel{font-size:28px;line-height:1;filter:drop-shadow(2px 2px 0 var(--ink))}
+#start h1 .ttl-flag{display:inline-flex;align-items:center;perspective:340px;transform-style:preserve-3d;gap:2px}
+#start h1 .ttl-ch{display:inline-block;color:var(--gold2);text-shadow:2px 2px 0 var(--ink);transform-origin:left center;backface-visibility:visible;animation:ttlFlagWave 1.7s ease-in-out infinite;animation-delay:calc(var(--i) * .18s)}
+@keyframes ttlFlagWave{
+  0%,100%{transform:translateY(0) rotateY(0deg) skewY(0deg) scale(1);filter:brightness(1)}
+  25%{transform:translateY(-2.7px) rotateY(16deg) skewY(-4.7deg) scale(1.025);filter:brightness(1.12)}
+  50%{transform:translateY(.7px) rotateY(-8deg) skewY(2.7deg) scale(.987);filter:brightness(.95)}
+  75%{transform:translateY(2px) rotateY(-15deg) skewY(4deg) scale(.993);filter:brightness(.92)}
+}
+@media (prefers-reduced-motion:reduce){#start h1 .ttl-ch{animation:none}}
 
 /* 開業指引：要按的東西閃金框（07zzw_guide.js） */
 .guide-glow{outline:3px solid #e5a93b;outline-offset:2px;animation:guideGlow 1.1s ease-in-out infinite}
@@ -2739,7 +2747,7 @@ const UI_TXT={
   'ppl.legacy.4':'<div class="notice">一生碌碌，竟沒有幾個人記得。</div>',
   'ppl.legacy.5':'<div class="notice tiny">自立商號是一生的志業。這一路積下的買賣、信用、人情與班底，便是你留下的答卷。</div>',
   'ppl.legacy.6':'🕯️ 人生終章',
-  'ppl.h.18':'<h1><span class="ttl-lamp">🏮</span> <span class="ttl-flow">口外事情</span></h1><div class="sub"><span>恰克圖大掌櫃 v{a}',
+  'ppl.h.18':'<h1><span class="ttl-camel">🐫</span><span class="ttl-flag"><span class="ttl-ch" style="--i:0">口</span><span class="ttl-ch" style="--i:1">外</span><span class="ttl-ch" style="--i:2">事</span><span class="ttl-ch" style="--i:3">情</span></span></h1><div class="sub"><span>恰克圖大掌櫃 v{a}',
   'ppl.showStart':'',
   'ppl.showStart.2':'<div class="notice tiny" style="margin-bottom:8px">偵測到舊版存檔，v{a} 起已不相容，已清除。請重新開局。</div>',
   'ppl.showStart.3':'<div class="hr-title" style="color:#e5a93b">選擇商幫流派</div>',
@@ -6172,7 +6180,8 @@ const CHANGELOG=[
     '「城內行市」更名為「同業行市」，並新增十二個月價格走勢曲線（開局即有完整年度走勢並標示當月價位）；同步調低藥材、雜貨與綢布的倉位佔格，雜貨改為大箱計價以減少箱數爆倉。',
     '「座商」全面改稱「蒙古商人」，並改為甲、乙兩批各八位隔季輪流往返恰克圖與草原（木材與甘草隔季出現）；名冊會標示本季在城或本季回草原，好感與往來帳目完整保留。',
     '大管帳與小管帳的商才門檻統一調整為 40（大管帳維持須會俄語、櫃夥升出撥子須會蒙語），避免小管帳滿期後因能力不足升不上去。',
-    '新增口外初期開業指引（共五步三階段）：開局跨旬引導前往「蒙古官商」拜訪蒙古商人並將好感升至 30、於「交易」分頁開談並推進完成首筆蒙古交易、最後前往「清國官商」拜會清國官員；面板內同步顯示指引卡與金框高亮，本旬行動點數用完時自動提示先推進一旬，亦可隨時點「不用帶了」關閉。'
+    '新增口外初期開業指引（共五步三階段）：開局跨旬引導前往「蒙古官商」拜訪蒙古商人並將好感升至 30、於「交易」分頁開談並推進完成首筆蒙古交易、最後前往「清國官商」拜會清國官員；面板內同步顯示指引卡與金框高亮，本旬行動點數用完時自動提示先推進一旬，亦可隨時點「不用帶了」關閉。',
+    '開局首頁標題「口外事情」左側改為駱駝圖示，後方四字以無底框純文字依序立體翻轉傾斜飄動，呈現迎風起伏的柔和波浪感。'
   ]},
   {date:'2026年11月30日',items:[
     '恰克圖同業增加為每局十五至二十家：約一半是晉商；其餘按京幫最多、客幫其次、口外商最少分配。番付、例會與交易大廳都會使用這批同業。',
