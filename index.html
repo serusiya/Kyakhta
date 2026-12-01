@@ -2744,10 +2744,24 @@ const UI_TXT={
   'ppl.showStart.2':'<div class="notice tiny" style="margin-bottom:8px">偵測到舊版存檔，v{a} 起已不相容，已清除。請重新開局。</div>',
   'ppl.showStart.3':'<div class="hr-title" style="color:#e5a93b">選擇商幫流派</div>',
   'guide.title':'🏮 開業指引（{s}／{n}）',
-  'guide.1':'今天正好是八甲的例會。先去露個臉，表態、投票，看看同業的臉色。',
-  'guide.2':'例會散了。回相場看看這一旬的貨：出貨照配額排好了，進貨還空著。',
-  'guide.3':'不知道該進多少，先按「照配額」；想多賣少賣，再拉上面的拉霸。',
-  'guide.4':'安排好了，就按「推進一旬」。',
+  'guide.1':'初到恰克圖，先結交蒙古商人換貨開市！點「蒙古官商」去看看本季在城的蒙古商人。',
+  'guide.1close':'先關掉這個面板，回主畫面點「蒙古官商」拜訪蒙古商人。',
+  'guide.2':'回「蒙古官商」找本季在城的蒙古商人，把任一位的好感提到 30 以上就能開談交易。',
+  'guide.2a':'點開下方的「蒙古商人」，裡面列著本季來到恰克圖的商客。',
+  'guide.2b':'挑一位標示「本季在城」的蒙古商人，先請牙人引薦，再以茶帖或禮品登門拜訪，把好感提到 30 以上即可開談。',
+  'guide.3':'已有蒙古商人好感達 30！點底部「交易」分頁，準備開展第一筆生意。',
+  'guide.3close':'好感已達 30！先關掉面板，再點底部「交易」分頁找這位蒙古商人開談。',
+  'guide.3m':'點開「蒙古交易」，就能看見剛才結交好的蒙古商人。',
+  'guide.3t':'點「開談」，派出撥子與這位蒙古商人議價換貨。',
+  'guide.3deal':'選好想換的貨，拉動拉桿觀察對方臉色與出撥子建議；確認無誤後點「確定開談」。',
+  'guide.4':'已派出撥子開談！按「推進一旬」讓夥計持續推進直到成交，屆時會收到「成交呈報單」。',
+  'guide.4close':'先關掉面板，按「推進一旬」讓出撥子推進談判直到成交。',
+  'guide.5':'第一筆蒙古交易成交了！最後一步：點主畫面「清國官商」，去拜會一位清國官員打通門路。',
+  'guide.5close':'第一筆蒙古交易成交了！關掉面板，回主畫面點「清國官商」拜會清國官員。',
+  'guide.5a':'點開「官員」，看看恰克圖部院衙門的清國官員。',
+  'guide.5b':'挑一位清國官員（例如筆帖式或書吏）請牙人引薦見面；結識官員日後才能請託辦事。',
+  'guide.noAp':'本旬行動點數已用完，先按「推進一旬」恢復點數再繼續。',
+  'guide.noApSheet':'本旬行動點數已用完，先關掉面板，按「推進一旬」恢復點數再繼續。',
   'btn.guideSkip':'不用帶了',
   'diff.ratio.easy':'105%',
   'diff.ratio.normal':'100%',
@@ -5646,6 +5660,7 @@ const MSG_TXT={
   ,'ltr.noFit':'信紙空位不足，這塊方塊放不上去（可調小拉桿或先收回其他方塊）。'
   ,'ltr.cantRot':'周圍被擋住了，這塊方塊轉不過去。'
   ,'ltr.sent':'書信已封緘交驛站寄往張家口，約兩旬後有回音。'
+  ,'guide.done':'🏮 開業指引完成！恰克圖的門道已經摸清，接下來就看掌櫃大展身手了。'
 };
 /** 取訊息並代入 {變數}。 */
 function MSG(key,vars){
@@ -6156,7 +6171,8 @@ const CHANGELOG=[
     '給東家寫信放進實績方塊時，每格另賞一百兩白銀；方塊點選後會直接自動卡進三乘三信紙，可再點空格移動、旋轉或收回，放不上去時會明確提示原因；開局第一年東家亦會先開出少量試運皮毛需求（約兩次蒙古交易的量），交齊再得一塊實績方塊。',
     '「城內行市」更名為「同業行市」，並新增十二個月價格走勢曲線（開局即有完整年度走勢並標示當月價位）；同步調低藥材、雜貨與綢布的倉位佔格，雜貨改為大箱計價以減少箱數爆倉。',
     '「座商」全面改稱「蒙古商人」，並改為甲、乙兩批各八位隔季輪流往返恰克圖與草原（木材與甘草隔季出現）；名冊會標示本季在城或本季回草原，好感與往來帳目完整保留。',
-    '大管帳與小管帳的商才門檻統一調整為 40（大管帳維持須會俄語、櫃夥升出撥子須會蒙語），避免小管帳滿期後因能力不足升不上去。'
+    '大管帳與小管帳的商才門檻統一調整為 40（大管帳維持須會俄語、櫃夥升出撥子須會蒙語），避免小管帳滿期後因能力不足升不上去。',
+    '新增口外初期開業指引（共五步三階段）：開局跨旬引導前往「蒙古官商」拜訪蒙古商人並將好感升至 30、於「交易」分頁開談並推進完成首筆蒙古交易、最後前往「清國官商」拜會清國官員；面板內同步顯示指引卡與金框高亮，本旬行動點數用完時自動提示先推進一旬，亦可隨時點「不用帶了」關閉。'
   ]},
   {date:'2026年11月30日',items:[
     '恰克圖同業增加為每局十五至二十家：約一半是晉商；其餘按京幫最多、客幫其次、口外商最少分配。番付、例會與交易大廳都會使用這批同業。',
@@ -15515,50 +15531,115 @@ ACT.staffOrder=el=>{const e=G.emps.find(x=>x.id===el.dataset.id);if(!e||!scSworn
 {const _f=resolveVoyage;resolveVoyage=function(s){const top=G.voyLog&&G.voyLog[0];const r=_f.apply(this,arguments);const E=G.voyLog&&G.voyLog[0];if(E&&E!==top&&E.wreck){const e=G.emps.find(x=>x.id===s.capt);if(e)scMem(e,'wreck')}return r}}
 
 'use strict';
-/* ★檔案總覽：開業指引（DESIGN_NOTES 第二百八十三節）
- * - 每一世開局帶一次，只到第一次推進：① 出席例會 → ② 回相場 → ③ 按「照配額」或動進出貨拉霸 → ④ 按「推進一旬」。
- * - 狀態 G.guide={s:1～4}；結束（推進、按「不用帶了」）設為 null。舊存檔沒有就是 null，不帶。
- * - 玩家沒照順序走也行：在 ① 或 ② 進相場就跳到 ③；沒去例會就推進，例會照規則自動決議，指引照樣結束。
- * - 主畫面與相場頂端一張小卡；要按的東西加閃動金框（.guide-glow），② 時底部「相場」亮紅點。
- * - 文字 guide.*、btn.guideSkip（01e）；樣式 .guide-glow（style.css）。 */
+/* ★檔案總覽：開業指引（DESIGN_NOTES 第二百八十三節、續一百零六）
+ * - 每一世開局帶一次（跨旬進行），共五步三階段：
+ *   ① 主畫面點「蒙古官商」→ ② 展開「蒙古商人」請牙人引薦、送禮登門，把任一位本季在城蒙古商人好感升至 30 以上
+ *   → ③ 進「交易」分頁展開「蒙古交易」點「開談」並確定開談 → ④ 按「推進一旬」直到首筆蒙古交易成交
+ *   → ⑤ 主畫面點「清國官商」展開「官員」，拜會任一位清國官員（結識即結業）。
+ * - 狀態 G.guide={s:1～5}；完成或按「不用帶了」設為 null。舊存檔沒有就是 null，不帶。
+ * - 玩家跳步驟也行：guideSync 只進不退，已達成的步驟自動跳過；需要行動點數的步驟若本旬點數用完，自動改提示先推進一旬。
+ * - 文字 guide.*、btn.guideSkip（01e）、guide.done（01f）；樣式 .guide-glow（style.css）。 */
+const GUIDE_N=5;
 const guideOn=()=>!!(G&&G.guide&&!G.ended);
-/** 依目前狀態把步驟往前推（只進不退）。 */
+const guideMgReady=()=>!!(G.kya&&G.kya.seat&&G.kya.seat.some(s=>(R(s.cid).aff||0)>=ODDS.kyaTrade.affTrade));
+const guideMgBar=()=>!!(G.kya&&G.kya.bars&&G.kya.bars.some(b=>b.side==='mg'));
+const guideMgDone=()=>typeof bossState==='function'&&!!(bossState().done&&bossState().done.mgDeal!==undefined);
+const guideQingMet=()=>officialsOf(G.cityId).some(n=>n.pos&&n.pos.court==='qing'&&R(n.cid).met&&R(n.cid).bond);
+/** 依目前狀態把步驟往前推（只進不退）；全部完成則結束指引並提示。 */
 function guideSync(){
   if(!guideOn())return;
-  const g=G.guide;
-  if(g.s===1){const M=meetNow();if(!M||M.done||(M.att&&!UI.s.sheet))g.s=2}
-  if(g.s<=2&&UI.s.tab==='market')g.s=3;
+  const g=G.guide,sh=UI.s.sheet&&!$('#sheet-bd').classList.contains('hidden')?UI.s.sheet.type:null;
+  if(g.s===1&&sh==='mgHall')g.s=2;
+  if(g.s<=2&&guideMgReady())g.s=3;
+  if(g.s<=3&&guideMgBar())g.s=4;
+  if(g.s<=4&&guideMgDone())g.s=5;
+  if(g.s<=5&&guideQingMet()){G.guide=null;toast(MSG('guide.done'),5200)}
 }
-/** 第 n 步的小卡。 */
-function guideCard(){
+/** 產生目前步驟的小卡。 */
+function guideCard(key){
   const s=G.guide.s;
-  return '<div class="notice" id="guide-card" style="margin:6px 0;border-color:#e5a93b"><div class="row"><b class="small">'+UT('guide.title',{s,n:4})+'</b><span class="tiny" style="text-decoration:underline;cursor:pointer" data-act="guideSkip">'+UT('btn.guideSkip')+'</span></div><div class="small" style="margin-top:3px">'+UT('guide.'+s)+'</div></div>';
+  return '<div class="notice" id="guide-card" style="margin:6px 0;border-color:#e5a93b"><div class="row"><b class="small">'+UT('guide.title',{s,n:GUIDE_N})+'</b><span class="tiny" style="text-decoration:underline;cursor:pointer" data-act="guideSkip">'+UT('btn.guideSkip')+'</span></div><div class="small" style="margin-top:3px">'+UT(key)+'</div></div>';
+}
+/** 挑出一位本季在城、好感未滿 30 的蒙古商人（優先挑已結識、好感最高的）。 */
+function guidePickMgBtn(){
+  const seat=(G.kya&&G.kya.seat)||[];
+  const list=seat.map(s=>({cid:s.cid,r:R(s.cid)})).filter(x=>(x.r.aff||0)<ODDS.kyaTrade.affTrade)
+    .sort((a,b)=>(b.r.bond?1:0)-(a.r.bond?1:0)||(b.r.aff||0)-(a.r.aff||0));
+  for(const x of list){
+    const el=$('#sh-body [data-act="visit"][data-cid="'+x.cid+'"]')||$('#sh-body [data-act="meet"][data-cid="'+x.cid+'"]');
+    if(el)return el;
+  }
+  return $('#sh-body [data-act="visit"]')||$('#sh-body [data-act="meet"]');
 }
 /** 重繪後套上指引：小卡、閃框、紅點。 */
 function guideApply(){
   $$('.guide-glow').forEach(e=>e.classList.remove('guide-glow'));
-  {const old=$('#guide-card');if(old)old.remove()}
+  $$('#guide-card').forEach(e=>e.remove());
+  $$('.guide-dot').forEach(e=>e.remove());
   if(!guideOn())return;
   guideSync();
+  if(!guideOn())return;
   const s=G.guide.s,tab=UI.s.tab;
-  if(tab==='home'){const tip=$('#home-tip');if(tip){tip.classList.add('hidden');tip.insertAdjacentHTML('beforebegin',guideCard())}}
-  else if(tab==='market'&&s>=3){const v=$('#view-market');if(v)v.insertAdjacentHTML('afterbegin',guideCard())}
+  const sh=UI.s.sheet&&!$('#sheet-bd').classList.contains('hidden')?UI.s.sheet.type:null;
+  const noAp=s!==4&&apLeft()<=0;
   const glow=el=>{if(el)el.classList.add('guide-glow')};
-  if(s===1)glow($('#guild-meet .loc')||$('#guild-meet button'));
-  if(s===2){const b=$('#bottom button[data-tab="market"]');glow(b);if(b&&!b.querySelector('.nav-dot')){const d=document.createElement('i');d.className='nav-dot';b.appendChild(d)}}
-  if(s===3)glow($('[data-act="planQuota"]'));
-  if(s===4)$$('#b-next,.home-next').forEach(glow);
+  const putMain=key=>{
+    if(tab==='home'){const tip=$('#home-tip');if(tip){tip.classList.add('hidden');tip.insertAdjacentHTML('beforebegin',guideCard(key))}}
+    else{const v=$('#view-'+tab);if(v)v.insertAdjacentHTML('afterbegin',guideCard(key))}
+  };
+  const putSheet=key=>{const bd=$('#sh-body');if(bd)bd.insertAdjacentHTML('afterbegin',guideCard(key))};
+  if(noAp){
+    if(sh){putSheet('guide.noApSheet');glow($('#sh-close'))}
+    else{putMain('guide.noAp');$$('#b-next,.home-next').forEach(glow)}
+    return;
+  }
+  if(sh){
+    if(s===2&&sh==='mgHall'){
+      if(UI.s.mgHallTab!=='mer'){putSheet('guide.2a');glow($('#sh-body .acc-hd[data-k="mer"]'))}
+      else{putSheet('guide.2b');glow(guidePickMgBtn())}
+    }else if(s===3&&sh==='kya_deal'){
+      putSheet('guide.3deal');glow($('#sh-body [data-act="kyaOpen"]:not([disabled])'));
+    }else if(s===3){
+      putSheet('guide.3close');glow($('#sh-close'));
+    }else if(s===4){
+      putSheet('guide.4close');glow($('#sh-close'));
+    }else if(s===5&&sh==='residences'){
+      if(UI.s.resTab!=='off'){putSheet('guide.5a');glow($('#sh-body .acc-hd[data-k="off"]'))}
+      else{putSheet('guide.5b');glow($('#sh-body [data-act="meet"]')||$('#sh-body [data-act="visit"]'))}
+    }else if(s===5){
+      putSheet('guide.5close');glow($('#sh-close'));
+    }else{
+      putSheet('guide.1close');glow($('#sh-close'));
+    }
+    return;
+  }
+  if(s===1){
+    putMain('guide.1');
+    glow(tab==='home'?$('[data-go="mgHall"]'):$('#bottom button[data-tab="'+tab+'"]'));
+  }else if(s===2){
+    putMain('guide.2');
+    glow(tab==='home'?$('[data-go="mgHall"]'):$('#bottom button[data-tab="'+tab+'"]'));
+  }else if(s===3){
+    if(tab!=='market'){
+      putMain('guide.3');
+      const b=$('#bottom button[data-tab="market"]');glow(b);
+      if(b){const d=document.createElement('i');d.className='nav-dot guide-dot';b.appendChild(d)}
+    }else if(UI.s.tradeTab!=='mg'){
+      putMain('guide.3m');glow($('#view-market .acc-hd[data-k="mg"]'));
+    }else{
+      putMain('guide.3t');glow($('#view-market [data-act="kyaTalk"]'));
+    }
+  }else if(s===4){
+    putMain('guide.4');$$('#b-next,.home-next').forEach(glow);
+  }else if(s===5){
+    putMain('guide.5');
+    glow(tab==='home'?$('[data-go="residences"]'):$('#bottom button[data-tab="'+tab+'"]'));
+  }
 }
 {const _r=UI.render;UI.render=function(){const r=_r.apply(this,arguments);try{guideApply()}catch(e){}return r}}
+{const _rs=renderSheet;renderSheet=function(){const r=_rs.apply(this,arguments);try{guideApply()}catch(e){}return r}}
 {const _c=UI.closeSheet;UI.closeSheet=function(){const r=_c.apply(this,arguments);if(guideOn())UI.render();return r}}
-/** 按「照配額」或動過進出貨拉霸：到第 4 步。 */
-const guideTouched=()=>{if(guideOn()&&G.guide.s<4){G.guide.s=4;guideApply()}};
-{const _q=ACT.planQuota;ACT.planQuota=function(){if(guideOn()&&G.guide.s<4)G.guide.s=4;return _q.apply(this,arguments)}}
-document.addEventListener('change',e=>{   // 拉霸放開、兩側加減鈕都會觸發 change
-  if(e.target&&(e.target.id==='slider-ship'||e.target.id==='slider-buy'))guideTouched()});
-ACT.guideSkip=()=>{if(G)G.guide=null;UI.render();sfx.tap()};
-/** 第一次推進：指引結束。 */
-{const _a=advanceTurn;advanceTurn=function(){if(G&&G.guide)G.guide=null;return _a.apply(this,arguments)}}
+ACT.guideSkip=()=>{if(G)G.guide=null;UI.render();refreshSheet();sfx.tap()};
 
 /* ======================= 開場說明（續七十三） =======================
  * - 按「前往口外，開展新局」後先出現七頁開場文字（intro.p1～p7，標題 intro.t1～t7），「下一頁」翻頁，最後一頁「動身」關閉。
@@ -15999,7 +16080,7 @@ function kyaTick(){
 function kyaStart(){
   const S=ODDS.kyaTrade.start;
   Object.keys(G.inv||{}).forEach(k=>G.inv[k]=0);
-  G.silver=S.silver;G.gold=0;G.tieh=S.tieh;G.ruble=S.ruble;G.guide=null;G.piao={by:{},pend:null,joined:false};
+  G.silver=S.silver;G.gold=0;G.tieh=S.tieh;G.ruble=S.ruble;G.guide={s:1};G.piao={by:{},pend:null,joined:false};
   G.flow={};G.repDeals=[];G.repDealRecs=[];G.fameAt=G.fame||0;G.bzFur=0;   // 開局的家底不算進第一份旬報的收支（續七十六）
   (G.silverHist||[]).forEach(x=>x.v=G.silver);G.yearSilver0=G.silver;   // 現款走勢第一點與年初基準改成口外的家底（原本是問屋開局的一萬多兩，續七十七）
   G.kinv={brickTea:rint(S.brick[0],S.brick[1]),silk:rint(S.silk[0],S.silk[1]),cloth:rint(S.cloth[0],S.cloth[1]),sundry:rint(S.sundry[0],S.sundry[1])};
