@@ -400,6 +400,8 @@ input.qslider{position:relative}
 .ltr-tray{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
 .ltr-pbtn{display:inline-flex;align-items:center;gap:5px}
 .ltr-pbtn.off{opacity:.45}
+/* 口外限時急單卡（07zzzk_rush.js，續一百零八） */
+.rush-card{margin:6px 0;padding:7px 8px;border-color:var(--red);background:#fff8e8;box-shadow:3px 3px 0 var(--ink),inset 0 0 0 2px var(--gold2)}
 .ltr-mini{display:inline-grid;gap:1px;vertical-align:middle}
 .ltr-mini>span{width:8px;height:8px;display:block;border-radius:1px}
 .ltr-mini>span.e{background:transparent}
@@ -446,6 +448,7 @@ input.qslider{position:relative}
       <div id="home-tip" class="notice hidden" style="margin-top:6px"></div>
       <div id="guild-meet"></div>
       <div id="fest-walk"></div>
+      <div id="home-rush"></div>
       <div class="loc-title"><span data-t="body.goOut">🚪 出門前往（點擊後有過場）</span><span class="muted" id="loc-city" style="color:#a09aa7"></span></div>
       <div class="loc-grid">
         <div class="pixel-box loc wide homebtn" data-act="go" data-go="residences"><div class="row"><div><h4 data-t="body.ppl.qing"></h4><p data-t="body.ppl.qing.d"></p></div><div style="text-align:right"><span class="tag gray" data-t="body.ppl.qing.tag"></span></div></div></div>
@@ -1098,6 +1101,10 @@ const ODDS={
   ,kyaPiaoCara:{name:'部票的運輸隊與東家需求（07zzzf_piaocara.js，續五十九）：部票核下後幾旬到（備市 5～8 月不到，等九月）、運量（單位）、停在院子每旬開銷（兩）、東家配貨（各貨佔運量幾成）、東家估價時茶的加重、要的回貨＝配貨東家價值×ratio、皮的分配（佔回貨價值幾成；furBy 照流派：晉商各種皮都要、京幫只要紅狐與貂皮）、回貨最多佔運量幾成',lag:4,cap:300,upkeep:20,mix:{brickTea:0.5,fineTea:0.2,silk:0.1,cloth:0.1,sundry:0.1},w:{fineTea:1.5,brickTea:1.2},ratio:1.0,fur:{squirrel:0.6,foxSable:0.25,hide:0.15},furBy:{jin:{squirrel:0.6,foxSable:0.25,hide:0.15},jing:{foxSable:1}},fit:0.9}
   ,kyaLetter:{name:'給東家寫信與合帳（07zzzj_letter.js）：回信幾旬、每張部票要錢上限基數、每張部票五格東家價值、每張部票運量、加分格門檻（超額率）、死格門檻（不足率）、加分格壓中加成（白銀增幅、需求減幅）、連續未達標幾年辭退、實績積木放信裡加知名度與賞銀',replyLag:2,silverBase:1000,goodsValPerPiao:1200,goodsCapPerPiao:300,bonusThr:[0.10,0.25],shortThr:[0.3334],bonusSilver:0.15,bonusNeedDisc:0.10,failMax:2,blockFame:0.5,blockSilver:100}
   ,kyaBossTutFur:{name:'開局第一年東家的少量試運皮毛需求（07zzzc_boss.js，約兩次蒙古交易的量）：交齊給實績方塊，不列入辭退合帳',jin:{squirrel:40},jing:{foxSable:20}}
+  ,kyaRush:{name:'口外限時急單與撥什庫查沒貨物（07zzzk_rush.js、07zzy_qingfavor.js）：首次出現旬數、冷卻旬數（約每季 1～2 次）、一般與湊貨期限、高利加價、清倉折數、查沒貨物價值上限與折數與風聲、查沒最少空倉',
+    firstT:3,cd:[4,7],dur:2,mixDur:3,ruMul:1.3,mgMul:1.3,mixMul:1.35,dumpMul:0.65,
+    seizeMaxVal:300,seizePayRate:0.55,seizeHeat:0.5,seizeMinRoom:4,
+    seizeGoods:['brickTea','cloth','silk','herb','sundry','squirrel','hide']}
   ,kyaCaravan:{name:'押運隊與順路商隊（07zzzc_boss.js）：托運運費＝base × 單位數的 pow 次方（越少越貴、越多越划算）、一個月最多托運幾單位、到張家口幾旬；損耗照出發月份（灰鼠皮為基準）、皮毛在貨棧過夏的損耗（summer：哪幾個月上旬扣、合計是該皮四月起運損耗的幾成，分月扣），各貨倍率',base:20,pow:0.6,max:300,travel:4,
     loss:{11:0.05,12:0.05,1:0.10,2:0.16,3:0.22,4:0.28,other:0.28},summer:{months:[6,7,8],part:0.5},lossMul:{foxSable:0.67,squirrel:1,hide:1.5,cattle:1.5,woolen:0.25,hardware:0.25,timber:0.1,licorice:0.1,cn:0.1}}
   ,kyaMkt:{name:'同業行市（07zzzd_citymkt.js）：各貨基準價（兩，暫定）、一格＝基準價幾成、另一邊每幾箱跟一格、開局買賣價差、每旬每種貨買賣各幾個佔位單位、每旬朝季節基準回復幾成、最低價（基準價幾成）、各類或各貨的月份係數（暫定，上下約兩成）',
@@ -1838,9 +1845,13 @@ const LINES={
       calm:['施主神色清朗，可見近來諸事順遂。','山門常開，施主得閒便來坐坐。','錢財如流水，施主懂得取捨，便是修行。','今日風和，正好聽一聽鐘聲。'],
       worn:['施主眉間的結，比上回又深了。','人非鐵打，莫把自己逼到牆角。','放下一時，不等於捨棄一世。施主且歇一歇。','貧僧看施主氣色，該多睡些了。']
     },
-    miko:{
-      calm:['請往這邊洗手漱口，再到神前參拜。','今日的籤筒剛換過新籤，施主試試手氣。','願神明保佑貴號生意興隆。','參拜完別急著走，境內的櫻樹正好看。'],
-      worn:['您看起來好累……要不要先在廊下坐一會兒？','御守裡縫了一片艾草，帶在身上能安神。','神明會替您分擔一些的，別一個人扛著。','請慢慢來，參道很長，不用趕。']
+    daoist:{
+      calm:['無量天尊，居士氣色清朗，近來必有順心之喜。','道觀清幽，居士若得空閒，不妨進來喝杯清茶、抽支靈籤。','萬事順其自然，生意亦如行雲流水，急不得、緩不得。','爐香嫋嫋，願太上老君庇佑貴號出入平安。'],
+      worn:['無量天尊……居士眉心緊鎖，心火太旺，該靜坐片刻。','這張安神符帶在身上，莫把所有憂愁都壓在心頭。','人忙久了心就亂，歇上一歇，路才看得清。','道法自然，居士莫與自己過不去，且放寬心。']
+    },
+    lama:{
+      calm:['扎西德勒！遠道行商平安無事，便是佛祖與長生天的眷顧。','來碗熱奶茶吧，茶暖了身子，轉經筒也轉得順當。','酥油燈長明，願口外往來的駝隊與掌櫃一路順風。','今日草原風清，聽一聽法號與誦經聲，心裡最踏實。'],
+      worn:['掌櫃臉色倦得很，先在殿前坐會兒，喝口熱磚茶暖暖身。','草原上的風雪總會過去，別把一身重擔都扛在今朝。','我替你撥動轉經筒，願佛光護佑你今晚睡個安穩覺。','銀子賺不完，身子只有一副，且放慢腳步吧。']
     },
     sansuke:{
       calm:['客官，背給您刷一刷，保管通體舒暢。','今兒湯溫正好，泡久一點也不燙。','客官這身子骨結實，刷起來都有勁。','要不要來壺熱茶？泡完湯喝最潤。'],
@@ -1870,7 +1881,8 @@ const LINES={
     },
     bless:{
       monk:['貧僧替施主誦一段經，願災厄遠離。','願佛祖庇佑，流言自消，施主行事坦蕩。'],
-      miko:['我替您向神明祈福，願一切不好的風聲都散去。','請低頭——願神明替您擋下閒言閒語。']
+      daoist:['貧道替居士誦一段消災經，願一切閒言碎語隨風散去。','太上庇佑，願口舌是非止於山門之外。'],
+      lama:['我替掌櫃點一盞酥油燈誦經祈福，願一切不好聽的風聲都消散。','願佛祖與長生天護持，流言不近身，商路常平安。']
     },
     /* 第二批奇遇（07zzl_tripev2.js）：贊助大相撲、落魄的手藝人、漏夜倒貨的急商、擦身而過 */
     sumo:{
@@ -2003,7 +2015,7 @@ LINES.komon={
   inro2:'「睜大眼睛看清楚！這位便是木戶黃門大人！還不跪下！」',
   inro3:'帳房、櫃夥、學徒全都跪了下去，算盤和帳簿撒了一地。你也跟著跪在地上，頭都不敢抬。',
   read:'老隱居慢慢走到你面前，一件一件數落你做過的事：',
-  met:{temple:'「那日在寺社參道上，老夫便看出你氣色不對。」',onsen:'「那日在溫泉湯屋，老夫便看出你氣色不對。」'},
+  met:{temple:'「那日在寺廟山門前，老夫便看出你氣色不對。」',onsen:'「那日在溫泉湯屋，老夫便看出你氣色不對。」'},
   verdict:'「你靠這些伎倆發家，這份家業，就由老夫替天收回。從今往後，從頭做起吧！」',
   after:'老隱居一行走後，官府的人隨即進門查抄：',
   end:'一夕之間，你在城裡的名聲掃地。家人還在，相熟的朋友還在，其餘的，只能從頭來過。',
@@ -3411,6 +3423,8 @@ const UI_TXT={
   /* —— 恰克圖清國官員的請託（07zzy_qingfavor.js） —— */
   'fav.qPatrol':'夜巡加哨',
   'fav.qPatrol.d':'撥什庫多派人手夜巡，九旬內倉庫失火的機會減半。',
+  'fav.qSeize':'查沒貨物交辦',
+  'fav.qSeize.d':'撥什庫把查獲充公的貨物以約五五折交你處理（貨物行市上限 300 兩，冷卻九旬）。',
   'fav.q.theftAid':'緝賊追贓',
   'fav.q.theftAid.d':'本旬倉庫遭竊：撥什庫帶人追查，追回兩三成的贓貨。',
   'fav.qWh':'租用官倉',
@@ -3436,6 +3450,30 @@ const UI_TXT={
   'fav.qLoan':'領生息銀',
   'fav.qLoan.d':'衙門把一萬兩公款交你生息，一年後還一萬一千二百兩。',
   'qfav.patrol':'撥什庫答應多派人手，九旬內夜裡都有人巡。',
+  'qfav.seize':'撥什庫悄悄撥出一批查沒的「{g}」（市價約 {v} 兩），你以 {p} 兩現銀接手入倉。',
+  /* —— 口外限時急單與突發商機（07zzzk_rush.js） —— */
+  'krush.head':'🔥 限時急單・{t}',
+  'krush.left':'限 {n} 旬',
+  'krush.t.ruTea':'俄商急缺高價換貨',
+  'krush.t.mgKing':'王府大牧主急收',
+  'krush.t.seize':'衙門查沒貨物交辦',
+  'krush.t.dump':'過境駝隊急售清倉',
+  'krush.t.mix':'限時湊貨急單',
+  'krush.q.ruTea':'「車隊明日就要啟程，這批貨十萬火急！你若能當場拿出來，我多給三成皮毛絕不囉嗦！」',
+  'krush.q.mgKing':'「旗裡王府急著辦事，派人四處收貨。價錢我開足三成，只要現貨立刻點清！」',
+  'krush.q.seize':'「剛查沒一批無主私貨，押著也是佔地方。市價不超過三百兩，你拿五五折現銀扛走吧。」',
+  'krush.q.dump':'「急著趕回關內，這批貨懶得再拖，按行市六五折現銀讓給你，要就趕緊搬走！」',
+  'krush.q.mix':'「客人指名要這兩樣貨湊齊交差，三旬內能交齊，我照行市加三成五現銀買斷！」',
+  'krush.give':'交付：{a}',
+  'krush.get':'獲得：{a}',
+  'krush.ok':'（現貨足）',
+  'krush.short':'（尚缺）',
+  'krush.full':'（倉位不足，需 {n} 格空位）',
+  'krush.btnOk':'當場成交（1 行動）',
+  'krush.btnNo':'婉拒',
+  'krush.ag':'白銀 {n} 兩',
+  'krush.tieh':'茶帖 {n}',
+  'krush.ruble':'盧布 {n}',
   'qfav.loan':'領到生息銀 {a} 兩，一年後須還 {b} 兩。',
   'qfav.lic':'取得「{a}」：{b}',
   'fav.qPiao':'代請部票',
@@ -4128,7 +4166,7 @@ const UI_TXT={
   'stress.way.fest':'本城節慶：壓力 −{a}',
   'stress.way.party':'年底忘年會：壓力 −{a}',
   'stress.way.idle':'少用行動點數：每省一點，壓力 −{a}',
-  'stress.way.temple':'外城出遊·寺社參拜：壓力 −{a}',
+  'stress.way.temple':'外城出遊·寺廟參拜：壓力 −{a}',
   'stress.way.onsen':'外城出遊·溫泉：壓力 −{a}',
   'stress.rules':'每辦一件事、碰一次釘子，心裡都會多壓一點；日子平順、家人在旁，就慢慢鬆下來。累積到疲憊，每旬行動少一次，交涉時手忙腳亂，進出貨也容易手抖（用加減鈕就不會）；心力交瘁時再少一次行動，上了年紀更傷身；壓力極大時會病倒。',
   'stress.k.ap':'出門辦事',
@@ -4150,20 +4188,20 @@ const UI_TXT={
   'stress.k.fest':'節慶',
   'stress.k.party':'忘年會',
   'stress.k.famwalk':'闔家同遊',
-  'stress.k.temple':'寺社參拜',
+  'stress.k.temple':'寺廟參拜',
   'stress.k.gift':'捐香油錢',
   'stress.k.company':'有人作伴',
   'stress.k.onsen':'溫泉',
   'trip.title':'🧳 外城出遊',
-  'trip.intro':'離開店裡走走，花的是白銀。寺社近、不花錢；溫泉遠一些，要花上三次行動；到外城友人家作客要離家好幾旬。',
-  'trip.temple':'⛩️ 寺社參拜',
-  'trip.temple.d':'到城外的古寺上香、求籤，聽聽鐘聲。參拜不花錢，香油錢隨意。每旬一次。',
+  'trip.intro':'離開鋪子到城外走走，紓解心頭壓力。寺廟就在城外、上香不花錢，香油錢隨喜。',
+  'trip.temple':'🙏 寺廟參拜',
+  'trip.temple.d':'到城外的寺廟上香、求籤，聽聽鐘聲與誦經聲，或許還會遇見廟裡的和尚、道士或喇嘛。參拜不花錢，香油錢隨意。每旬一次。',
   'trip.onsen':'♨️ 溫泉',
   'trip.onsen.d':'到山間的溫泉旅籠泡湯住一晚。每旬一次。',
   'trip.meta':'行動 {ap} 點·{c}·壓力 −{r}',
   'trip.free':'免費',
-  'trip.hatsu':'初詣',
-  'trip.hatsuTag':'正月初詣，人潮洶湧',
+  'trip.hatsu':'正月上頭香',
+  'trip.hatsuTag':'正月初一上頭香，人潮洶湧',
   'btn.tripGiftDo':'奉納香油錢',
   'btn.tripGiftSkip':'不捐，直接參拜',
   'trip.gift.h':'香油錢（白銀）：{a} 兩',
@@ -4190,22 +4228,24 @@ const UI_TXT={
   'btn.tripCompNo':'婉拒（好感 −{a}）',
   'trip.log.no.temple':'想一起去參拜，被婉拒了，好感 −{g}。',
   'trip.log.no.onsen':'想一起去泡溫泉，被婉拒了，好感 −{g}。',
-  'trip.log.with.temple':'一同到寺社參拜，好感 +{g}。',
+  'trip.log.with.temple':'一同到寺廟參拜，好感 +{g}。',
   'trip.log.with.onsen':'一同去泡溫泉，由你作東，好感 +{g}。',
   'trip.log.bather':'在溫泉裡坦誠相見，好感 +{g}。',
   'trip.bond':'溫泉同浴',
-  'trip.fig.monk':'住持',
-  'trip.fig.miko':'巫女',
+  'trip.fig.monk':'和尚',
+  'trip.fig.daoist':'道士',
+  'trip.fig.lama':'喇嘛',
   'trip.fig.sansuke':'三助',
-  'trip.figTag.monk':'寺社',
-  'trip.figTag.miko':'寺社',
+  'trip.figTag.monk':'寺廟',
+  'trip.figTag.daoist':'寺廟',
+  'trip.figTag.lama':'寺廟',
   'trip.figTag.sansuke':'湯屋',
   'trip.bather.eff':'{f} 好感 +{g}',
   'trip.bather.newEff':'結識 {f}，好感 +{g}',
   'trip.comp.eff':'{f} 好感 +{g}',
   'trip.comp.relief':'有人作伴，壓力再 −{r}',
   'btn.tripGo.onsen':'前往溫泉',
-  'trip.done.temple':'⛩️ 寺社參拜',
+  'trip.done.temple':'🙏 寺廟參拜',
   'trip.done.onsen':'♨️ 溫泉',
   'trip.eff':'壓力 −{r}',
   'trip.fig.peddler':'賣藥郎',
@@ -5137,7 +5177,7 @@ const MSG_TXT={
   'doFavor.sellAidFull':'倉庫放不下，這批貨沒法接手。',
   'doFavor.lessenHeld':'你手上已有一張御赦免狀，用掉之前不必再求。',
   'hatsu.open':'正月初詣，參道擠得水洩不通，一步一步跟著人潮往本堂挪。',
-  'hatsu.item':'參道旁的石燈籠下，有人落下一件「{n}」。你在社務所等了半晌，始終沒人來領，巫女便請你收下。',
+  'hatsu.item':'廟前石燈籠下，有人落下一件「{n}」。你在廟裡等了半晌，始終沒人來領，道士便請你收下。',
   'hatsu.oiran':'人潮裡一陣香風，原來是「{n}」也來初詣。她認出你，笑著道了聲新年好，又被人群帶走了。',
   'hatsu.official':'排隊等著搖鈴時，前頭一位便服的中年人回過頭來——竟是{t}「{n}」。他擺擺手示意別聲張，與你互道了新年。',
   'hatsu.thief':'在賽錢箱前擠成一團時，有人撞了你一下。等你回過神，腰間的錢袋已經輕了不少。',
@@ -5505,16 +5545,16 @@ const MSG_TXT={
   /* —— 店員偶發事件（07zt_staffevents.js） —— */
   'sev.short':'現款不夠。',
   'stress.shake':'手一抖，從 {a} 滑到了 {b}。可以用加減鈕修正。',
-  'trip.fx.temple':'前往城外的古寺……',
-  'trip.fxSub.temple':'寺社參拜',
+  'trip.fx.temple':'前往城外的寺廟……',
+  'trip.fxSub.temple':'寺廟參拜',
   'trip.fx.onsen':'翻過山嶺，前往溫泉……',
   'trip.fxSub.onsen':'溫泉',
   'trip.comp.no':'你婉拒了{f}，他有些掃興。好感 −{g}。',
   'trip.fxSubWith.temple':'與{f}同行',
   'trip.fxSubWith.onsen':'與{f}同行',
-  'trip.arrive.temple':'穿過鳥居，參道兩旁香煙繚繞。賽錢箱就在本堂前，要放多少香油錢？',
-  'trip.arrive.hatsu':'正月初詣，鳥居外就排起了長龍。好不容易擠到賽錢箱前，要放多少香油錢？',
-  'trip.done.temple':'你在本堂前合掌，香煙裊裊，鐘聲一響，心裡的雜念散了大半。',
+  'trip.arrive.temple':'跨過山門，殿前香煙繚繞。功德箱就在大殿前，要添多少香油錢？',
+  'trip.arrive.hatsu':'正月初一上頭香，山門外就排起了長龍。好不容易擠到功德箱前，要添多少香油錢？',
+  'trip.done.temple':'你在大殿前合掌上香，香煙裊裊，鐘磬一響，心裡的雜念散了大半。',
   'trip.done.onsen':'泡在熱湯裡看著山色，一身的疲憊隨著水氣蒸散。夜裡睡得格外安穩。',
   'wife.help.bully':'你當著全店的面把{n}叫來，他收拾包袱走了。夥計們這幾天說話都小聲了些。',
   'wife.help.quarrel':'你說老闆娘看帳是天經地義。二掌櫃{n}嘴上應了，臉色卻不好看。',
@@ -5669,6 +5709,12 @@ const MSG_TXT={
   ,'ltr.cantRot':'周圍被擋住了，這塊方塊轉不過去。'
   ,'ltr.sent':'書信已封緘交驛站寄往張家口，約兩旬後有回音。'
   ,'guide.done':'🏮 開業指引完成！恰克圖的門道已經摸清，接下來就看掌櫃大展身手了。'
+  ,'qSeize.room':'倉庫空位不足，裝不下這批查沒貨物。'
+  ,'qSeize.silver':'現銀不足，至少要準備 {a} 兩才能接下查沒貨物。'
+  ,'krush.short':'手頭現貨或銀兩不足，還沒辦法當場交割。'
+  ,'krush.room':'倉庫空位不足（還差 {n} 格），先清出倉位再接單。'
+  ,'krush.done':'🔥 急單當場成交！交付 {a}，換得 {b}。'
+  ,'krush.decline':'已婉拒這筆限時急單。'
 };
 /** 取訊息並代入 {變數}。 */
 function MSG(key,vars){
@@ -6106,6 +6152,8 @@ const NEWS_TXT={
   'kya.closeSeason':'🏛️【備市】開市季落幕，俄商陸續回國；進入備市期，可向清國官員代請今年部票。',
   'kya.mgSeason':'🐫【蒙古】換季了，新一輪蒙古商人趕著貨隊進了恰克圖。',
   'kya.mgVoid':'🤝【交易】蒙古商人「{n}」回草原去了，沒談完的生意作罷，貨搬回貨棧。',
+  'kya.rushNew':'🔥【急單】「{n}」找上門來——{t}（限 {d} 旬內當場交割）！',
+  'kya.rushExp':'🔥【急單】「{n}」那筆限時急單已過期作罷。',
   'kr.permitExp':'📜【許可】五月換新，去年的{p}已到期失效，派商隊前須重新請領。',
   'kr.yardFee':'🐫【院子】商路商隊仍有貨滯留院子未卸完，本旬付院子開銷 {a} 兩。',
   'ltr.newQ':'✉️【總號】新的一季開始，可到「東家」分頁提筆寫信向總號要銀、報實績。',
@@ -6152,7 +6200,7 @@ const NEWS_FMT={head:/^[^【]*【[^】]*】/,tagEnd:/^[^】]*】/,paren:/（[^�
  *  NEWS_SEA／NEWS_LAND：忘年會上優先由船長／押運開口的話題。 */
 const NEWS_CAT={
   firm:["of.forget","mv.agree","mv.cancel","mv.void.dead","mv.void.jail","mv.void.enemy","mv.void.gone","mv.expire","mv.lastTurn","mv.arrive","mv.arriveSys","mv.yearRoad","mv.gmOut","of.meet","kake.unlock","kake.unlockMine","branch.open","branch.closed","relief.soup","sev.quit","sev.poached","newGame.1","chief.uneasy","empTick.1","charity.1","smugTick.5","enemy.introQuit","kya.piaoGrant","kya.piaoJoin","pc.arrive","ltr.sent","ltr.reply","ltr.auditOk","ltr.auditBon","ltr.auditShort","boss.block","lang.jr","lang.staff","kya.rentEnd"],
-  market:["sumo.open","sumo.open0","daimyo.pass","rival.heir","rival.heirF","rivalDump","luxDry","luxBurst","setEv.3","setEv.6","setEv.8","setEv.9","rival.good","rival.bad","rival.bad.fire","rival.bad.theft","rival.bad.wreck","kya.openSeason","kya.nextBatch","kya.closeSeason","kya.mgSeason","kya.mgVoid","kya.done","kya.void","kya.beaten","troupe.come","cityTick.1","cara.go","cara.arrive","kr.back","lang.mer"],
+  market:["sumo.open","sumo.open0","daimyo.pass","rival.heir","rival.heirF","rivalDump","luxDry","luxBurst","setEv.3","setEv.6","setEv.8","setEv.9","rival.good","rival.bad","rival.bad.fire","rival.bad.theft","rival.bad.wreck","kya.openSeason","kya.nextBatch","kya.closeSeason","kya.mgSeason","kya.mgVoid","kya.rushNew","kya.rushExp","kya.done","kya.void","kya.beaten","troupe.come","cityTick.1","cara.go","cara.arrive","kr.back","lang.mer"],
   disaster:["bandit.home.sea","bandit.home.land","bandit.smugRobbed","holdTheft.1","holdTheft.2","holdTheft.3","setEv.1","setEv.2","setEv.4","setEv.5","thieves.2","invUpkeep.1","riot.1","arson.1","tea.spoil","tea.scrap","cara.summer"],
   official:["works.roadOk","urge.start","urge.end","urge.push","urge.refuse","urge.kyusaiDone","works.portOk","works.kokuOk","extort.report.fall","extort.report.stay","ronin.appoint","ronin.promote","bandit.quelled.sea","bandit.quelled.land","relief.import","relief.build","inspection.2","inspection.3","officialFall.1","officialFall.2","officialFall.3","peopleMove.official","officialExtort.1","regionTick.1","appGrant.1","tribute.ok","tribute.fail","kr.permitExp"],
   trouble:["komon.judge","komon.gmOut","urge.kyusaiFail","urge.yamiCaught","komon.rumor","komon.rumor.near","cm.fail","kake.fail","kake.fail.banto","kake.bad.half","kake.bad.all","rush.fineNews","artisan.fail","escort.risk","sev.creditor","officialExtort.2","evalCartel.1","evalCartel.2","smugTick.2","smugTick.3","smugTick.4","exileTick.1","exileTick.2","exileTick.3","assassinate.1","scheme.frame","scheme.suppress","kr.late","kr.yardFee"],
@@ -6181,7 +6229,10 @@ const CHANGELOG=[
     '「座商」全面改稱「蒙古商人」，並改為甲、乙兩批各八位隔季輪流往返恰克圖與草原（木材與甘草隔季出現）；名冊會標示本季在城或本季回草原，好感與往來帳目完整保留。',
     '大管帳與小管帳的商才門檻統一調整為 40（大管帳維持須會俄語、櫃夥升出撥子須會蒙語），避免小管帳滿期後因能力不足升不上去。',
     '新增口外初期開業指引（共五步三階段）：開局跨旬引導前往「蒙古官商」拜訪蒙古商人並將好感升至 30、於「交易」分頁開談並推進完成首筆蒙古交易、最後前往「清國官商」拜會清國官員；面板內同步顯示指引卡與金框高亮，本旬行動點數用完時自動提示先推進一旬，亦可隨時點「不用帶了」關閉。',
-    '開局首頁標題「口外事情」左側改為駱駝圖示，後方四字以無底框純文字依序立體翻轉傾斜飄動，呈現迎風起伏的柔和波浪感。'
+    '開局首頁標題「口外事情」左側改為駱駝圖示，後方四字以無底框純文字依序立體翻轉傾斜飄動，呈現迎風起伏的柔和波浪感。',
+    '新增「限時急單與突發商機」：約每季隨機出現一至兩次、期限二至三旬的高利機會（含俄商急缺高價換貨、王府大牧主急收、衙門查沒貨物交辦、過境駝隊急售清倉與限時湊貨急單），於主畫面顯示急單卡，消耗一點行動點數即可當場交割，不佔夥計名額，過期或婉拒皆無懲罰。',
+    '撥什庫人物卡新增「查沒貨物交辦」請託：可請撥什庫將查獲充公的貨物以約五五折現銀交你處理（貨物行市上限 300 兩，冷卻九旬）。',
+    '出遊功能調整：移除溫泉選項並將「寺社」改稱「寺廟」（含山門、大殿與功德箱等口外在地化用語），廟中人物保留和尚、將巫女改為道士，並新增喇嘛與對應祈福及問候台詞。'
   ]},
   {date:'2026年11月30日',items:[
     '恰克圖同業增加為每局十五至二十家：約一半是晉商；其餘按京幫最多、客幫其次、口外商最少分配。番付、例會與交易大廳都會使用這批同業。',
@@ -9284,9 +9335,9 @@ const MX_ROLE={rival:'owner',official:'official',manager:'manager',broker:'manag
 /** 舊介面：依舊的參數物件 o＝{seed,gender,age,role} 畫圖並回傳 data URL（夫人頭像用）。 */
 function ptDraw(o){return mixUrl({id:o.seed,sex:o.gender,age:o.age,role:MX_ROLE[o.role]||'',eth:o.eth||'han'})}
 
-/** 名冊以外的人物：kind＝monk 和尚（畫成喇嘛）／novice 小沙彌／miko／sansuke／peddler／artisan／hawker／elder；seed 決定長相。 */
+/** 名冊以外的人物：kind＝monk 和尚／daoist 道士／lama 喇嘛／novice 小沙彌／sansuke／peddler／artisan／hawker／elder；seed 決定長相。 */
 function portraitFigure(kind,seed,px){
-  const F={monk:{eth:'lama',age:58,role:'lama'},novice:{eth:'lama',age:12,role:'lama'},miko:{sex:'f',age:19},sansuke:{age:36,role:'clerk'},
+  const F={monk:{eth:'lama',age:58,role:'lama'},daoist:{eth:'han',age:54,role:'owner'},lama:{eth:'lama',age:46,role:'abbot'},novice:{eth:'lama',age:12,role:'lama'},sansuke:{age:36,role:'clerk'},
     peddler:{age:44,role:'clerk'},artisan:{age:50,role:'clerk'},hawker:{age:38,role:'manager'},elder:{age:68,role:'owner'}}[kind]||{age:40,role:'clerk'};
   return ptImg(mixUrl(Object.assign({id:kind+'|'+seed,sex:'m',eth:'han'},F)),px);
 }
@@ -9603,6 +9654,7 @@ function renderHome(){
   {const w=$('#home-wh');if(w)w.innerHTML=whCardHtml()}   // 貨棧（2026-11-26 從鋪內移到主畫面）
   {const fw=$('#fest-walk');if(fw)fw.innerHTML=festWalkHtml()}   // 節慶當旬：逛祭典（07zf_festwalk.js）
   {const gm=$('#guild-meet');if(gm)gm.innerHTML=meetHomeHtml()}   // 例會旬：問屋公會例會（07yb_meeting.js）
+  {const rh=$('#home-rush');if(rh&&typeof kyaRushHtml==='function')rh.innerHTML=kyaRushHtml()}   // 限時急單（07zzzk_rush.js）
   // 官員、同業的人數改在「官商往來」分類裡顯示（07_ui_people.js 的 SHEETS.ppl_pick，2026-11-26）
   const tip=$('#home-tip');
   if(!G.intros.length){tip.innerHTML=UT('home.tipNoIntro');tip.classList.remove('hidden')}
@@ -14985,7 +15037,7 @@ const stressDeathAdd=age=>G&&G.stressExhLast&&age>=ST().oldAge?ST().oldDeath:0;
 {const _u=updateAP;updateAP=function(){_u.apply(this,arguments);const e=document.getElementById('d-ap');if(e&&G){const t=stressTier();e.classList.toggle('tired',t===1);e.classList.toggle('worn',t>=2)}}}
 /* ---------- 身心狀況視窗 ---------- */
 ACT.stressInfo=()=>{if(G)UI.openSheet('stress')};
-const STRESS_WAYS=['banquet','feast','nominate','fest','party','idle','temple','onsen'];
+const STRESS_WAYS=['banquet','feast','nominate','fest','party','idle','temple'];
 SHEETS.stress=()=>{
   const t=stressTier(),s=stressNow(),O=ST(),cols=['#4f8a4f','#c9a23a','#c0603a','#8a2f2f'];
   let h='<div class="card"><div class="row"><b style="font-size:16px;color:'+cols[t]+'">'+UT('stress.tier.'+t)+'</b></div>';
@@ -15019,7 +15071,7 @@ function tripBlock(k){
 }
 SHEETS.trip=()=>{
   let h='<div class="notice tiny">'+UT('trip.intro')+'</div>';
-  ['temple','onsen'].forEach(k=>{
+  ['temple'].forEach(k=>{
     const T=ODDS.trip[k],b=tripBlock(k);
     h+='<div class="card"><b>'+UT('trip.'+k)+'</b><div class="tiny muted" style="margin:3px 0">'+UT('trip.'+k+'.d')+'</div>'
       +(k==='temple'&&hatsuNow()?'<div class="tiny" style="color:#9b2c3a">'+UT('trip.hatsuTag')+'</div>':'')
@@ -15111,7 +15163,7 @@ function tripArrive(k,f,gift,quiet){
   const TE=quiet?{}:tripEnc(k);                    // 出遊奇遇：一趟最多一件；三助換人（07zzk_tripev.js）
   let h='<div class="text-prose" style="margin-bottom:6px">'+MSG('trip.done.'+k)+'</div>';
   // 當地的人
-  if(k==='temple'){const fig=chance(0.5)?'monk':'miko';h+=tripFigCard(fig,worn,TE);h+=tripEncCard(TE);
+  if(k==='temple'){const fig=pick(['monk','daoist','lama']);h+=tripFigCard(fig,worn,TE);h+=tripEncCard(TE);
     if(hatsuNow()){                                // 正月初詣：一月上旬參拜，比照逛祭典抽一件臨時事件（07zf_festwalk.js 的 festWalkRoll）
       const fv=G.festival;G.festival=UT('trip.hatsu');let ev;try{ev=festWalkRoll('hatsu')}finally{G.festival=fv}
       h+='<div class="small" style="margin:6px 0 2px">'+esc(MSG('hatsu.open'))+'</div><div class="card" style="display:flow-root;margin-bottom:6px">'+(ev.cid?portraitHtml(ev.cid,48):'')+'<div class="small">'+esc(ev.txt)+'</div><div class="tiny" style="margin-top:4px;color:'+(ev.bad?'#1e7e34':'#9b2c3a')+'">'+esc(ev.eff)+'</div></div>'}}
@@ -15697,11 +15749,12 @@ ACT.introReplay=()=>introOpen(true);
 const Q_LIC={qWh:'wh',qStaff:'staff',qHorse:'horse'};
 /** 建一項清國請託：名稱、說明從 fav.q.<鍵>（沿用的舊鍵）或 fav.<鍵>（新鍵）取。 */
 function qFav(k,rank,o){
-  const tk=Q_LIC[k]||k==='qPatrol'||k==='qLoan'||k==='qPiao'?'fav.'+k:'fav.q.'+k;
+  const tk=Q_LIC[k]||k==='qPatrol'||k==='qSeize'||k==='qLoan'||k==='qPiao'?'fav.'+k:'fav.q.'+k;
   return Object.assign({k,rank,pos:['qing_0'+rank],qing:true,name:UT(tk),desc:UT(tk+'.d',{fee:fmt(ODDS.kyaPiao.fee),fee2:fmt(ODDS.kyaPiao.direct)})},o||{});   // 說明裡的金額照數值表
 }
 FAVORS.qing=[
   qFav('qPatrol',1,{cd:9}),
+  qFav('qSeize',1,{cd:9}),
   qFav('qWh',2,{apply:true,lic:'wh'}),
   qFav('qStaff',2,{apply:true,lic:'staff'}),
   qFav('qPiao',3,{pos:['qing_03','qing_05']}),
@@ -15722,6 +15775,23 @@ FAVORS.qing=[
 }}
 
 REG_FAVOR.qPatrol=()=>{G.flags.patrol=G.turn+9;return UT('qfav.patrol')};
+/** 撥什庫「查沒貨物交辦」：抽一批行市上限 300 兩的查沒貨，五五折現銀接手入倉（07zzzk_rush.js 共用）。 */
+function kyaRollSeizeLot(room){
+  const O=ODDS.kyaRush,pool=O.seizeGoods.filter(k=>KG[k]&&((ODDS.kyaMkt&&ODDS.kyaMkt.base&&ODDS.kyaMkt.base[k])||KG[k].val||10)>0);
+  const k=pick(pool),price=(ODDS.kyaMkt&&ODDS.kyaMkt.base&&ODDS.kyaMkt.base[k])||KG[k].val||10,u=KG[k].u||1;
+  const maxByVal=Math.max(1,Math.floor(O.seizeMaxVal/price));
+  const maxByRoom=Math.max(1,Math.floor(Math.max(u,room)/u));
+  const hi=Math.min(maxByVal,maxByRoom),lo=Math.max(1,Math.floor(hi*0.6));
+  const q=Math.max(1,Math.min(hi,rint(lo,hi))),val=Math.round(q*price),pay=Math.max(10,Math.round(val*O.seizePayRate));
+  return {k,q,val,pay,units:q*u};
+}
+REG_FAVOR.qSeize=()=>{
+  const room=Math.max(0,kyaCap()-kyaAllUnits()),lot=kyaRollSeizeLot(room);
+  payPublic('spend.favor',lot.pay);
+  G.kinv[lot.k]=(G.kinv[lot.k]||0)+lot.q;
+  G.heat=clamp((G.heat||0)+ODDS.kyaRush.seizeHeat,0,100);
+  return UT('qfav.seize',{g:kgTxt(lot.k,lot.q),v:fmt(lot.val),p:fmt(lot.pay)});
+};
 REG_FAVOR.qLoan=n=>{
   const amt=10000,back=11200;G.silver+=amt;G.debts=G.debts||[];
   G.debts.push({due:G.turn+36,amt:back,cid:n.cid,kind:'qLoan'});
@@ -15749,6 +15819,11 @@ function piaoMin(y){
     if(!piaoSeason())return MSG('kya.piaoSeason');
     if(piaoState().pend)return MSG('kya.piaoPend');
     if(G.silver<piaoFee(n))return MSG('kya.piaoFee',{a:fmt(piaoFee(n))});
+  }
+  if(f&&f.k==='qSeize'){
+    const O=ODDS.kyaRush,room=kyaCap()-kyaAllUnits(),minPay=Math.round(O.seizeMaxVal*O.seizePayRate);
+    if(room<O.seizeMinRoom)return MSG('qSeize.room');
+    if(G.silver<minPay)return MSG('qSeize.silver',{a:fmt(minPay)});
   }
   return _c.apply(this,arguments);
 }}
@@ -18011,6 +18086,186 @@ function letterTick(){
 /* ---------- 壞事鉤子：失火與竊盜記為本季死格 ---------- */
 if(typeof kyaFire==='function'){const _f=kyaFire;kyaFire=function(log){const n0=log?log.length:0,r=_f.apply(this,arguments);if(log&&log.length>n0)letterAddDead('fire');return r}}
 if(typeof thieves==='function'){const _t=thieves;thieves=function(){const r=_t.apply(this,arguments);if(r&&r.includes('損失'))letterAddDead('thief');return r}}
+
+'use strict';
+/* =====================================================================
+ * 07zzzk_rush.js — 口外限時急單與突發高利商機（SANSI_DESIGN_NOTES 續一百零八）
+ *  - 每季約出現 1～2 次（冷卻 ODDS.kyaRush.cd=[4,7] 旬），同時間最多 1 筆，期限 2～3 旬。
+ *  - 過期自動作罷或點「婉拒」皆零懲罰；點「當場成交」扣 1 點行動點數，不佔夥計名額直接交割。
+ *  - 五類商機：
+ *      ruTea  俄商急缺高價換貨（開市期限定，多給三成皮毛或盧布）
+ *      mgKing 蒙古王府／大牧主急收（四季，高於行市三成白銀／茶帖／皮毛）
+ *      seize  衙門查沒貨物交辦（需已結識清國低階官員，上限 300 兩五五折現銀接手）
+ *      dump   過境駝隊／同業急售清倉（四季，備市期權重較高，六五折現銀收貨）
+ *      mix    限時湊貨急單（限 3 旬，兩樣貨湊齊照行市加三成五現銀買斷）
+ * ===================================================================== */
+function kyaRushState(){
+  if(!G.kyaRush)G.kyaRush={cur:null,nextT:ODDS.kyaRush.firstT};
+  return G.kyaRush;
+}
+/** 取得某項口外貨的同業行市基準價（白銀兩）。 */
+const kyaRushPrice=k=>(ODDS.kyaMkt&&ODDS.kyaMkt.base&&ODDS.kyaMkt.base[k])||(KG[k]&&KG[k].val)||10;
+/** 格式化一包交付／獲得物（含白銀、茶帖、盧布與貨物）。 */
+function kyaRushPackTxt(pk){
+  const a=[];
+  Object.entries(pk||{}).forEach(([k,q])=>{
+    if(!q||q<=0)return;
+    if(k==='silver')a.push(UT('krush.ag',{n:fmt(q)}));
+    else if(k==='tieh')a.push(UT('krush.tieh',{n:fmt(q)}));
+    else if(k==='ruble')a.push(UT('krush.ruble',{n:fmt(q)}));
+    else if(KG[k])a.push(kgTxt(k,q));
+  });
+  return a.join('、')||UT('kt.none');
+}
+/** 檢查玩家手頭是否足夠支付 pk。 */
+function kyaRushCanPay(pk){
+  return Object.entries(pk||{}).every(([k,q])=>{
+    if(!q||q<=0)return true;
+    if(k==='silver')return G.silver>=q;
+    if(k==='tieh')return (G.tieh||0)>=q;
+    if(k==='ruble')return (G.ruble||0)>=q;
+    return ((G.kinv&&G.kinv[k])||0)>=q;
+  });
+}
+/** 計算交割後倉庫淨增佔格（正數表需要額外空位）。 */
+function kyaRushNetUnits(give,get){
+  const uOf=pk=>Object.entries(pk||{}).reduce((s,[k,q])=>s+(KG[k]?(KG[k].u||1)*q:0),0);
+  return uOf(get)-uOf(give);
+}
+/** 嘗試產生一筆符合當季與玩家進度的限時急單。 */
+function kyaRushSpawn(){
+  const O=ODDS.kyaRush,K=kyaEnsure(),cap=kyaCap(),scale=clamp(cap/200,1,2.2);
+  const offSeason=G.month>=5&&G.month<=8;
+  const cands=[];
+  // 1. 俄商急缺高價換貨（開市期限定）
+  if(K.batchKey!==null&&K.ru&&K.ru.length){
+    cands.push({w:3,mk:()=>{
+      const m=pick(K.ru),giveK=(G.kinv&&G.kinv.fineTea>=3)?'fineTea':(G.kinv&&G.kinv.silk>=3)?'silk':pick(['fineTea','silk']);
+      const q=Math.max(3,Math.round(rint(4,8)*scale)),val=q*kyaRushPrice(giveK)*O.ruMul;
+      const getK=pick(['squirrel','foxSable','ruble']);
+      const getQ=getK==='ruble'?Math.max(20,Math.round(val/2)):Math.max(2,Math.round(val/kyaRushPrice(getK)));
+      return {id:'ruTea',cid:m.cid,due:G.turn+O.dur-1,give:{[giveK]:q},get:{[getK]:getQ},aff:8,fame:1.5,heat:0};
+    }});
+  }
+  // 2. 蒙古王府／大牧主急收（四季）
+  if(K.seat&&K.seat.length){
+    cands.push({w:3,mk:()=>{
+      const m=pick(K.seat),giveK=pick(['brickTea','brickTea','cloth','sundry']);
+      const q=Math.max(4,Math.round(rint(5,10)*scale)),val=Math.round(q*kyaRushPrice(giveK)*O.mgMul);
+      const mode=pick(['silver','squirrel','tieh']);
+      const get=mode==='silver'?{silver:val}:mode==='tieh'?{tieh:Math.max(20,Math.round(val*1.1))}:{squirrel:Math.max(3,Math.round(val/kyaRushPrice('squirrel')))};
+      return {id:'mgKing',cid:m.cid,due:G.turn+O.dur-1,give:{[giveK]:q},get,aff:8,fame:1,heat:0};
+    }});
+  }
+  // 3. 衙門查沒貨物交辦（需已結識清國低階官員）
+  const qOffs=officialsOf(G.cityId).filter(n=>n.pos&&n.pos.court==='qing'&&n.pos.rank<=2&&R(n.cid).met&&R(n.cid).bond);
+  if(qOffs.length){
+    cands.push({w:offSeason?3:2,mk:()=>{
+      const n=pick(qOffs),lot=kyaRollSeizeLot(Math.max(O.seizeMinRoom,kyaCap()-kyaAllUnits()));
+      return {id:'seize',cid:n.cid,due:G.turn+O.dur-1,give:{silver:lot.pay},get:{[lot.k]:lot.q},aff:5,fame:0,heat:O.seizeHeat};
+    }});
+  }
+  // 4. 過境駝隊／同業急售清倉（備市期權重更高）
+  const res=resident().filter(n=>n.role!=='smuggler');
+  if(res.length){
+    cands.push({w:offSeason?4:2,mk:()=>{
+      const n=pick(res),k=pick(['squirrel','hide','herb','cloth','timber','licorice']);
+      const price=kyaRushPrice(k),u=KG[k].u||1;
+      const q=Math.max(4,Math.min(Math.floor(40/u),Math.round(rint(8,16)*scale/u)));
+      const pay=Math.max(40,Math.round(q*price*O.dumpMul));
+      return {id:'dump',cid:n.cid,due:G.turn+O.dur-1,give:{silver:pay},get:{[k]:q},aff:5,fame:0.5,heat:0};
+    }});
+  }
+  // 5. 限時湊貨急單（限 3 旬，可去同業行市掃貨湊齊）
+  const mixPool=res.length?res:(K.seat||[]);
+  if(mixPool.length){
+    cands.push({w:2,mk:()=>{
+      const who=pick(mixPool),pair=pick([['herb','sundry'],['brickTea','cloth'],['cloth','sundry'],['herb','brickTea']]);
+      const q1=Math.max(3,Math.round(rint(3,6)*scale)),q2=Math.max(3,Math.round(rint(3,6)*scale));
+      const val=Math.round((q1*kyaRushPrice(pair[0])+q2*kyaRushPrice(pair[1]))*O.mixMul);
+      return {id:'mix',cid:who.cid,due:G.turn+O.mixDur-1,give:{[pair[0]]:q1,[pair[1]]:q2},get:{silver:val},aff:8,fame:1.5,heat:0};
+    }});
+  }
+  if(!cands.length)return null;
+  const tot=cands.reduce((s,c)=>s+c.w,0);let roll=rnd()*tot;
+  for(const c of cands){roll-=c.w;if(roll<=0)return c.mk()}
+  return cands[0].mk();
+}
+/** 每旬推進時檢查急單過期與新觸發。 */
+function kyaRushTick(){
+  if(!G||G.ended)return;
+  const S=kyaRushState(),O=ODDS.kyaRush;
+  if(S.cur&&G.turn>S.cur.due){
+    pushNews(NEWS('kya.rushExp',{n:nameOf(S.cur.cid)}));
+    S.cur=null;S.nextT=G.turn+rint(O.cd[0],O.cd[1]);
+    return;
+  }
+  if(!S.cur&&G.turn>=S.nextT){
+    const r=kyaRushSpawn();
+    if(r){
+      S.cur=r;
+      pushNews(NEWS('kya.rushNew',{n:nameOf(r.cid),t:UT('krush.t.'+r.id),d:r.due-G.turn+1}));
+    }else{
+      S.nextT=G.turn+1;
+    }
+  }
+}
+{const _a=advanceTurn;advanceTurn=function(){const r=_a.apply(this,arguments);try{kyaRushTick()}catch(e){console.error(e)}return r}}
+/** 主畫面急單卡片 HTML。 */
+function kyaRushHtml(){
+  if(!G||G.ended)return '';
+  const cur=kyaRushState().cur;if(!cur)return '';
+  const left=Math.max(1,cur.due-G.turn+1),c=CH(cur.cid);
+  const canPay=kyaRushCanPay(cur.give);
+  const needU=kyaRushNetUnits(cur.give,cur.get),room=kyaCap()-kyaAllUnits(),roomOk=needU<=room;
+  const ok=canPay&&roomOk;
+  const payTag='<span class="'+(canPay?'down':'up')+'">'+UT(canPay?'krush.ok':'krush.short')+'</span>';
+  const roomTag=roomOk?'':' <span class="up">'+UT('krush.full',{n:needU-room})+'</span>';
+  return '<div class="pixel-box rush-card">'
+    +'<div class="row"><b>'+UT('krush.head',{t:UT('krush.t.'+cur.id)})+'</b><span class="tag red">'+UT('krush.left',{n:left})+'</span></div>'
+    +'<div style="display:flow-root;margin-top:4px">'+portraitHtml(cur.cid,46)
+    +'<div class="small"><b>'+esc(c?c.name:nameOf(cur.cid))+'</b>'+(c&&c.title?' <span class="tiny muted">'+esc(c.title)+'</span>':'')+'</div>'
+    +'<div class="tiny" style="margin-top:2px">'+UT('krush.q.'+cur.id)+'</div></div>'
+    +'<div class="tiny" style="margin-top:5px">'+UT('krush.give',{a:kyaRushPackTxt(cur.give)})+' '+payTag+'</div>'
+    +'<div class="tiny">'+UT('krush.get',{a:kyaRushPackTxt(cur.get)})+roomTag+'</div>'
+    +'<div class="row" style="justify-content:flex-end;gap:6px;margin-top:6px">'
+    +'<button class="pixel-btn btn-sm" data-act="rushDecline">'+UT('krush.btnNo')+'</button>'
+    +'<button class="pixel-btn btn-sm btn-gold" data-act="rushAccept"'+(ok?'':' disabled')+'>'+UT('krush.btnOk')+'</button>'
+    +'</div></div>';
+}
+/** 當場成交（消耗 1 點行動點數）。 */
+ACT.rushAccept=()=>{
+  const S=kyaRushState(),cur=S.cur;if(!cur)return;
+  if(!kyaRushCanPay(cur.give)){toast(MSG('krush.short'));return}
+  const needU=kyaRushNetUnits(cur.give,cur.get),room=kyaCap()-kyaAllUnits();
+  if(needU>room){toast(MSG('krush.room',{n:needU-room}));return}
+  if(!spendAP())return;
+  Object.entries(cur.give).forEach(([k,q])=>{
+    if(k==='silver')payPublic('spend.trade',q);
+    else if(k==='tieh')G.tieh=(G.tieh||0)-q;
+    else if(k==='ruble')G.ruble=(G.ruble||0)-q;
+    else G.kinv[k]=(G.kinv[k]||0)-q;
+  });
+  Object.entries(cur.get).forEach(([k,q])=>{
+    if(k==='silver')G.silver+=q;
+    else if(k==='tieh')G.tieh=(G.tieh||0)+q;
+    else if(k==='ruble')G.ruble=(G.ruble||0)+q;
+    else G.kinv[k]=(G.kinv[k]||0)+q;
+  });
+  if(cur.aff&&R(cur.cid)){R(cur.cid).met=true;setAff(R(cur.cid),Math.min(100,(R(cur.cid).aff||0)+cur.aff))}
+  if(cur.fame&&typeof addFame==='function')addFame(cur.fame);
+  if(cur.heat)G.heat=clamp((G.heat||0)+cur.heat,0,100);
+  if(typeof bzFurAdd==='function')bzFurAdd(cur.get);
+  const msg=MSG('krush.done',{a:kyaRushPackTxt(cur.give),b:kyaRushPackTxt(cur.get)});
+  S.cur=null;S.nextT=G.turn+rint(ODDS.kyaRush.cd[0],ODDS.kyaRush.cd[1]);
+  toast(msg,4800);sfx.coin();if(typeof coinFx==='function')coinFx();UI.render();
+};
+/** 婉拒急單（無懲罰）。 */
+ACT.rushDecline=()=>{
+  const S=kyaRushState();if(!S.cur)return;
+  S.cur=null;S.nextT=G.turn+rint(ODDS.kyaRush.cd[0],ODDS.kyaRush.cd[1]);
+  toast(MSG('krush.decline'));sfx.tap();UI.render();
+};
 
 'use strict';
 /* ★檔案總覽：啟動與全域事件
