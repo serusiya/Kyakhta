@@ -546,8 +546,8 @@ const NAMES={
   licRank:['','小吏','吏員','屬官','主事','長官','上官'],   // 許可等級以核發者的層級稱呼，不說「幾階」
   /* 開局商幫流派（第四節）：目前開放晉商、京幫兩幫；沒有本業與資源等級（1b-3），兩幫差別只在說明與東家要的皮（ODDS.kyaPiaoCara.furBy）；family＝大掌櫃的姓 */
   school:{
-    jin:{name:'晉商',firm:'大德玉',family:'賈',style:'貨源與本錢',tip:'資源豐富，可以要的貨物與數量較多，但東家各種皮毛都要，無額外官員好感加成、種族加成。'},
-    jing:{name:'京幫',firm:'恆聚和',family:'閻',style:'銷路與官面',tip:'資源較少，可以要的貨物與數量較少，但東家只要紅狐與貂皮，清國官員好感有加成、滿族有加成。'}
+    jin:{name:'晉商',firm:'大德玉',family:'賈',style:'貨源與本錢',tip:'一月到任，從零開始：先做蒙古生意、打點官員請部票。資源豐富，可以要的貨物與數量較多，但東家各種皮毛都要，無額外官員好感加成、種族加成。自立要攢一萬兩。'},
+    jing:{name:'京幫',firm:'恆聚和',family:'閻',style:'銷路與官面',tip:'九月到任，部票在手、已入八甲，帶著一部票的貨（綢緞、布疋多，茶少）和大小管帳各一，本錢五千兩；沒有出撥子；東家只要紅狐與貂皮，清國官員、滿族好感有加成。但東家規矩多，自立要攢兩萬兩，較難做大。'}
   },
 
   /* 主角、子女的名字候選 */
@@ -1062,6 +1062,7 @@ const ODDS={
     bjV:[900,1600],fineP:0.5,fineMax:0.25,silkP:0.5,silkMax:0.2,foxBig:0.3,foxSmall:0.15,freeV:[400,900],freeCap:2,
     mgBrick:0.9,mgOthers:['cloth','silk','herb','sundry'],mgFine:0.2,mgV:[240,540],seatPrem:[1.05,1.2],   // 蒙古商人要的貨：磚茶出現機率、其他候選、細茶出現機率（拉開跨區價差與單筆貨量）
     base:28,step:0.65,floor:0.12,bigSlow:0.75,mgFast:1.8,affTrade:30,affWin:10,startMax:25,
+    mgSmall:{max:9,fast:1.5},mgRefuse:{gap:0.5,cool:3,aff:5},   // #141 蒙古商人：好感不到 affTrade 時做零星買賣（每樣貨最多 max、進度再乘 fast）；喊價超過底線 gap 就拒談，cool 旬內不理你，好感 −aff
     hallRivalN:[10,15],hallRivalStartOpen:[15,70],hallRivalStart:[10,45],hallRivalSpeed:[8,18],hallRivalHaulP:0.25,interveneAffLoss:3,   // 俄國交易大廳：每批同業先談筆數、開局／換批起始進度、每旬進度、成交記滿載機率、同場競談同業好感損失
     visit:{ruSmall:15,ruBig:35,mg:40},visitGain:[10,16],
     face:[-0.2,0,0.15,0.35],readMax:0.3,readMin:0.04,readPer:0.0026,seeDiv:120,   // 表情：差距門檻（喊價比底線多幾成）；臉色偏差＝readMax−商才×readPer（不低於 readMin）；看穿做戲的機率＝商才÷seeDiv
@@ -1070,13 +1071,17 @@ const ODDS={
   ,kyaWh:{name:'倉位與官倉（07zzz_trade.js）：自家倉庫單位、官倉一份單位、第一份一期的租金（之後每多一份加倍）、一期幾旬、購地建倉每座多少單位（#137）',own:200,lot:100,base:450,term:9,land:100}
   ,qingSeats:{name:'清國官署中低階的人數（02_world.js，續八十五）：撥什庫、書吏、筆帖式、掌案筆帖式每局各放幾人（範圍內隨機，開局定下）；章京、庫倫辦事大臣照舊一人',1:[2,3],2:[2,3],3:[2,3],4:[2,3]}
   ,kyaFame:{name:'口外的知名度來源（07zzzh_fame.js，1b-3）：成交一筆（基本值分俄商、蒙古；你付出的貨每 per 點東家價值再加 1，最多 max；大俄商算中事件）、皮運到張家口（每 per 捆加 1，最多 max，中事件）、部票核下一張（中事件）、第一次入八甲（中事件）；拜會官員、甲首照舊',deal:{base:{ru:1.2,mg:0.4},per:400,max:4},fur:{per:20,max:8},piao:4,join:5}
+  ,school:{name:'商幫流派的玩法與難度（07zzzw_school.js，#145；筆記第四節第 1 點）：start＝到任月份、白銀（null＝照 kyaTrade.start）、開局部票張數（並入八甲）、帶來那一部票貨的配貨比例、staff＝開局人手換成這幾位（取代送的出撥子；值是會的外語）、minSkill＝這幾位的商才至少多少（#149）；tut＝走第一年教程；indep＝自立款（自立尚未實作）；ban＝這一幫東家另外禁止的事（favors 請託、route 自己走口外商路、mgCredit 舊帳沒清再跟那位蒙古商人做買賣、mgSmall 蒙古零星買賣）',
+    jin:{start:{month:1,silver:null,piao:0},tut:true,indep:10000,ban:{}},
+    jing:{start:{month:9,silver:5000,piao:1,mix:{silk:0.35,cloth:0.35,brickTea:0.15,fineTea:0.05,sundry:0.1},staff:{banto:{ru:1},jr:{}},minSkill:45},tut:false,indep:20000,
+      ban:{favors:['qLoan','qPass','ruPass'],route:true,mgCredit:true,mgSmall:true}}}
   ,kyaPiaoCara:{name:'部票的運輸隊與東家需求（07zzzf_piaocara.js，續五十九）：部票核下後幾旬到（備市 5～8 月不到，等九月）、運量（單位）、停在院子每旬開銷（兩）、東家配貨（各貨佔運量幾成）、東家估價時茶的加重、要的回貨＝配貨東家價值×ratio、皮的分配（佔回貨價值幾成；furBy 照流派：晉商各種皮都要、京幫只要紅狐與貂皮）、回貨最多佔運量幾成',lag:4,cap:300,upkeep:20,mix:{brickTea:0.5,fineTea:0.2,silk:0.1,cloth:0.1,sundry:0.1},w:{fineTea:1.5,brickTea:1.2},ratio:1.0,fur:{squirrel:0.6,foxSable:0.25,hide:0.15},furBy:{jin:{squirrel:0.6,foxSable:0.25,hide:0.15},jing:{foxSable:1}},fit:0.9}
   ,kyaLetter:{name:'給東家寫信與合帳（07zzzj_letter.js）：回信幾旬、每張部票要錢上限基數、每張部票五格東家價值、每張部票運量、加分格門檻（超額率）、死格門檻（不足率）、加分格壓中加成（白銀增幅、需求減幅）、連續未達標幾年辭退、實績積木放信裡加知名度與賞銀',replyLag:2,silverBase:1000,goodsValPerPiao:1200,goodsCapPerPiao:300,bonusThr:[0.10,0.25],shortThr:[0.3334],bonusSilver:0.15,bonusNeedDisc:0.10,failMax:2,blockFame:0.5,blockSilver:100,
     stock:{fineTea:150,silk:40,brickTea:120,cloth:60},stockSchool:{jin:1.2,jing:0.8},stockGrowth:0.15,
     merit:{short:3400,ok:4000,good:4600,top:5200}}   // 總號現貨（每張部票一份）、細茶的流派加減、每期成長、功績額度（每張部票准領的貨值，兩）（#119）
   ,kyaBossTutFur:{name:'開局第一年東家的少量試運皮毛需求（07zzzc_boss.js，約兩次蒙古交易的量）：交齊給實績方塊，不列入辭退合帳',jin:{squirrel:40},jing:{foxSable:20}}
-  ,kyaRush:{name:'口外限時急單與撥什庫查沒貨物（07zzzk_rush.js、07zzy_qingfavor.js）：首次出現旬數、冷卻旬數（約每季 1～2 次）、俄國官員急購與王府急收的加價、清倉折數（急單只等一個動作，#130）；查沒貨物價值上限與折數、查沒最少空倉（撥什庫請託用）',
-    firstT:3,cd:[4,7],ruMul:1.3,mgMul:1.3,dumpMul:0.65,
+  ,kyaRush:{name:'口外限時急單與撥什庫查沒貨物（07zzzk_rush.js、07zzy_qingfavor.js）：首次出現旬數、冷卻旬數（約每季 1～2 次）、俄國官員急購與王府急收的加價、清倉折數（急單只等一個動作，#130）；holdP＝寬限型急單的機率（本旬結束前都等你，做別的事不作罷，#149）、mgHoldMul＝寬限型王府急收的加價；查沒貨物價值上限與折數、查沒最少空倉（撥什庫請託用）',
+    firstT:3,cd:[4,7],ruMul:1.3,mgMul:1.3,dumpMul:0.65,holdP:0.5,mgHoldMul:1.15,
     seizeMaxVal:300,seizePayRate:0.55,seizeMinRoom:4,
     seizeGoods:['brickTea','cloth','silk','herb','sundry','squirrel','hide']}
   ,kyaJourney:{name:'備市時大掌櫃親自出遠門（07zzzn_journey.js，#121）：六件事（那一方 side、官員 off／商人 mer、可出發的月份、付哪種錢與多少）、全體好感加多少、一年幾次、投緣與搞砸的機率、投緣多加多少、沒有二掌櫃時每旬多一次遭竊的機率',
@@ -2696,7 +2701,7 @@ const UI_TXT={
   'guide.title':'🏮 開業指引（{s}／{n}）',
   'guide.1':'初到恰克圖，先結交蒙古商人換貨開市！點「蒙古官商」去看看本季在城的蒙古商人。',
   'guide.1close':'先關掉這個面板，回主畫面點「蒙古官商」拜訪蒙古商人。',
-  'guide.2':'回「蒙古官商」找本季在城的蒙古商人，把任一位的好感提到 30 以上就能開談交易。',
+  'guide.2':'回「蒙古官商」找本季在城的蒙古商人，把任一位的好感提到 30 以上，就能談正經大小的生意（沒交情也能先做零星買賣）。',
   'guide.2a':'點開下方的「蒙古商人」，裡面列著本季來到恰克圖的商客。',
   'guide.2b':'挑一位標示「本季在城」的蒙古商人，先請牙人引薦，再以茶帖或禮品登門拜訪，把好感提到 30 以上即可開談。',
   'guide.3':'已有蒙古商人好感達 30！點底部「交易」分頁，準備開展第一筆生意。',
@@ -3431,11 +3436,13 @@ const UI_TXT={
   'fav.mgDun.d':'請他到各處講一講，把蒙古商人欠你的貨催回兩三筆（不限同一人；能催回多少看他的職位）。被催到的商人對你有點不痛快。',
   'dl.short':'⚠️ 對方少給了 {g}，記一筆欠帳。',
   'krush.left':'做別的事他就走了',
+  'krush.leftHold':'這一旬內都等你',
   'krush.t.ruOff':'俄國官員急購',
   'krush.t.mgKing':'王府大牧主急收',
   'krush.t.dump':'過境駝隊急售清倉',
   'krush.q.ruOff':'「駐軍的補給還差一批貨，上頭催得緊。你若能當場拿出來，我照行市多給三成，付盧布。」',
   'krush.q.mgKing':'「旗裡王府急著辦事，派人四處收貨。價錢我開足三成，只要現貨立刻點清！」',
+  'krush.q.mgKingHold':'「旗裡王府要辦事，派人來收貨。價錢多給一成五，這一旬裡湊齊了送來就成。」',
   'krush.q.dump':'「急著趕回關內，這批貨懶得再拖，按行市六五折現銀讓給你，要就趕緊搬走！」',
   'krush.give':'交付：{a}',
   'krush.get':'獲得：{a}',
@@ -3443,7 +3450,6 @@ const UI_TXT={
   'krush.short':'（尚缺）',
   'krush.full':'（倉位不足，需 {n} 格空位）',
   'krush.btnOk':'當場成交（1 行動）',
-  'krush.btnNo':'婉拒',
   'krush.ag':'白銀 {n} 兩',
   'krush.tieh':'茶帖 {n}',
   'krush.ruble':'盧布 {n}',
@@ -3899,6 +3905,10 @@ const UI_TXT={
   'home.bandit.land':'⛰️ 山賊橫行',
   'bandit.notice.sea':'🏴‍☠️ 本地區海賊猖獗，船長們不敢出海（還要 {n} 旬）。可找私販買通海賊，或請船奉行出兵討伐。',
   'ban.tag':'東家禁止',
+  'sch.ban.mgSmall':'沒交情的蒙古商人只肯做零星買賣；東家不准做這種小生意，交情到 30 才能跟他談。',
+  'sch.ban.mgCredit':'蒙古商人舊帳沒清，東家不准再跟他做買賣。',
+  'sch.ban.mgCreditWho':'眼下欠著帳的：{n}。',
+  'sch.ban.route':'東家不准自己組商隊走口外商路，貨只照部票由總號運來。',
   'bandit.notice.land':'⛰️ 本地區山賊橫行，商隊不敢上路（還要 {n} 旬）。可找私販買通山賊，或請道中奉行出兵討伐。',
   'bandit.bribe.sea':'買通海賊',
   'bandit.bribe.land':'買通山賊',
@@ -4201,7 +4211,7 @@ const UI_TXT={
   'trip.tea.yes':'{n}收拾了小包袱，向住持磕了頭，跟著你下山。',
   'trip.tea.yesEff':'學徒 {n} 入店（自家栽培）',
   'trip.tea.no':'住持合掌：「那便是他與佛有緣。」小沙彌收了茶具，退回後院。',
-  'trip.bless.eff':'寫信的死格少了一格',
+  'trip.bless.eff':'心頭那樁「{w}」放下了，寫信的死格少了一格',
   'trip.fahui.price':'贊助 {a} 兩（白銀）。','btn.tripFahuiYes':'贊助法會（{a} 兩）','btn.tripFahuiNo':'婉謝',
   'trip.fahui.yesEff':'白銀 −{a} 兩；在城的蒙古商人 {n} 位好感 +{g}','trip.fahui.dead':'；東家來信心情大好，寫信的死格全消了',
   'trip.fahui.log':'你贊助喇嘛寺大法會，好感 +{g}。','spend.fahui':'贊助大法會',
@@ -4599,7 +4609,9 @@ const UI_TXT={
   'kt.titleRu':'🏛️ 俄國交易大廳',
   'kt.titleMg':'🐑 蒙古商人交易',
   'kt.leadRu':'開市期間，俄商與中國商號都在大廳裡公開看貨、議價。你可以談自己的生意，也能旁觀同業的進度；跟俄商好感到 30，就能同場競談，先談成的一家拿貨。',
-  'kt.leadMg':'這裡只列蒙古商人與本號的買賣。交情到 30 才肯開談，由出撥子經手，不會顯示其他商號的交易。',
+  'kt.leadMg':'這裡只列蒙古商人與本號的買賣。交情不到 30 只肯做零星買賣，到了 30 才談正經生意；由出撥子經手，不會顯示其他商號的交易。開價太狠，人家會當場拒談。',
+  'kt.mgSmall':'🧺 初次往來，只肯做點零星買賣；交情到 30 才談正經生意。',
+  'kt.mgSnubRow':'🚫「{n}」嫌你開價太狠，拒談，還要 {t} 旬才肯再談。',
   'kt.inv':'📦 貨棧裡的貨',
   'kt.units':'佔 {u} 個單位',
   'kt.cash':'茶帖 {t}　盧布 {r}',
@@ -4715,6 +4727,8 @@ const UI_TXT={
   'kt.allBusy':'<div class="notice tiny">談得上話的都在談了，或這一批已經成交。</div>',
   'kt.swap':'{a} → {b}',
   'kt.weeks':'已談 {n} 旬　進度 {p}%',
+  'kt.leave':'🕒 對方 {n} 旬後離開恰克圖，談不完就作罷。',
+  'kt.leaveNow':'🕒 對方這一旬過完就離開恰克圖，談不完就作罷。',
   'kt.noQuit':'這一旬談過了，下一旬才能放棄。',
   'kt.noRu':'<div class="notice tiny">還沒有談得上話的俄商。先到主畫面「俄國官商」拜訪，好感到 30 就能來這裡談。</div>',
   'kt.noMg':'<div class="notice tiny">還沒有談得上話的蒙古商人。先到主畫面「蒙古官商」拜訪，好感到 30 就能來這裡談。</div>',
@@ -4850,6 +4864,14 @@ const UI_TXT={
   ,'intro.p6':'恰克圖每季都有一批〔蒙古商人〕趕貨進城，隔季輪流往返草原，收磚茶、綢布，拿皮毛來換。生意不大，卻是你眼下唯一做得起來的買賣。\n頭一次見面要靠〔牙人〕引見，再上門送禮拉交情；交情夠了，就能讓〔出撥子〕去跟他們談。\n換到的皮托〔順路商隊〕捎回張家口，東家收到了，就知道你在做事。剩下的磚茶也可以轉成〔茶帖〕，留著跟蒙古人打交道。'
   ,'intro.t7':'先立住，再圖自立'
   ,'intro.p7':'部票是眼下立足的根本：有了部票，才入得了八甲，東家才會照著部票派一隊貨來，你也才有茶跟俄商換皮。\n部票要在五月以後，打點〔恰克圖章京〕或〔筆帖式〕「代請部票」，花費不小。先拜會他們，把交情拉起來，錢也省著用。\n趁著尾市，也到對面拜訪俄商，先認認人，十一月開市時才好說話。\n「東家」分頁列的是眼前要辦好的差事；它不是終點，而是你累積本錢、信用、人脈與班底的第一步。'
+  ,'intro.jing.t3':'京幫總號的情況'
+  ,'intro.jing.p3':'「{f}」的總號在張家口，靠的是京城的官面與銷路，庫裡綢緞、布疋多，茶卻不多。\n這回東家早早辦好了一張〔部票〕，配了一隊貨交你押著出口外：綢緞、布疋為主，茶只帶了一點。'
+  ,'intro.jing.t5':'九月到任'
+  ,'intro.jing.p5':'你九月到，正趕上備市的尾聲。部票在手，也已入了〔八甲〕，東家還派了一位會俄語的〔大管帳〕和一位〔小管帳〕跟著，十一月一開市就能跟俄商換皮；蒙古話倒是沒人會。\n東家只要紅狐與貂皮，交不齊，信紙上就多死格。'
+  ,'intro.jing.t6':'京幫的規矩'
+  ,'intro.jing.p6':'京幫的東家規矩多：不准發商生息、不准自己組商隊走口外商路、蒙古商人的舊帳沒清不准再跟他做買賣，也不做沒交情的零星小生意。\n這些事，要等哪天你自立了才做得。'
+  ,'intro.jing.t7':'先立住，再圖自立'
+  ,'intro.jing.p7':'清國官員看在京城的面子上，對你多幾分客氣；俄商那邊，就得靠你自己。\n京幫的東家看得緊，想自立，得攢下兩萬兩，比晉商難得多。'
   ,'intro.next':'下一頁 ▶'
   ,'intro.go':'踏上自立之路'
   ,'intro.close':'關閉'
@@ -4954,11 +4976,39 @@ const UI_TXT={
   ,'gl.口外小票':'恰克圖章京發的許可，有了才能派商隊去庫倫、額爾德尼召。'
   ,'ppl.cause.fired':'{a}，因連年未能交齊東家要的回貨，遭總號辭退返鄉。'
   ,'ltr.cardHead':'✉️ 給東家寫信'
-  ,'ltr.cardLead':'每季可寄一封信向張家口總號要銀、叫貨、報實績；不強制填滿信紙。'
+  ,'ltr.cardLead':'每季可寄一封信向張家口總號要銀、叫貨、報實績；不強制填滿信紙。要銀得有實績，叫貨得有部票。'
   ,'ltr.stat':'本季死格 {d}｜加分格 {b}｜待報實績 {k}'
   ,'ltr.warnFail':'已連 {n} 年未達標'
   ,'ltr.pend':'寄出的信還在路上，約 {d} 旬後收到回信。'
   ,'ltr.sentQ':'本季已寄出書信'
+  ,'ltr.heard.half':'這事傳到張家口，東家記在心上。'
+  ,'ltr.heard.cell':'這事又傳到東家耳中，下封信少一格可寫。'
+  ,'ltr.heard.full':'這事也傳到東家耳中，東家已經聽了不少壞消息。'
+  ,'ltr.heard.yr':'東家很不高興，下封信少 {d} 格可寫。'
+  ,'ltr.why.yr':'去年要的皮沒交齊'
+  ,'ltr.why.yrBig':'去年要的皮差得太多'
+  ,'ltr.why.ev':'{d}{w}'
+  ,'ltr.why.and':'、'
+  ,'ltr.ev.fire':'貨棧失火'
+  ,'ltr.ev.thief':'貨棧遭竊'
+  ,'ltr.ev.scrap':'茶放到發霉'
+  ,'ltr.ev.skim':'夥計私吞'
+  ,'ltr.mark.yr':'欠'
+  ,'ltr.mark.fire':'火'
+  ,'ltr.mark.thief':'竊'
+  ,'ltr.mark.scrap':'霉'
+  ,'ltr.mark.skim':'吞'
+  ,'ltr.pos.0':'右上'
+  ,'ltr.pos.1':'左下'
+  ,'ltr.pos.2':'左上'
+  ,'ltr.pos.3':'右下'
+  ,'ltr.pos.4':'上中'
+  ,'ltr.halfNote':'另有一樁（{w}），再出一件事就少一格。'
+  ,'ltr.skimNews':'🧾【查帳】查出「{n}」私吞約 {a} 兩。'
+  ,'ltr.window':'本季{a}月上旬到{b}月下旬之間可以寄一封。'
+  ,'ltr.nextQ':'下一封要等{m}月上旬才能寫。'
+  ,'ltr.silverNoBlk':'手上拿不出實績，不好開口向東家要錢。辦成東家的需求、得到實績，下一封再要。'
+  ,'ltr.silverNeedBlk':'要錢得先報功：信紙上至少放一塊實績，才能寄出要銀。'
   ,'ltr.openBtn':'✉️ 提筆寫信'
   ,'ltr.sheetTitle':'✉️ 給東家寫信'
   ,'ltr.sheetLead':'先用拉桿挑好要銀與要貨，再點下方方塊就會自動卡進三乘三信紙；接著可點空格移動、點旋轉換向或點收回拿下。放不上去可調小拉桿，不必填滿即可寄出。'
@@ -5145,7 +5195,18 @@ const UI_TXT={
   'lz.inv.ger':'掌櫃的，我在城外的蒙古包裡煮了奶茶、手把肉，還有馬奶酒，來坐坐吧！',
   'lz.inv.fest.xmas':'我們過聖誕，特備帖子，請八甲各號的掌櫃過界做客。','lz.inv.fest.maslenitsa':'我們過謝肉節，煎了一大疊薄餅，請掌櫃過界嚐嚐。','lz.inv.fest.easter':'我們過復活節，這是彩蛋和帖子，請掌櫃過界做客。',
   'lz.inv.done':'到{n}那裡作客，好感 +{g}','lz.inv.repaid':'；他當場還了一筆：{g}','lz.inv.band':'；席間探得他的讓價空間{a}','lz.inv.intel':'；席間聽說邊上最近查得緊',
-  'jr.sheetTitle':'🌿 夏季行事','jr.btn':'🌿 夏季行事','jr.btn.d':'備市時出遠門，結交三國官商。','jr.btn.plan':'行程已排定，下個月上旬出發。','jr.btn.away':'大掌櫃出門在外。','jr.btn.tag':'備市'
+  'jr.sheetTitle':'🌿 夏季行事','jr.btn':'🌿 夏季行事','jr.btn.d':'備市時出遠門，結交三國官商。','jr.btn.plan':'行程已排定，下個月上旬出發。','jr.btn.away':'大掌櫃出門在外。','jr.btn.tag':'備市',
+  /* 關鍵時間點的提醒（07zzzx_remind.js，#149） */
+  'rmd.noPiao.t':'📜 還沒有部票',
+  'rmd.noPiao':'手上還沒有部票，這封信叫不了貨。這一季不能再寄第二封，等部票辦下來，運輸隊就趕不上十一月的頭市了。先找筆帖式或章京把部票辦下來，再寄這封信吧。',
+  'rmd.piaoPend':'部票已經託人去辦，下一旬就核下來。這時寄信叫不了貨，等一旬再寄，才趕得上十一月的頭市。',
+  'rmd.back':'先不寄','rmd.sendAnyway':'照樣寄出',
+  'rmd.ltr.t':'📜 該寫信叫貨了',
+  'rmd.ltr.late':'部票的貨還沒叫。運輸隊寄信後約四旬才到，寄得越晚，開市時排得越後面，好的俄商都被同業挑走了。',
+  'rmd.ltr.last':'這一旬再不寄信叫貨，運輸隊就趕不上十一月上旬的開市選商了。',
+  'rmd.toLetter':'去寫信',
+  'rmd.staff':'鋪裡還沒有{r}。開市跟俄商談生意，得有一位大管帳帶一位小管帳；大管帳要會俄語，只能由當滿二十四旬的小管帳升上去，或請牙人找會俄語的人來。',
+  'rmd.and':'和'
 };
 /** 取按鈕／選項文字，並代入 {變數}。 */
 function UT(key,vars){
@@ -5674,7 +5735,6 @@ const MSG_TXT={
   ,'krush.short':'手頭現貨或銀兩不足，還沒辦法當場交割。'
   ,'krush.room':'倉庫空位不足（還差 {n} 格），先清出倉位再接單。'
   ,'krush.done':'🔥 急單當場成交！交付 {a}，換得 {b}。'
-  ,'krush.decline':'已婉拒這筆急單。'
   ,'krush.gone':'你忙別的事去了，{n}等不及，另找別家。',
   'bj.corveeLocked':'人已經出工了，下個月上旬才能換。','bj.corveeBusy':'這人手上有事，派不出去。','bj.corveeFull':'這個月的人數已經派足了。','gy.picked':'挑了{n}。','gy.noRace':'頭市照開市的先後各談各的，不能跟同業搶。','gy.notMine':'頭市只能談自己挑到的俄商。'
 };
@@ -6075,7 +6135,10 @@ const NEWS_TXT={
   'kya.nextBatch':'🏛️【開市】第 {b} 批俄商進城看貨，交易大廳換上新一輪單子。',
   'kya.closeSeason':'🏛️【備市】開市季落幕，俄商陸續回國；進入備市期，可向清國官員代請今年部票。',
   'kya.mgSeason':'🐫【蒙古】換季了，新一輪蒙古商人趕著貨隊進了恰克圖。',
+  'kya.mgSnub':'🚫【交易】蒙古商人「{n}」嫌你開價太狠，當場拒談，{t} 旬內不再理你；好感 −{a}。',
+  'kya.mgSnubVoid':'🚫【交易】你又把價喊高，蒙古商人「{n}」翻臉不談了，貨搬回貨棧；{t} 旬內不再理你，好感 −{a}。',
   'kya.mgVoid':'🤝【交易】蒙古商人「{n}」回草原去了，沒談完的生意作罷，貨搬回貨棧。',
+  'kya.rushNewHold':'🔥【急單】「{n}」找上門來——{t}，這一旬內湊齊了都算數。',
   'kya.rushNew':'🔥【急單】「{n}」找上門來——{t}，要當場交割，你先去做別的事他就走了！',
   'kya.rushGone':'🔥【急單】你忙別的事去了，「{n}」等不及，另找別家。',
   'jr.depart':'🐎【出門】大掌櫃動身{t}，鋪裡的事暫時交給二掌櫃。',
@@ -6097,7 +6160,7 @@ const NEWS_TXT={
   'ltr.period':'📒【總號】合帳之後，東家定下這一期：每張部票准領 {p} 兩的貨（{w}），總號每張部票配細茶約 {f} 箱。',
   'ltr.auditOk':'📒【合帳】上一季東家要的回貨全數交齊，總號帳房驗收無誤。',
   'ltr.auditBon':'📒【合帳】上一季回貨交得又齊又多，今年寫信多得 {b} 個加分格！',
-  'ltr.auditShort':'📒【合帳】上一季未能交齊東家要的回貨（已連 {f} 年未達標），今年寫信多 {d} 個死格。',
+  'ltr.auditShort':'📒【合帳】上一季未能交齊東家要的回貨（已連 {f} 年未達標），',
   'lang.jr':'🗣️【鋪內】小管帳「{n}」跟著大管帳學了兩年，會說俄語了，可以升大管帳。',
   'lang.mer':'🗣️【城裡】這一冬有人下了工夫：{g}。',
   'lang.staff':'🗣️【鋪內】「{n}」跟蒙古人打交道久了，會說蒙語了。',
@@ -6152,7 +6215,7 @@ const NEWS_FMT={head:/^[^【]*【[^】]*】/,tagEnd:/^[^】]*】/,paren:/（[^�
  *  NEWS_SEA／NEWS_LAND：年酒上優先由船長／押運開口的話題。 */
 const NEWS_CAT={
   firm:["of.forget","mv.agree","mv.cancel","mv.void.dead","mv.void.jail","mv.void.enemy","mv.void.gone","mv.expire","mv.lastTurn","mv.arrive","mv.arriveSys","mv.yearRoad","mv.gmOut","of.meet","kake.unlock","kake.unlockMine","branch.open","branch.closed","relief.soup","sev.quit","sev.poached","newGame.1","chief.uneasy","empTick.1","charity.1","smugTick.5","enemy.introQuit","kya.piaoGrant","kya.piaoJoin","pc.arrive","ltr.sent","ltr.reply","ltr.auditOk","ltr.auditBon","ltr.auditShort","ltr.period","boss.block","lang.jr","lang.staff","kya.rentEnd"],
-  market:["daimyo.pass","rival.heir","rival.heirF","rivalDump","luxDry","luxBurst","setEv.3","setEv.6","setEv.8","setEv.9","rival.good","rival.bad","rival.bad.fire","rival.bad.theft","rival.bad.wreck","kya.openSeason","kya.nextBatch","kya.closeSeason","kya.mgSeason","kya.mgVoid","kya.rushNew","kya.rushExp","kya.debtShort","kya.debtPaid","kya.debtDun","jr.depart","jr.departNoChief","jr.back","kya.done","kya.void","kya.beaten","troupe.come","cityTick.1","cara.go","cara.arrive","kr.back","lang.mer"],
+  market:["daimyo.pass","rival.heir","rival.heirF","rivalDump","luxDry","luxBurst","setEv.3","setEv.6","setEv.8","setEv.9","rival.good","rival.bad","rival.bad.fire","rival.bad.theft","rival.bad.wreck","kya.openSeason","kya.nextBatch","kya.closeSeason","kya.mgSeason","kya.mgVoid","kya.rushNew","kya.rushNewHold","kya.rushExp","kya.debtShort","kya.debtPaid","kya.debtDun","jr.depart","jr.departNoChief","jr.back","kya.done","kya.void","kya.beaten","troupe.come","cityTick.1","cara.go","cara.arrive","kr.back","lang.mer"],
   disaster:["bandit.home.sea","bandit.home.land","bandit.smugRobbed","holdTheft.1","holdTheft.2","holdTheft.3","setEv.1","setEv.2","setEv.4","setEv.5","thieves.2","invUpkeep.1","riot.1","tea.spoil","tea.scrap","cara.summer"],
   official:["works.roadOk","urge.start","urge.end","urge.push","urge.refuse","urge.kyusaiDone","works.portOk","works.kokuOk","extort.report.fall","extort.report.stay","ronin.appoint","ronin.promote","bandit.quelled.sea","bandit.quelled.land","relief.import","relief.build","inspection.2","inspection.3","officialFall.1","officialFall.2","officialFall.3","peopleMove.official","officialExtort.1","regionTick.1","appGrant.1","tribute.ok","tribute.fail","kr.permitExp"],
   trouble:["urge.kyusaiFail","urge.yamiCaught","cm.fail","kake.fail","kake.fail.banto","kake.bad.half","kake.bad.all","rush.fineNews","artisan.fail","escort.risk","sev.creditor","officialExtort.2","evalCartel.1","evalCartel.2","smugTick.2","smugTick.3","smugTick.4","exileTick.1","exileTick.2","exileTick.3","kr.late","kr.yardFee"],
@@ -6172,7 +6235,19 @@ const NEWS_HIDE_SET=new Set(NEWS_HIDE),NEWS_MOVE_SET=new Set(NEWS_MOVE),NEWS_SEA
  *  每次送出新版時，在最上面加一筆當天的更新內容；同一天併進同一筆。
  * ===================================================================== */
 const CHANGELOG=[
+  {date:'2026年12月3日',items:[
+    '京幫開局改帶一位會俄語的大管帳和一位小管帳，不再帶出撥子。',
+    '八到十月手上沒有部票就寄信，會先提醒你這封信叫不了貨；九月下旬、十月上旬還沒寫信叫貨，推進前會提醒你趕不趕得上開市。',
+    '鋪裡缺大管帳或小管帳時，鋪內和東家分頁會提醒補人。',
+    '急單分兩種：一種照舊做別的事就走，另一種這一旬內都等你湊齊；駝隊清倉的木材、甘草數量改正，不會一下子塞爆貨棧。',
+    '京幫有了自己的開局：九月到任，部票在手、已入八甲，帶著一部票的貨（綢緞、布疋多，茶少），本錢五千兩；不走頭一年的教程。京幫東家規矩多，不准發商生息、不准自己走口外商路、蒙古人舊帳沒清不准再跟他做買賣，也不做零星小生意；自立要攢兩萬兩。',
+    '蒙古商人沒有交情也肯做零星買賣，每樣貨只有個位數；交情到 30 才談正經大小的生意。',
+    '跟蒙古商人開價太狠，他會當場拒談，三旬內不理你，好感也會掉一點。',
+  ]},
   {date:'2026年12月2日',items:[
+    '開談和談判中的交易都會寫明對方再過幾旬就離開恰克圖，談不完就作罷。',
+    '寫信的死格會寫明原因：交貨不足照舊扣一兩格；失火、遭竊、茶發霉、夥計私吞這類小事，兩件才扣一格，每件事都會在旬報裡寫明傳到了東家耳中。寺廟祈福先抵消最早的那一格。',
+    '急單只剩「當場成交」一顆按鈕，不想接就去做別的事；給東家寫信會寫明這一季哪段時間可以寄；信裡要放上實績才能向東家要錢。',
     '書吏多了「購地建倉」：花兩千兩買地蓋自家倉庫，不過東家不准，要等日後自立才能辦。',
     '整理官員請託：拿掉問屋時代留下的舊請託與「案卷從輕」，其餘改成口外的叫法，例如「發商生息」「承買入官貨」「俄國路票」。',
     '「押運」成了東家禁止的職位：說明上壓著大大的紅字「東家禁止」，不能升、不能聘，要等日後自立才能用。',
@@ -6962,7 +7037,7 @@ function thieves(){
   if(guardCount()>=2&&roll('thiefRepel'))return NEWS('thieves.1');
   const keys=Object.keys(G.kinv||{}).filter(k=>G.kinv[k]>0);if(!keys.length)return null;
   const k=pick(keys),l=Math.max(1,Math.round(G.kinv[k]*(0.05+rnd()*0.1)*(typeof bjTheftLossMul==='function'?bjTheftLossMul():1)));/* 修瞭望塔 */G.kinv[k]-=Math.min(l,G.kinv[k]);consoleNote('theft');
-  return NEWS('thieves.2',{k:kgName(k),l});
+  return NEWS('thieves.2',{k:kgName(k),l})+(typeof ltrIncident==='function'?ltrIncident('thief'):'');   // 傳到東家耳中（#139）
 }
 /** 貨棧失火（口外事情，1b-2b）：倉裡的貨越多越容易失火，冬天加倍、看院能壓低、仇人會縱火、夜巡加哨期間減半；皮、茶、布、木材甘草燒得多，五金、牛羊燒得少。 */
 function kyaFire(log){
@@ -6972,7 +7047,7 @@ function kyaFire(log){
   const f=chance(F_.heavyP)?F_.heavy:F_.light;let tot=0;
   Object.keys(G.kinv).forEach(k=>{const q=G.kinv[k]||0;if(!q)return;const l=Math.floor(q*(k==='hardware'||k==='cattle'?f*0.4:f)*(typeof bjFireLossMul==='function'?bjFireLossMul():1));/* 修水井 */G.kinv[k]-=l;tot+=l});
   G.life.fires++;sfx.bad();consoleNote('fire');
-  const t=NEWS('invUpkeep.1',{tot});pushNews(t);log.push(t);
+  const t=NEWS('invUpkeep.1',{tot})+(typeof ltrIncident==='function'?ltrIncident('fire'):'');pushNews(t);log.push(t);   // 傳到東家耳中（#139）
 }
 
 /* ---------- 株仲間卡特爾 ---------- */
@@ -13003,7 +13078,7 @@ function auditEmp(id){
   const boss=G.emps.find(x=>x.rank==='chief'&&x.id!==id);
   const auditC=boss?statsOfEmp(boss).commerce_skill:45,A=ODDS.auditDetect;
   const detect=clamp(A.base+auditC/A.commerceDiv,A.base,A.max),s=statsOfEmp(e);
-  if(e.skim>0&&chance(detect)){e.caught=Math.max(5,Math.round(e.skim*(0.85+rnd()*0.3)));if(e.cid)logRel(e.cid,UT('staff.auditEmp'));return {ok:true,found:true,msg:MSG('audit.found',{name:e.name,amt:fmt(e.caught)})}}
+  if(e.skim>0&&chance(detect)){e.caught=Math.max(5,Math.round(e.skim*(0.85+rnd()*0.3)));if(e.cid)logRel(e.cid,UT('staff.auditEmp'));if(typeof ltrIncident==='function')pushNews(UT('ltr.skimNews',{n:e.name,a:fmt(e.caught)})+ltrIncident('skim'));return {ok:true,found:true,msg:MSG('audit.found',{name:e.name,amt:fmt(e.caught)})}}   // 私吞查出也傳到東家耳中（#139）
   if(e.skim>0){e.aff=Math.max(0,empAff(e)-STAFF.doubtAff);e.calmUntil=G.turn+STAFF.year;if(e.cid)logRel(e.cid,UT('staff.auditEmp.2'));return {ok:true,msg:MSG('audit.noProof',{name:e.name,a:STAFF.doubtAff})}}
   e.aff=Math.max(0,empAff(e)-STAFF.wrongAff);e.wronged=true;
   G.emps.forEach(x=>{if(x!==e)x.aff=Math.max(0,empAff(x)-STAFF.wrongOthers)});
@@ -14074,7 +14149,7 @@ const encWrap=(inner)=>'<div id="trip-enc">'+inner+'</div>';
 /** 寺社的住持或巫女；祈福時接一句祈福的話，風聲 −1。 */
 function tripFigCard(fig,worn,E){
   let line=TX('trip.'+fig+'.'+worn),foot='';
-  if(E.kind==='bless'){const L=letterState();if((L.dead||[]).length)L.dead.pop();else L.yrDead=Math.max(0,(L.yrDead||0)-1);line+=TX('trip.bless.'+fig);foot=UT('trip.bless.eff')}
+  if(E.kind==='bless'){const w=ltrDeadDropOldest();line+=TX('trip.bless.'+fig);foot=UT('trip.bless.eff',{w})}   // 減最早的一格（#139）
   return tripCard(portraitFigure(fig,G.cityId,48),UT('trip.fig.'+fig),UT('trip.figTag.'+fig),line,foot);
 }
 /** 茶館的小三兒：換人的那句話、還錢、開口。 */
@@ -14188,7 +14263,7 @@ function tripEnc2(k,E){
   if(P.kind==='fahui'){
     if(yes&&(G.silver||0)>=P.amt){payPublic('spend.fahui',P.amt);const F=O.fahui;
       const mg=kyaMgHere().map(x=>x.cid).filter(c=>alive(c));mg.forEach(c=>{const r=R(c);setAff(r,clamp(r.aff+F.aff,0,100));logRel(c,UT('trip.fahui.log',{g:F.aff}))});
-      const L=letterState(),had=(L.dead||[]).length+(L.yrDead||0);L.dead=[];L.yrDead=0;
+      const L=letterState(),had=(L.dead||[]).length+(L.yrDead||0)+(L.half?1:0);L.dead=[];L.yrDead=0;L.half=null;
       if(had)pushNews(NEWS('trip.fahuiBoss'));
       html=tripCard(P.img,P.nm,P.tag,TX('trip.fahui.yes'),UT('trip.fahui.yesEff',{a:P.amt,g:F.aff,n:mg.length})+(had?UT('trip.fahui.dead'):''))}
     else html=tripCard(P.img,P.nm,P.tag,TX('trip.fahui.no'),'');
@@ -14493,8 +14568,9 @@ let INTRO={p:1,replay:false};
 function introRender(){
   let bd=$('#intro-bd');if(!bd){document.body.insertAdjacentHTML('beforeend','<div id="intro-bd"></div>');bd=$('#intro-bd')}
   const p=INTRO.p,last=p>=INTRO_N;
-  const body=UT('intro.p'+p,{f:esc(G&&G.firm||'')}).split('\n').map(l=>'<p class="small" style="margin:6px 0">'+glossHtml(l)+'</p>').join('');
-  bd.innerHTML='<div class="pixel-box intro-box"><div class="row" style="border-bottom:1px solid #b5a98f;padding-bottom:4px"><b>'+esc(UT('intro.t'+p))+'</b><span class="tiny muted">'+p+' / '+INTRO_N+'</span></div>'+body
+  const ik=k=>{const j='intro.'+(G&&G.school)+'.'+k;return UI_TXT[j]!==undefined?j:'intro.'+k};   // 流派專用的開場頁（#145）
+  const body=UT(ik('p'+p),{f:esc(G&&G.firm||'')}).split('\n').map(l=>'<p class="small" style="margin:6px 0">'+glossHtml(l)+'</p>').join('');
+  bd.innerHTML='<div class="pixel-box intro-box"><div class="row" style="border-bottom:1px solid #b5a98f;padding-bottom:4px"><b>'+esc(UT(ik('t'+p)))+'</b><span class="tiny muted">'+p+' / '+INTRO_N+'</span></div>'+body
     +'<button class="pixel-btn btn-gold" style="width:100%;margin-top:10px;padding:8px" data-act="'+(last?'introDone':'introNext')+'">'+UT(last?(INTRO.replay?'intro.close':'intro.go'):'intro.next')+'</button></div>';
   bd.scrollTop=0;
 }
@@ -14544,7 +14620,7 @@ REG_FAVOR.qPatrol=()=>{G.flags.patrol=G.turn+9;return UT('qfav.patrol')};
 /** 撥什庫「查沒貨物交辦」：抽一批行市上限 300 兩的查沒貨，五五折現銀接手入倉（07zzzk_rush.js 共用）。 */
 function kyaRollSeizeLot(room){
   const O=ODDS.kyaRush,pool=O.seizeGoods.filter(k=>KG[k]&&((ODDS.kyaMkt&&ODDS.kyaMkt.base&&ODDS.kyaMkt.base[k])||KG[k].val||10)>0);
-  const k=pick(pool),price=(ODDS.kyaMkt&&ODDS.kyaMkt.base&&ODDS.kyaMkt.base[k])||KG[k].val||10,u=KG[k].u||1;
+  const k=pick(pool),price=(ODDS.kyaMkt&&ODDS.kyaMkt.base&&ODDS.kyaMkt.base[k])||KG[k].val||10,u=KG[k].occ;   // #149：佔位欄位是 occ
   const maxByVal=Math.max(1,Math.floor(O.seizeMaxVal/price));
   const maxByRoom=Math.max(1,Math.floor(Math.max(u,room)/u));
   const hi=Math.min(maxByVal,maxByRoom),lo=Math.max(1,Math.floor(hi*0.6));
@@ -14729,7 +14805,7 @@ function kyaSeasonTurn(){const m=G.month,i=m>=11?m-11:(m<=4?m+1:-1);return i<0?-
 function kyaBatchKey(){const t=kyaSeasonTurn();if(t<0)return null;const y=G.month>=11?G.year:G.year-1;return y*4+Math.min(3,Math.floor(t/ODDS.kyaTrade.batchLen))}
 const kyaBatchNo=()=>{const t=kyaSeasonTurn();return t<0?0:Math.min(3,Math.floor(t/ODDS.kyaTrade.batchLen))+1}
 const kyaRuOpenBatch=()=>kyaBatchNo()===1;
-const kyaCanTrade=d=>!!d&&(d.kind==='mg'?kyaAff(d.cid)>=ODDS.kyaTrade.affTrade:(kyaRuOpenBatch()||kyaAff(d.cid)>=ODDS.kyaTrade.affTrade));;
+const kyaCanTrade=d=>!!d&&(d.kind==='mg'?(!kyaMgSnubbed(d.cid)&&schMgOk(d.cid)):(kyaRuOpenBatch()||kyaAff(d.cid)>=ODDS.kyaTrade.affTrade));   // 蒙古商人沒交情也肯做零星買賣，只有拒談期間不行（#141）
 /** 本批還剩幾旬。 */
 function kyaBatchLeft(){const t=kyaSeasonTurn();if(t<0)return 0;const b=Math.min(3,Math.floor(t/ODDS.kyaTrade.batchLen));return Math.max(1,Math.ceil((b+1)*ODDS.kyaTrade.batchLen)-t)}
 /** 八甲價改由公議指導價與頭幫定盤決定（07zzzp_gongyi.js 的 bjFloorMul，#123）；舊的每年隨機係數不再使用。 */
@@ -14819,6 +14895,15 @@ function kyaSync(){
   const mk=G.year*12+G.month;
   if(mk!==K.mgKey)kyaRollMg(mk);
 }
+/** 交易對象還有幾旬離開（#140）：俄商看這一批換批，蒙古商人看這一季換季；往後一旬一旬試算日期，鍵一變就是走的那旬。 */
+function kyaLeaveIn(side){
+  const fn=side==='mg'?kyaMgSeasonKey:kyaBatchKey,y0=G.year,m0=G.month,c0=G.cycle,k0=fn();
+  try{for(let n=1;n<=48;n++){G.cycle++;if(G.cycle>3){G.cycle=1;G.month++;if(G.month>12){G.month=1;G.year++}}if(fn()!==k0)return n}}
+  finally{G.year=y0;G.month=m0;G.cycle=c0}
+  return null;
+}
+/** 「幾旬後離開」那一行。 */
+function kyaLeaveTxt(side){const n=kyaLeaveIn(side);return n===null?'':'<div class="tiny" style="color:#8a4a1e">'+(n<=1?UT('kt.leaveNow'):UT('kt.leave',{n}))+'</div>'}
 /** 某位商人目前的單子。 */
 function kyaDeal(cid){const K=kyaEnsure();return K.ru.find(m=>m.cid===cid)||K.mg[cid]||null}
 const kyaDoneKey=(d)=>d.kind==='mg'?'mg'+kyaEnsure().mgKey+d.cid:'ru'+kyaEnsure().batchKey+d.cid;
@@ -15068,7 +15153,7 @@ function kyaBarsHtml(side){
     const head='<div class="kya-hd" data-act="kyaBar" data-cid="'+b.cid+'"><span>'+esc(CH(b.cid).name)+'</span><span class="tiny">'+UT(open?'kt.fold':'kt.unfold')+'</span></div>';
     const rv=b.side==='ru'&&K.ruRival&&K.ruRival[b.cid]&&!K.ruRival[b.cid].done?K.ruRival[b.cid]:null;
     const vs=rv?'<div class="tiny muted" style="margin-top:2px">'+UT('kt.rivalVs',{r:esc(nameOf(rv.rivalCid)),p:Math.round(rv.prog)})+'</div><div class="kya-prog thin"><div style="background:#bdb7ac;width:'+Math.min(100,rv.prog).toFixed(1)+'%"></div></div>':'';
-    const sum='<div class="tiny">'+UT('kt.swap',{a:kyaTopTxt(b.lock,b.side),b:kyaTopTxt(o0.ask,b.side)})+'</div><div class="tiny muted">'+UT('kt.weeks',{n:weeks,p:Math.round(b.prog)})+'</div>'+kyaBarLine(b)+vs;
+    const sum='<div class="tiny">'+UT('kt.swap',{a:kyaTopTxt(b.lock,b.side),b:kyaTopTxt(o0.ask,b.side)})+'</div><div class="tiny muted">'+UT('kt.weeks',{n:weeks,p:Math.round(b.prog)})+'</div>'+kyaLeaveTxt(b.side)+kyaBarLine(b)+vs;   // 幾旬後離開（#140）
     if(!open)return '<div class="pixel-box kya-card" data-act="kyaBar" data-cid="'+b.cid+'">'+head+'<div class="kya-bd">'+sum+'</div></div>';
     const o=kyaOffer(d,b.pick,cur),mx=Math.round(o.cap*100),lock=!b.edit,noQuit=b.editT===G.turn;
     let h='<div class="pixel-box kya-card">'+head+'<div class="kya-bd">'+sum;
@@ -15140,7 +15225,7 @@ function kyaTradeHtml(side){
     h+='<div class="loc-title" style="margin-top:4px">'+UT('kt.ruOpen')+'<span class="tiny" style="color:#a09aa7">'+(K.batchKey===null?'':UT('kt.batch',{b:kyaBatchNo(),n:kyaBatchLeft()}))+'</span></div>';
     h+=K.batchKey===null?'<div class="notice tiny">'+UT('kt.ruClosed')+'</div>':list(K.ru,'ru','kt.noRu');
   }else{
-    h+='<div class="loc-title" style="margin-top:4px">'+UT('kt.mgHead')+'</div>'+list(K.seat.map(s=>K.mg[s.cid]).filter(Boolean),'mg','kt.noMg');
+    h+='<div class="loc-title" style="margin-top:4px">'+UT('kt.mgHead')+'</div>'+list(K.seat.map(s=>K.mg[s.cid]).filter(Boolean).map(kyaMgView),'mg','kt.noMg')+kyaMgSnubHtml();   // 零星買賣與拒談（#141）
   }
   return h;
 }
@@ -15170,7 +15255,7 @@ ACT.kyaIntervene=el=>{
 SHEETS.kya_deal=()=>{
   const S=UI.s.kya,d=S&&kyaDeal(S.cid);if(!d)return {title:UT('kt.title'),html:UT('kt.none')};
   const o=kyaOffer(d,S.pick,S.p),side=d.kind==='mg'?'mg':'ru',staff=kyaFreeStaff(side),sid=staff&&staff[0],L=kyaLook(d,S.pick,S.p,sid);
-  let h=(S.rivalCid?'<div class="notice warn tiny">'+UT('kt.interveneWarn',{r:esc(nameOf(S.rivalCid)),p:Math.round((kyaEnsure().ruRival[d.cid]||{}).prog||0),a:ODDS.kyaTrade.interveneAffLoss})+'</div>':'')+kyaMerSay(d,'look',L.app);
+  let h=(S.rivalCid?'<div class="notice warn tiny">'+UT('kt.interveneWarn',{r:esc(nameOf(S.rivalCid)),p:Math.round((kyaEnsure().ruRival[d.cid]||{}).prog||0),a:ODDS.kyaTrade.interveneAffLoss})+'</div>':'')+kyaLeaveTxt(side)+kyaMerSay(d,'look',L.app);   // 幾旬後離開（#140）
   const P=kyaPays(d),pi=kyaPayIdx(d,S.pay),pay=P[pi];
   if(P.length>1){
     h+='<div class="small" style="margin:4px 0">'+UT('kt.payPick')+'</div><div class="tabrow">'+P.map((w,i)=>'<span class="pill '+(i===pi?'on':'')+(kyaHave(w)?'':' off')+'" data-act="kyaPay" data-k="'+i+'">'+kyaBasketTxt(w)+'</span>').join('')+'</div>';
@@ -15202,6 +15287,7 @@ ACT.kyaOpen=()=>{
   const pay=kyaPays(d)[kyaPayIdx(d,S.pay)];
   if(!kyaHave(pay)){toast(MSG('kya.noGoods'));return}
   if(K.bars.some(b=>b.cid===d.cid)||K.done[kyaDoneKey(d)])return;
+  if(d.kind==='mg'&&kyaMgTooHigh(d,S.pick,S.p)){if(!spendAP())return;kyaMgSnub(d.cid,null);UI.closeSheet();UI.render();return}   // 開價太誇張，當場拒談（#141）
   if(!spendAP())return;                                           // 開談扣 1 行動
   R(d.cid).met=true;
   const lock={};Object.entries(pay).forEach(([k,q])=>{G.kinv[k]-=q;lock[k]=q});
@@ -15221,6 +15307,7 @@ ACT.kyaEditOk=el=>{
   const b=kyaEnsure().bars[+el.dataset.i];if(!b||!b.edit)return;
   const np=Math.round(b.draft*100)/100;
   if(np===b.p){toast(MSG('kya.editSame'));return}
+  if(b.side==='mg'&&np>b.p&&kyaMgTooHigh(b.deal,b.pick,np)){kyaMgSnub(b.cid,b);UI.render();return}   // 調整時喊太高，整筆作罷並拒談（#141）
   if(np>b.p){const before=kyaVal(kyaOffer(b.deal,b.pick,b.p).ask,b.side),after=kyaVal(kyaOffer(b.deal,b.pick,np).ask,b.side);b.prog=b.prog*before/Math.max(0.01,after);b.gain=0}   // 多要＝進度倒退，淺綠也不畫
   (b.edits=b.edits||[]).push({y:G.year,m:G.month,c:G.cycle,from:Math.round(b.p*100),to:Math.round(np*100)});
   b.p=np;b.edit=false;delete b.draft;b.rev={t:G.turn};kyaAdvance(b);sfx.tap();UI.render();
@@ -15526,13 +15613,14 @@ const BOSS_TUT=[
   {k:'ruDeal',chk:()=>bossState().done.ruDeal!==undefined}
 ];
 /** 現在是不是第一年開市以前（教程期）。 */
-const bossTutNow=()=>G.year===0&&G.month<11;
+const bossTutNow=()=>schTut()&&G.year===0&&G.month<11;   // 京幫不走教程（#145）
 /** 開局第一年的少量試運皮毛需求（約兩次蒙古交易的量）。 */
 const bossInitNeed=()=>(ODDS.kyaBossTutFur&&(ODDS.kyaBossTutFur[G.school]||ODDS.kyaBossTutFur.jin))||{squirrel:40};
 /** 檢查需求：新滿足的打勾、給實績積木、發消息。 */
 function bossCheck(){
   if(!G||G.ended)return;
   const B=bossState();
+  if(!schTut())return;   // 京幫沒有教程需求（#145）
   BOSS_TUT.forEach(d=>{
     if(B.done[d.k+'_ok']!==undefined)return;
     let ok=false;try{ok=d.chk()}catch(e){ok=false}
@@ -15555,7 +15643,7 @@ function bossCheck(){
 function bossHtml(){
   bossCheck();const B=bossState();
   let h='<div class="card"><b>'+UT('boss.need')+'</b>';
-  if(bossTutNow()||G.year===0){
+  if(schTut()&&(bossTutNow()||G.year===0)){
     h+='<div class="tiny muted" style="margin:2px 0 4px">'+UT('boss.tutLead')+'</div>';
     h+=BOSS_TUT.map(d=>{const ok=B.done[d.k+'_ok']!==undefined;return '<div class="row small" style="margin-top:3px"><span>'+(ok?'☑':'☐')+' '+UT('bosst.'+d.k)+'</span>'+(ok?'<span class="tag green">'+UT('boss.got')+'</span>':'')+'</div>'}).join('');
     const need=bossInitNeed();
@@ -15727,7 +15815,7 @@ function teaSpoil(){
     const lost={};KTEA_KEYS.forEach(k=>{const q=Math.round((G.kinv[k]||0)*T.per*(typeof bjLossMul==='function'?bjLossMul():1));/* 倉儲方向、大倉、櫃夥（07zzzo_bajia.js） */if(q>0){G.kinv[k]-=q;lost[k]=q}});
     if(Object.keys(lost).length)pushNews(NEWS('tea.spoil',{g:kyaBasketTxt(lost)}));
   }else if(G.month===T.scrap&&G.cycle===1&&teaHeld()>0){
-    const g=teaTxt();KTEA_KEYS.forEach(k=>G.kinv[k]=0);pushNews(NEWS('tea.scrap',{g}));
+    const g=teaTxt();KTEA_KEYS.forEach(k=>G.kinv[k]=0);pushNews(NEWS('tea.scrap',{g})+(typeof ltrIncident==='function'?ltrIncident('scrap'):''));   // 傳到東家耳中（#139）
   }
 }
 {const _a=advanceTurn;advanceTurn=function(){const r=_a.apply(this,arguments);try{if(G&&!G.ended)teaSpoil()}catch(e){console.error(e)}return r}}
@@ -16544,7 +16632,39 @@ function letterState(){
   if(!L.dead)L.dead=[];if(!L.orderedCap)L.orderedCap={};if(!L.settledYr)L.settledYr={};if(!L.pend)L.pend=[];
   return L;
 }
-function letterAddDead(tag){const L=letterState();L.dead.push(tag||'bad')}
+/* ---------- 死格的原因（#139） ----------
+ *  - 嚴重事故：年度合帳交貨不足，差一點一格、差太多兩格（L.yrDead，記下合帳那一旬 L.yrT）。
+ *  - 中小事件（失火、遭竊、茶放到發霉、夥計私吞查出）：兩件湊一格。第一件記在 L.half，第二件湊成一格放進 L.dead（{ev:[{k,t,m,c},…]}）。
+ *  - 每件事都在旬報那條消息後面接一句「傳到東家耳中」；死格滿五格就不再加。祈福減最早的一格，大法會全清。 */
+const LTR_EV=['fire','thief','scrap','skim'];
+/** 記一件中小事件，回傳要接在旬報後面的一句話。 */
+function ltrIncident(k){
+  const L=letterState(),e={k,t:G.turn,m:G.month,c:G.cycle};
+  if(ltrDeadList(L).length>=5)return UT('ltr.heard.full');
+  if(L.half){L.dead.push({ev:[L.half,e]});L.half=null;return UT('ltr.heard.cell')}
+  L.half=e;return UT('ltr.heard.half');
+}
+/** 死格清單（依發生先後，最多五格）：[{src:'yr'|'ev',i,t,why,mark}]。 */
+function ltrDeadList(L){
+  const out=[];
+  for(let i=0;i<(L.yrDead||0);i++)out.push({src:'yr',i,t:L.yrT||0,why:UT(L.yrBig?'ltr.why.yrBig':'ltr.why.yr'),mark:UT('ltr.mark.yr')});
+  (L.dead||[]).forEach((d,i)=>{const ev=(d&&d.ev)||[];out.push({src:'ev',i,t:ev.length?ev[0].t:0,why:ev.map(ltrEvTxt).join(UT('ltr.why.and')),mark:ev.length?UT('ltr.mark.'+ev[ev.length-1].k):'✕'})});
+  return out.sort((a,b)=>a.t-b.t).slice(0,5);
+}
+const ltrEvTxt=e=>UT('ltr.why.ev',{d:dateLabel({month:e.m,cycle:e.c}),w:UT('ltr.ev.'+e.k)});
+/** 減掉最早的一格（祈福），回傳那一格的原因。 */
+function ltrDeadDropOldest(){
+  const L=letterState(),x=ltrDeadList(L)[0];if(!x)return '';
+  if(x.src==='yr')L.yrDead=Math.max(0,(L.yrDead||0)-1);else L.dead.splice(x.i,1);
+  return x.why;
+}
+/** 寫信面板：逐格列出死格原因。 */
+function ltrDeadWhyHtml(L){
+  const D=ltrDeadList(L);let h='';
+  if(D.length)h+=D.map((x,i)=>'<div>✕ '+UT('ltr.pos.'+i)+'：'+esc(x.why)+'</div>').join('');
+  if(L.half)h+='<div class="muted">'+UT('ltr.halfNote',{w:ltrEvTxt(L.half)})+'</div>';
+  return h?'<div class="tiny" style="margin-top:4px;color:#7a2a20">'+h+'</div>':'';
+}
 const ltrSentThisQ=()=>letterState().sentQ===ltrQKey();
 const ltrSilverMax=()=>LO().silverBase*(piaoHeld()+1);
 const ltrCapLeft=()=>{const py=piaoYear(),used=(letterState().orderedCap||{})[py]||0;return Math.max(0,piaoHeld()*LO().goodsCapPerPiao-used)};
@@ -16596,8 +16716,7 @@ function ltrRot(cells,rot){
   return C.map(([r,c])=>[r-mr,c-mc]);
 }
 function ltrDeadCells(L){
-  const n=Math.min(5,(L.yrDead||0)+(L.dead||[]).length);
-  return LTR_DEAD_POS.slice(0,n);
+  return LTR_DEAD_POS.slice(0,ltrDeadList(L).length);
 }
 function ltrBonusCells(L){
   const dead=new Set(ltrDeadCells(L).map(([r,c])=>ltrKey(r,c)));
@@ -16611,8 +16730,18 @@ function ltrDraft(){
   const D=L.draft;
   // 若超過上限（例如換部票年）自動截斷
   const sm=ltrSilverMax();if(D.silver>sm){D.silver=sm;D.placed=D.placed.filter(p=>p.id!=='silver')}
+  if(!ltrHasBlk()){D.silver=0;D.placed=D.placed.filter(p=>p.id!=='silver')}   // 拿不出實績就不能要錢（#138）
   if(ltrGoodsOcc(D.goods)>ltrCapLeft()){D.goods={};D.placed=D.placed.filter(p=>p.id!=='goods')}
   return D;
+}
+/** 手上有沒有實績積木（#138：沒有就不能開口要錢）。 */
+const ltrHasBlk=()=>(bossState().blocks||[]).length>0;
+/** 信紙上放了實績積木沒有。 */
+const ltrBlkPlaced=D=>D.placed.some(p=>p.kind==='block');
+/** 寫信時段說明（#138）：本季可寫的旬，或寄出後下一封從哪一旬起。 */
+function ltrWindowTxt(sent){
+  const q=ltrQ().q,S=[11,2,5,8],E=[1,4,7,10];
+  return sent?UT('ltr.nextQ',{m:S[q%4]}):UT('ltr.window',{a:S[q-1],b:E[q-1]});
 }
 /** 列出目前所有可放積木定義。 */
 function ltrPieces(D){
@@ -16648,6 +16777,7 @@ function letterCardHtml(){
   let h='<div class="card"><b>'+UT('ltr.cardHead')+'</b><div class="tiny muted">'+UT('ltr.cardLead')+'</div>';
   h+='<div class="row tiny" style="margin-top:4px"><span>'+UT('ltr.stat',{d:deadN,b:bonN,k:(bossState().blocks||[]).length})+'</span>'
     +(L.failStreak>0?'<span class="tag red">'+UT('ltr.warnFail',{n:L.failStreak})+'</span>':'')+'</div>';
+  h+='<div class="tiny" style="margin-top:3px">'+ltrWindowTxt(sent)+'</div>';
   if(piaoHeld()>0)h+='<div class="tiny" style="margin-top:3px">'+UT('ltr.cardPeriod',{v:fmt(ltrValLeft()),t:fmt(ltrValTot()),f:fmt(ltrStockLeft('fineTea')),s:fmt(ltrStockLeft('silk'))})+'</div>';
   if(L.pend.length)h+=L.pend.map(p=>'<div class="tiny muted" style="margin-top:3px">'+UT('ltr.pend',{d:Math.max(1,p.due-G.turn)})+'</div>').join('');
   h+='<div style="margin-top:6px">'+(sent
@@ -16665,11 +16795,14 @@ SHEETS.boss_letter=()=>{
   const occMap={};
   D.placed.forEach(p=>p.cells.forEach(([r,c])=>occMap[ltrKey(r,c)]=p));
 
-  let h='<div class="notice tiny">'+UT('ltr.sheetLead')+'</div>';
+  let h='<div class="notice tiny">'+ltrWindowTxt(false)+'<br>'+UT('ltr.sheetLead')+'</div>';
   // 1. 要銀拉桿
-  h+='<div class="card"><b>'+UT('ltr.silverHead')+'</b><div class="tiny muted">'+UT('ltr.silverSub',{m:fmt(sm)})+'</div>'
-    +'<div class="small" style="margin-top:3px">'+UT('ltr.silverCur',{v:fmt(D.silver),n:ltrSilverSize(D.silver)})+'</div>'
-    +stepRow('<input type="range" id="ltr-s" min="0" max="'+sm+'" step="100" value="'+D.silver+'" data-chg="ltrSilver">','ltr-s',D.silver<=0,D.silver>=sm)+'</div>';
+  h+='<div class="card"><b>'+UT('ltr.silverHead')+'</b>'+(ltrHasBlk()
+    ?'<div class="tiny muted">'+UT('ltr.silverSub',{m:fmt(sm)})+'</div>'
+      +'<div class="small" style="margin-top:3px">'+UT('ltr.silverCur',{v:fmt(D.silver),n:ltrSilverSize(D.silver)})+'</div>'
+      +stepRow('<input type="range" id="ltr-s" min="0" max="'+sm+'" step="100" value="'+D.silver+'" data-chg="ltrSilver">','ltr-s',D.silver<=0,D.silver>=sm)
+      +'<div class="tiny muted">'+UT('ltr.silverNeedBlk')+'</div>'
+    :'<div class="tiny" style="color:#b3261e;margin-top:3px">'+UT('ltr.silverNoBlk')+'</div>')+'</div>';
 
   // 2. 挑貨拉桿（有剩餘部票運量才開放）
   h+='<div class="card"><b>'+UT('ltr.goodsHead')+'</b>';
@@ -16690,12 +16823,13 @@ SHEETS.boss_letter=()=>{
   h+='</div>';
 
   // 3. 3×3 信紙與積木盤
-  h+='<div class="card"><b>'+UT('ltr.gridHead')+'</b><div class="tiny muted">'+UT('ltr.gridSub')+'</div>';
+  h+='<div class="card"><b>'+UT('ltr.gridHead')+'</b><div class="tiny muted">'+UT('ltr.gridSub')+'</div>'+ltrDeadWhyHtml(L);
+  const deadMark={};ltrDeadList(L).forEach((x,i)=>{const p=LTR_DEAD_POS[i];deadMark[ltrKey(p[0],p[1])]=x.mark});
   h+='<div class="ltr-wrap"><div class="ltr-grid">';
   for(let r=0;r<3;r++)for(let c=0;c<3;c++){
     const k=ltrKey(r,c),isDead=dead.has(k),isBon=bonus.has(k),p=occMap[k];
     let cls='ltr-cell',txt='';
-    if(isDead){cls+=' dead';txt='✕'}
+    if(isDead){cls+=' dead';txt='✕<span style="font-size:10px">'+esc(deadMark[k]||'')+'</span>'}
     else if(p){cls+=' k-'+p.kind+(p.id===D.sel?' sel':'');txt=p.kind==='silver'?'銀':p.kind==='goods'?'貨':p.kind==='block'?'績':'安';if(isBon)cls+=' bon'}
     else if(isBon){cls+=' bon';txt='★'}
     h+='<div class="'+cls+'" data-act="ltrCell" data-r="'+r+'" data-c="'+c+'">'+txt+'</div>';
@@ -16738,6 +16872,7 @@ SHEETS.boss_letter=()=>{
     +(pSil?UT('ltr.sumS',{v:fmt(sOut),b:sHit?UT('ltr.sumBonS',{p:Math.round(sHit*LO().bonusSilver*100)}):''}):UT('ltr.sumS0'))+'<br>'
     +(pGds?UT('ltr.sumG',{u:fmt(gOcc),b:gHit?UT('ltr.sumBonG',{p:Math.round(gHit*LO().bonusNeedDisc*100)}):''}):UT('ltr.sumG0'))
     +(blkN?'<br>'+UT('ltr.sumB',{n:blkN,v:fmt(blkAg)}):'')
+    +(pSil&&!blkN?'<br><span style="color:#b3261e">'+UT('ltr.silverNeedBlk')+'</span>':'')
     +'</div>';
   h+='<button class="pixel-btn btn-gold" style="width:100%;margin-top:6px" data-act="ltrSend">'+UT('ltr.sendBtn')+'</button></div>';
   return {title:UT('ltr.sheetTitle'),html:h};
@@ -16833,6 +16968,7 @@ ACT.ltrClear=()=>{const D=ltrDraft();D.placed=[];D.sel=null;D.rot=0;sfx.tap();re
 
 ACT.ltrSend=()=>{
   if(ltrSentThisQ()){toast(MSG('ltr.alreadySent'));return}
+  {const D0=ltrDraft();if(D0.placed.some(p=>p.id==='silver')&&!ltrBlkPlaced(D0)){toast(UT('ltr.silverNeedBlk'));return}}   // #138
   if(!spendAP())return;
   const L=letterState(),D=ltrDraft(),bonus=new Set(ltrBonusCells(L).map(([r,c])=>ltrKey(r,c)));
   const pSil=D.placed.find(p=>p.id==='silver'),pGds=D.placed.find(p=>p.id==='goods');
@@ -16852,7 +16988,7 @@ ACT.ltrSend=()=>{
   const blkN=D.placed.filter(p=>p.kind==='block').length,blkSilver=blkN*(LO().blockSilver||0);
   L.pend.push({due:G.turn+LO().replyLag,silver,blkSilver,fame:blkN*LO().blockFame,goodsDesc,deadN:ltrDeadCells(L).length,bonN:sHit+gHit});
   // 寫完信清空本季死格與實績積木
-  L.dead=[];bossState().blocks=[];L.sentQ=ltrQKey();L.draft=null;
+  L.dead=[];L.half=null;bossState().blocks=[];L.sentQ=ltrQKey();L.draft=null;
   pushNews(NEWS('ltr.sent',{s:silver?UT('ltr.sentS',{v:fmt(silver)}):'',g:goodsDesc?UT('ltr.sentG',{g:goodsDesc}):''}));
   toast(MSG('ltr.sent'));sfx.tap();UI.closeSheet();UI.render();
 };
@@ -16884,9 +17020,9 @@ function letterYearAudit(){
     pushNews(NEWS(L.yrBonus?'ltr.auditBon':'ltr.auditOk',{b:L.yrBonus}));
   }else{
     L.failStreak=(L.failStreak||0)+1;
-    L.yrDead=sr>LO().shortThr[0]?2:1;
+    L.yrDead=sr>LO().shortThr[0]?2:1;L.yrT=G.turn;L.yrBig=L.yrDead>=2;
     L.yrBonus=0;
-    pushNews(NEWS('ltr.auditShort',{d:L.yrDead,f:L.failStreak}));
+    pushNews(NEWS('ltr.auditShort',{d:L.yrDead,f:L.failStreak})+UT('ltr.heard.yr',{d:L.yrDead}));
     if(L.failStreak>=LO().failMax)endLife('fired');
   }
 }
@@ -16909,16 +17045,14 @@ function letterTick(){
 }
 {const _a=advanceTurn;advanceTurn=function(){const r=_a.apply(this,arguments);try{if(G&&!G.ended)letterTick()}catch(e){console.error(e)}return r}}
 
-/* ---------- 壞事鉤子：失火與竊盜記為本季死格 ---------- */
-if(typeof kyaFire==='function'){const _f=kyaFire;kyaFire=function(log){const n0=log?log.length:0,r=_f.apply(this,arguments);if(log&&log.length>n0)letterAddDead('fire');return r}}
-if(typeof thieves==='function'){const _t=thieves;thieves=function(){const r=_t.apply(this,arguments);if(r&&r.includes('損失'))letterAddDead('thief');return r}}
+/* 壞事記成死格：失火、遭竊在 03_market.js，茶發霉在 07zzzc_boss.js，私吞查出在 07zs_staffcare.js，都呼叫 ltrIncident（#139） */
 
 'use strict';
 /* =====================================================================
  * 07zzzk_rush.js — 口外限時急單與突發高利商機（SANSI_DESIGN_NOTES 續一百零八）
  *  - 約每 4～7 旬出現一筆（冷卻 ODDS.kyaRush.cd），同時間最多 1 筆。
  *  - 只等你一個動作（#130）：新的一旬開始時出現；點「當場成交」扣 1 點行動當場交割；
- *    婉拒、或先花行動去做別的事（包 spendAP），急單就消失；那一旬結束沒處理也沒了。都沒有懲罰。
+ *    先花行動去做別的事（包 spendAP），急單就消失（婉拒鈕 #138 拿掉）；那一旬結束沒處理也沒了。都沒有懲罰。
  *  - 三類商機：
  *      ruOff  俄國官員急購一批中國貨（四季；比行市多三成，付盧布；官員好感 +8，順便結識）
  *      mgKing 蒙古王府／大牧主急收（四季，高於行市三成白銀／茶帖／皮毛）
@@ -16955,13 +17089,14 @@ function kyaRushCanPay(pk){
 }
 /** 計算交割後倉庫淨增佔格（正數表需要額外空位）。 */
 function kyaRushNetUnits(give,get){
-  const uOf=pk=>Object.entries(pk||{}).reduce((s,[k,q])=>s+(KG[k]?(KG[k].u||1)*q:0),0);
+  const uOf=pk=>Object.entries(pk||{}).reduce((s,[k,q])=>s+(KG[k]?KG[k].occ*q:0),0);
   return uOf(get)-uOf(give);
 }
 /** 嘗試產生一筆符合當季與玩家進度的限時急單。 */
 function kyaRushSpawn(){
   const O=ODDS.kyaRush,K=kyaEnsure(),cap=kyaCap(),scale=clamp(cap/200,1,2.2);
   const offSeason=G.month>=5&&G.month<=8;
+  const hold=rnd()<(O.holdP||0);   // #149：寬限型（本旬結束前都等你，做別的事不作罷）
   const cands=[];
   // 1. 俄國官員急購一批中國貨（四季；付盧布）
   const ruOffs=officialsOf(G.cityId).filter(n=>n.pos&&n.pos.court==='ru'&&alive(n.cid));
@@ -16976,7 +17111,7 @@ function kyaRushSpawn(){
   if(K.seat&&K.seat.length){
     cands.push({w:3,mk:()=>{
       const m=pick(K.seat),giveK=pick(['brickTea','brickTea','cloth','sundry']);
-      const q=Math.max(4,Math.round(rint(5,10)*scale)),val=Math.round(q*kyaRushPrice(giveK)*O.mgMul);
+      const q=Math.max(4,Math.round(rint(5,10)*scale)),val=Math.round(q*kyaRushPrice(giveK)*(hold?O.mgHoldMul:O.mgMul));   // 寬限型加價較少，免得先到行市買貨再轉手白賺
       const mode=pick(['silver','squirrel','tieh']);
       const get=mode==='silver'?{silver:val}:mode==='tieh'?{tieh:Math.max(20,Math.round(val*1.1))}:{squirrel:Math.max(3,Math.round(val/kyaRushPrice('squirrel')))};
       return {id:'mgKing',cid:m.cid,due:G.turn,give:{[giveK]:q},get,aff:8,fame:1};
@@ -16987,7 +17122,7 @@ function kyaRushSpawn(){
   if(res.length){
     cands.push({w:offSeason?4:2,mk:()=>{
       const n=pick(res),k=pick(['squirrel','hide','herb','cloth','timber','licorice']);
-      const price=kyaRushPrice(k),u=KG[k].u||1;
+      const price=kyaRushPrice(k),u=KG[k].occ;   // #149：佔位欄位是 occ（原本誤寫 u，木材、甘草一車只算 1）
       const q=Math.max(4,Math.min(Math.floor(40/u),Math.round(rint(8,16)*scale/u)));
       const pay=Math.max(40,Math.round(q*price*O.dumpMul));
       return {id:'dump',cid:n.cid,due:G.turn,give:{silver:pay},get:{[k]:q},aff:5,fame:0.5};
@@ -16995,8 +17130,8 @@ function kyaRushSpawn(){
   }
   if(!cands.length)return null;
   const tot=cands.reduce((s,c)=>s+c.w,0);let roll=rnd()*tot;
-  for(const c of cands){roll-=c.w;if(roll<=0)return c.mk()}
-  return cands[0].mk();
+  let r=null;for(const c of cands){roll-=c.w;if(roll<=0){r=c.mk();break}}
+  r=r||cands[0].mk();r.hold=hold;return r;
 }
 /** 每旬推進時檢查急單過期與新觸發。 */
 function kyaRushTick(){
@@ -17011,7 +17146,7 @@ function kyaRushTick(){
     const r=kyaRushSpawn();
     if(r){
       S.cur=r;
-      pushNews(NEWS('kya.rushNew',{n:nameOf(r.cid),t:UT('krush.t.'+r.id)}));
+      pushNews(NEWS(r.hold?'kya.rushNewHold':'kya.rushNew',{n:nameOf(r.cid),t:UT('krush.t.'+r.id)}));
     }else{
       S.nextT=G.turn+1;
     }
@@ -17029,16 +17164,14 @@ function kyaRushHtml(){
   const payTag='<span class="'+(canPay?'down':'up')+'">'+UT(canPay?'krush.ok':'krush.short')+'</span>';
   const roomTag=roomOk?'':' <span class="up">'+UT('krush.full',{n:needU-room})+'</span>';
   return '<div class="pixel-box rush-card">'
-    +'<div class="row"><b>'+UT('krush.head',{t:UT('krush.t.'+cur.id)})+'</b><span class="tag red">'+UT('krush.left')+'</span></div>'
+    +'<div class="row"><b>'+UT('krush.head',{t:UT('krush.t.'+cur.id)})+'</b><span class="tag red">'+UT(cur.hold?'krush.leftHold':'krush.left')+'</span></div>'
     +'<div style="display:flow-root;margin-top:4px">'+portraitHtml(cur.cid,46)
     +'<div class="small"><b>'+esc(c?c.name:nameOf(cur.cid))+'</b>'+(c&&c.title?' <span class="tiny muted">'+esc(c.title)+'</span>':'')+'</div>'
-    +'<div class="tiny" style="margin-top:2px">'+UT('krush.q.'+cur.id)+'</div></div>'
+    +'<div class="tiny" style="margin-top:2px">'+UT('krush.q.'+cur.id+(cur.hold&&cur.id==='mgKing'?'Hold':''))+'</div></div>'
     +'<div class="tiny" style="margin-top:5px">'+UT('krush.give',{a:kyaRushPackTxt(cur.give)})+' '+payTag+'</div>'
     +'<div class="tiny">'+UT('krush.get',{a:kyaRushPackTxt(cur.get)})+roomTag+'</div>'
-    +'<div class="row" style="justify-content:flex-end;gap:6px;margin-top:6px">'
-    +'<button class="pixel-btn btn-sm" data-act="rushDecline">'+UT('krush.btnNo')+'</button>'
-    +'<button class="pixel-btn btn-sm btn-gold" data-act="rushAccept"'+(ok?'':' disabled')+'>'+UT('krush.btnOk')+'</button>'
-    +'</div></div>';
+    +'<button class="pixel-btn btn-gold" style="width:100%;margin-top:6px" data-act="rushAccept"'+(ok?'':' disabled')+'>'+UT('krush.btnOk')+'</button>'   // #138 婉拒鈕拿掉，接單佔一行
+    +'</div>';
 }
 /** 當場成交（消耗 1 點行動點數）。 */
 ACT.rushAccept=()=>{
@@ -17065,16 +17198,10 @@ ACT.rushAccept=()=>{
   S.cur=null;S.nextT=G.turn+rint(ODDS.kyaRush.cd[0],ODDS.kyaRush.cd[1]);
   toast(msg,4800);sfx.coin();if(typeof coinFx==='function')coinFx();UI.render();
 };
-/** 婉拒急單（無懲罰）。 */
-ACT.rushDecline=()=>{
-  const S=kyaRushState();if(!S.cur)return;
-  S.cur=null;S.nextT=G.turn+rint(ODDS.kyaRush.cd[0],ODDS.kyaRush.cd[1]);
-  toast(MSG('krush.decline'));sfx.tap();UI.render();
-};
 /* ---------- 只等你一個動作（#130）：先花行動去做別的事，急單就消失 ---------- */
 var RUSH_PAYING=false;
 {const _s=spendAP;spendAP=function(){const r=_s.apply(this,arguments);
-  try{const S=G&&G.kyaRush;if(r&&S&&S.cur&&!RUSH_PAYING){const c=S.cur;S.cur=null;S.nextT=G.turn+rint(ODDS.kyaRush.cd[0],ODDS.kyaRush.cd[1]);pushNews(NEWS('kya.rushGone',{n:nameOf(c.cid)}));toast(MSG('krush.gone',{n:nameOf(c.cid)}))}}catch(e){console.error(e)}
+  try{const S=G&&G.kyaRush;if(r&&S&&S.cur&&!S.cur.hold&&!RUSH_PAYING){const c=S.cur;S.cur=null;S.nextT=G.turn+rint(ODDS.kyaRush.cd[0],ODDS.kyaRush.cd[1]);pushNews(NEWS('kya.rushGone',{n:nameOf(c.cid)}));toast(MSG('krush.gone',{n:nameOf(c.cid)}))}}catch(e){console.error(e)}
   return r}}
 
 'use strict';
@@ -17375,7 +17502,7 @@ function ppNeedLeft(){
   const B=bossState(),py=piaoYear(),Y=(B.yr||{})[py];
   let need=null,got=null,init=false;
   if(Y&&Object.keys(Y.need||{}).length){need=Y.need;got=Y.got}
-  else if(B.done.initFur_ok===undefined&&G.year===0){need=bossInitNeed();got=B.recv;init=true}
+  else if(B.done.initFur_ok===undefined&&G.year===0&&schTut()){need=bossInitNeed();got=B.recv;init=true}
   if(!need)return null;
   const way={};
   caras().filter(v=>v.state==='go'&&(init||v.py===py)).forEach(v=>Object.entries(v.load).forEach(([k,q])=>way[k]=(way[k]||0)+q*(1-(v.loss[k]||0))));
@@ -18361,7 +18488,7 @@ SONGS.deal=()=>ruSong(RU_SONG_DATA.twoGuitars,'balaP',0.8);
  *  - 請託（favors）：官員職位說明裡照樣列出、蓋上「東家禁止」；拜訪時的請託選單不出現，硬開口也被擋。目前有書吏「購地建倉」（#137）。 */
 const bossBanOn=()=>!(G&&G.indep);
 function rankBanned(rk){return bossBanOn()&&(ODDS.bossBan.ranks||[]).includes(rk)}
-function favorBanned(k){return bossBanOn()&&(ODDS.bossBan.favors||[]).includes(k)}
+function favorBanned(k){return bossBanOn()&&((ODDS.bossBan.favors||[]).includes(k)||(schCfg().ban.favors||[]).includes(k))}   // 流派另禁的請託（#145）
 function banBox(html){
   return '<div style="display:inline-block;width:100%;box-sizing:border-box;vertical-align:top;position:relative;border:1px dashed rgba(179,38,30,.6);background:rgba(179,38,30,.05);border-radius:4px;padding:2px 4px;margin:2px 0">'
     +'<div style="opacity:.45">'+html+'</div>'
@@ -18378,6 +18505,149 @@ FAVORS.qing.push({k:'qLand',rank:2,pos:['qing_02'],qing:true,name:UT('fav.qLand'
 REG_FAVOR.qLand=()=>{const c=COSTS.qLand.amt;payPublic('spend.qLand',c);G.landWh=(G.landWh||0)+1;return UT('fav.qLand.got',{a:fmt(c),n:1+G.landWh})};
 /* 東家禁止的請託硬開口也被擋（包在最外層，先於各請託自己的條件） */
 {const _c=regFavorCheck;regFavorCheck=function(f,n){if(f&&favorBanned(f.k))return UT('ban.tag');return _c.apply(this,arguments)}}
+
+'use strict';
+/* ======================= 蒙古商人的零星買賣與拒談（#141） =======================
+ *  - 好感不到 ODDS.kyaTrade.affTrade（30）也能開談，只是單子照比例縮小，每樣貨（他要的、他開價給的）最多 mgSmall.max（個位數）；
+ *    進度再乘 mgSmall.fast，成交照舊加好感，玩家能靠小買賣慢慢把交情做到 30，之後換回正經大小的單子。
+ *  - 拒談：確定開談或調整談判時，喊價超過他的底線 mgRefuse.gap（五成）就當場拒談——行動照扣，好感 −mgRefuse.aff，
+ *    mgRefuse.cool 旬內不肯開談；調整時被拒，整筆作罷、貨搬回貨棧。出撥子看臉色有偏差，所以可能看走眼。俄商不適用。 */
+const kyaMgSnubMap=()=>{const K=kyaEnsure();return K.snub||(K.snub={})};
+const kyaMgSnubbed=cid=>(kyaMgSnubMap()[cid]||0)>G.turn;
+/** 開談時要的貨是否超過底線太多。 */
+const kyaMgTooHigh=(d,pick,p)=>kyaOffer(d,pick,p).gap>ODDS.kyaTrade.mgRefuse.gap;
+/** 拒談：b 為正在談的那筆（調整時被拒）或 null（開談時被拒）。 */
+function kyaMgSnub(cid,b){
+  const R0=ODDS.kyaTrade.mgRefuse,r=R(cid);setAff(r,Math.max(0,(r.aff||0)-R0.aff));
+  kyaMgSnubMap()[cid]=G.turn+R0.cool;
+  const v={n:CH(cid).name,t:R0.cool,a:R0.aff};
+  if(b)kyaVoid(b,'kya.mgSnubVoid',v);else pushNews(NEWS('kya.mgSnub',v));
+  toast(NEWS(b?'kya.mgSnubVoid':'kya.mgSnub',v));sfx.tap();
+}
+/** 交易面板蒙古商人區：拒談中的商人列在最後。 */
+function kyaMgSnubHtml(){
+  const K=kyaEnsure();
+  return (K.seat||[]).filter(s=>kyaMgSnubbed(s.cid)).map(s=>'<div class="notice tiny">'+UT('kt.mgSnubRow',{n:esc(CH(s.cid).name),t:kyaMgSnubMap()[s.cid]-G.turn})+'</div>').join('')+(typeof schMgBanHtml==='function'?schMgBanHtml():'');
+}
+/** 沒交情的蒙古商人：單子縮成零星買賣（回傳新物件，small＝true；原單不動）。 */
+function kyaMgView(d){
+  if(!d||d.kind!=='mg'||d.small||kyaAff(d.cid)>=ODDS.kyaTrade.affTrade||schBanned('mgSmall'))return d;   // 京幫東家不准做零星買賣（#145）
+  const mx=ODDS.kyaTrade.mgSmall.max;
+  const maxQ=x=>Math.max(...(x.pays||[]).map(w=>Math.max(...Object.values(w))),...x.quotes.map(k=>Object.values(kyaOffer(x,k,0).open).reduce((a,q)=>Math.max(a,q),0)));
+  const mk=f=>{const pays=d.pays.map(w=>{const o={};Object.entries(w).forEach(([k,q])=>o[k]=Math.max(1,Math.round(q*f)));return o});
+    return Object.assign({},d,{small:true,pays,want:pays[0],fairV:d.fairV*f,bottomV:d.bottomV*f})};
+  let f=Math.min(1,mx/Math.max(1,maxQ(d))),x=mk(f);
+  for(let i=0;i<8&&maxQ(x)>mx;i++){f*=0.85;x=mk(f)}
+  return x;
+}
+{const _d=kyaDeal;kyaDeal=function(){return kyaMgView(_d.apply(this,arguments))}}
+{const _s=kyaSpeed;kyaSpeed=function(b){const s=_s.apply(this,arguments);return b&&b.deal&&b.deal.small?s*ODDS.kyaTrade.mgSmall.fast:s}}
+/* 開談視窗：零星買賣註明一行 */
+{const _k=SHEETS.kya_deal;SHEETS.kya_deal=function(){const r=_k.apply(this,arguments);try{const S=UI.s.kya,d=S&&kyaDeal(S.cid);if(d&&d.small&&r&&r.html)r.html='<div class="notice tiny">'+UT('kt.mgSmall')+'</div>'+r.html}catch(e){console.error(e)}return r}}
+
+'use strict';
+/* ======================= 商幫流派的玩法與難度（#145；筆記第四節第 1 點） =======================
+ *  - 設定表 ODDS.school：到任月份、開局白銀、部票、帶來的貨、教程、自立款、東家另外禁止的事。目前晉商、京幫。
+ *  - 京幫：九月到任，已有一張部票並入八甲，帶著一部票的貨（綢緞、布疋多、茶少；這一隊算這一部票年第一隊，東家照它開出需求），
+ *    開局人手是大管帳（會俄語）、小管帳各一，不給出撥子（#149），
+ *    白銀 5,000；不走第一年教程（開業指引、教程需求）；自立兩萬（自立尚未實作）。
+ *  - 京幫東家另外禁止：發商生息、口外小票、俄國路票（請託）；自己組商隊走口外商路；舊帳沒清再跟那位蒙古商人做買賣；蒙古零星買賣。
+ *    禁令外觀同 07zzzu_bossban.js（banBox）；自立後（G.indep）一併解開。 */
+const schCfg=()=>{const S=ODDS.school;return (G&&S[G.school])||S.jin};
+const schTut=()=>schCfg().tut!==false;
+const schBanned=k=>bossBanOn()&&!!(schCfg().ban||{})[k];
+/** 蒙古商人能不能做買賣（流派禁令）：沒交情又不准零星買賣、或舊帳沒清又不准賒。 */
+function schMgOk(cid){
+  if(schBanned('mgSmall')&&kyaAff(cid)<ODDS.kyaTrade.affTrade)return false;
+  if(schBanned('mgCredit')&&typeof debtOpen==='function'&&debtOpen(cid).length)return false;
+  return true;
+}
+/** 交易面板蒙古區：被東家規矩擋下的說明（蓋上「東家禁止」）。 */
+function schMgBanHtml(){
+  if(!G||!G.kya)return '';
+  let h='';
+  if(schBanned('mgSmall'))h+=banBox('<div class="tiny">'+UT('sch.ban.mgSmall')+'</div>');
+  if(schBanned('mgCredit')){
+    const L=(G.kya.seat||[]).filter(s=>typeof debtOpen==='function'&&debtOpen(s.cid).length).map(s=>esc(CH(s.cid).name));
+    if(L.length)h+=banBox('<div class="tiny">'+UT('sch.ban.mgCredit')+UT('sch.ban.mgCreditWho',{n:L.join(UT('kt.or'))})+'</div>');
+  }
+  return h;
+}
+/* 口外商路：京幫東家不准自己組商隊——頁面蓋上「東家禁止」，派人按鈕擋下 */
+{const _r=renderRoutes;renderRoutes=function(){const r=_r.apply(this,arguments);try{if(schBanned('route')){const v=$('#view-routes');if(v&&!v.dataset.ban){v.innerHTML=banBox('<div class="tiny" style="padding:4px">'+UT('sch.ban.route')+'</div>'+v.innerHTML)}}}catch(e){console.error(e)}return r}}
+{const _g=ACT.vGoAll;ACT.vGoAll=function(){if(schBanned('route')){toast(UT('sch.ban.route'));return}return _g.apply(this,arguments)}}
+{const _a=ACT.vAdd;ACT.vAdd=function(){if(schBanned('route')){toast(UT('sch.ban.route'));return}return _a.apply(this,arguments)}}
+/** 京幫開局：九月到任、部票與八甲、帶一部票的貨、白銀。 */
+function schStart(){
+  const C=schCfg(),S=C.start||{};
+  if(S.month&&S.month!==G.month){G.month=S.month;G.cycle=1;delete G.kya;kyaEnsure()}
+  if(S.silver!=null){G.silver=S.silver;(G.silverHist||[]).forEach(x=>x.v=G.silver);G.yearSilver0=G.silver}
+  if(!C.tut)G.guide=null;
+  if(S.staff){   // #149：京幫開局給大管帳（會俄語）、小管帳各一，不給出撥子
+    G.emps=G.emps.filter(e=>e.rank!=='cbz');
+    Object.entries(S.staff).forEach(([rk,lang])=>{const e=hireEmp(null,rk,true);if(Object.keys(lang).length)e.lang=Object.assign({},lang);e.age0=G.year-30;if(S.minSkill&&e.stats)e.stats.commerce_skill=Math.max(e.stats.commerce_skill,S.minSkill)});
+  }
+  if(S.piao>0){
+    const P=piaoState(),py=piaoYear();P.by[py]=S.piao;P.joined=true;
+    G.kinv={};
+    const O=PCO(),load={};Object.entries(S.mix||O.mix).forEach(([k,r])=>{const q=Math.floor(O.cap*r/KG[k].occ);if(q>0)load[k]=q});
+    const L=letterState();L.orderedCap=L.orderedCap||{};L.orderedCap[py]=(L.orderedCap[py]||0)+ltrGoodsOcc(load);
+    {const Od=ltrOrdered(py);Object.entries(load).forEach(([k,q])=>Od[k]=(Od[k]||0)+q);Od._val=(Od._val||0)+ltrBasketVal(load)}
+    L.sentCaras=(L.sentCaras||0)+1;
+    (G.pcara=G.pcara||[]).push({due:G.turn,py,n:L.sentCaras,load,disc:0});
+    pcTick();
+  }
+  kyaSync();
+}
+{const _k=kyaStart;kyaStart=function(){const r=_k.apply(this,arguments);try{schStart()}catch(e){console.error(e)}return r}}
+
+'use strict';
+/* ======================= 關鍵時間點的提醒（#149；筆記第六節第 4 點、第十一節第 1 點） =======================
+ *  - 寄信防呆：8～10 月手上沒有部票就要寄信，先跳一張提醒（部票下一旬才核下時改提醒等一旬），再按一次「照樣寄出」才寄。
+ *  - 推進前提醒：有部票、本季還沒寄信、部票年還有運量沒叫、也沒有這一部票年的運輸隊在路上或停在院子時，
+ *    9 月下旬提醒「越晚寄、開市排得越後面」，10 月上旬提醒「這一旬不寄就趕不上開市選商」（運輸隊寄信後 PCO().lag 旬到）。
+ *  - 缺大小管帳：備市（5～10 月）或手上有部票時，鋪內與東家分頁頂端提示補人（大管帳要會俄語）。 */
+let LTR_FORCE=false;
+{const _s=ACT.ltrSend;ACT.ltrSend=function(){
+  if(!LTR_FORCE&&G.month>=8&&G.month<=10&&piaoHeld()===0&&!ltrSentThisQ()){
+    const pend=!!piaoState().pend;
+    const btn=(act,k,cls)=>'<button class="pixel-btn '+cls+'" style="flex:1;padding:8px" data-act="'+act+'">'+UT(k)+'</button>';
+    UI.showInfo(UT('rmd.noPiao.t'),'<p class="small">'+UT(pend?'rmd.piaoPend':'rmd.noPiao')+'</p><div class="row" style="gap:6px;margin-top:10px">'+btn('rmdBack','rmd.back','btn-gold')+btn('ltrSendForce','rmd.sendAnyway','')+'</div>');
+    sfx.tap();return;
+  }
+  return _s.apply(this,arguments);
+}}
+ACT.ltrSendForce=()=>{INFO_AFTER=null;UI.hideInfo();LTR_FORCE=true;try{ACT.ltrSend()}finally{LTR_FORCE=false}};
+ACT.rmdBack=()=>{INFO_AFTER=null;UI.hideInfo()};
+/** 這一部票年的運輸隊是不是已經叫了（在路上或已到）。 */
+function rmdCaraComing(){
+  const py=piaoYear();
+  return (G.pcara||[]).some(x=>x.py===py)||(typeof caras==='function'&&caras().some(v=>v.kind==='piao'&&v.py===py));
+}
+/** 推進前的寄信時段提醒：9 月下旬、10 月上旬各一次。 */
+function ltrTimeGuard(n){
+  const k=G.month===9&&G.cycle===3?'late':G.month===10&&G.cycle===1?'last':null;
+  if(!k||G.ltrWarn===G.turn)return false;
+  if(piaoHeld()<=0||ltrSentThisQ()||ltrCapLeft()<=0||rmdCaraComing())return false;
+  G.ltrWarn=G.turn;
+  const btn=(act,t,cls,extra)=>'<button class="pixel-btn '+cls+'" style="flex:1;padding:8px" data-act="'+act+'"'+(extra||'')+'>'+UT(t)+'</button>';
+  UI.showInfo(UT('rmd.ltr.t'),'<p class="small">'+UT('rmd.ltr.'+k)+'</p><div class="row" style="gap:6px;margin-top:10px">'+btn('rmdLetter','rmd.toLetter','btn-gold')+btn('rmdGo','tea.go','',' data-n="'+(n||1)+'"')+'</div>');
+  sfx.tap();return true;
+}
+ACT.rmdLetter=()=>{INFO_AFTER=null;UI.hideInfo();UI.go('boss');ACT.ltrOpen()};
+ACT.rmdGo=el=>{INFO_AFTER=null;UI.hideInfo();doTurn(+el.dataset.n||1)};
+{const _g=voyQGuard;voyQGuard=function(n){return _g.apply(this,arguments)||ltrTimeGuard(n)}}
+/** 缺大管帳或小管帳的提示卡（沒有缺就回空字串）。 */
+function rmdStaffHtml(){
+  if(!G||G.ended)return '';
+  if(!(G.month>=5&&G.month<=10)&&piaoHeld()<=0)return '';
+  const has=rk=>G.emps.some(e=>e.rank===rk);
+  const miss=['banto','jr'].filter(rk=>!has(rk));
+  if(!miss.length)return '';
+  return '<div class="card warn"><div class="tiny">'+UT('rmd.staff',{r:miss.map(rankName).join(UT('rmd.and'))})+'</div></div>';
+}
+{const _e=renderEstate;renderEstate=function(){const r=_e.apply(this,arguments);try{const h=rmdStaffHtml();const v=$('#view-estate');if(h&&v)v.insertAdjacentHTML('afterbegin',h)}catch(e){console.error(e)}return r}}
+{const _b=renderBoss;renderBoss=function(){const r=_b.apply(this,arguments);try{const h=rmdStaffHtml();const v=$('#view-boss');if(h&&v)v.insertAdjacentHTML('afterbegin',h)}catch(e){console.error(e)}return r}}
 
 'use strict';
 /* ★檔案總覽：啟動與全域事件
