@@ -4729,6 +4729,11 @@ const UI_TXT={
   'kt.ruOpen':'🧔 尚未落定的俄商',
   'kt.secBj':'📜 八甲單（茶、布換皮）',
   'kt.secFree':'📦 自由單',
+  'kt.secEmpty':'這一批沒有，或都已經成交。',
+  'kt.affShort':'好感 {a}／{t}',
+  'kt.visitBtn':'拜訪（{n} 盧布）',
+  'kt.rivalTalking':'{r}在談',
+  'kt.notMineTag':'頭市：別家選的',
   'kt.bjLocked':'要部票',
   'kt.bjLockNote':'八甲單歸八甲管，要有自己的部票、入了八甲才能談；眼下只能看著別家談。',
   'kt.rhuAdd':'🌿 附單：順便收大黃，最多 {n} 箱（錦紋大黃 {a}、大黃 {b}、黃渣 {c} 盧布）。',
@@ -6496,6 +6501,7 @@ const CHANGELOG=[
     '「大黃局」改稱俄方的邊界委員會，大黃特許找邊界專員請。',
     '不再私下賣大黃給俄商：俄商的自由單有時掛著附單，順便收一點大黃，三等都收，價錢差一些。',
     '禁運時委員會停收、附單作罷；認識的俄國官員可能私下來買，價錢好，但這是走私，清國的人會查。',
+    '交易大廳把這一批的俄商全部列出：談不上話的也看得到他要什麼、拿什麼換，好感不夠的可以直接在卡片上拜訪。',
   ]},
   {date:'2026年12月10日',items:[
     '商路不再分蒙古、俄國兩頁：七座城列成一張清單，標明蒙古或俄國；先點要去的城，再挑人、定帶多少。',
@@ -15483,8 +15489,13 @@ function kyaCardHtml(d,side){
   const tag=side==='ru'?UT(d.big?'kt.big':'kt.small'):UT('kt.seat')+'・'+kyaMgCat(d.cid)+(d.big?'・'+UT('kt.mgBig'):'');
   const give=d.kind==='bj'?kyaBasketTxt(kyaOffer(d,null,0).open):d.quotes.map(k=>kgName(k)).join(UT('kt.or'));
   let btn;
+  const K2=K,rv=side==='ru'&&K2.ruRival&&K2.ruRival[d.cid]&&!K2.ruRival[d.cid].done,notMine=side==='ru'&&typeof gyCanTalk==='function'&&!gyCanTalk(d);
   if(done)btn='<span class="tag green">'+UT('kt.done')+'</span>';
   else if(kyaBjLocked(d))btn='<span class="tag red">'+UT('kt.bjLocked')+'</span>';
+  else if(busy)btn='<span class="tag gold">'+UT('kt.busy')+'</span>';
+  else if(rv)btn='<span class="tag gray">'+UT('kt.rivalTalking',{r:esc(nameOf(K2.ruRival[d.cid].rivalCid))})+'</span>';
+  else if(notMine)btn='<span class="tag gray">'+UT('kt.notMineTag')+'</span>';
+  else if(side==='ru'&&!kyaCanTrade(d))btn='<span class="tag gray">'+UT('kt.affShort',{a:Math.round(a),t:ODDS.kyaTrade.affTrade})+'</span> <button class="pixel-btn btn-sm" data-act="kyaVisit" data-cid="'+d.cid+'">'+UT('kt.visitBtn',{n:kyaVisitCostOf(d.cid)})+'</button>';   // 好感不夠：在這裡直接拜訪（#166）
   else if(busy)btn='<span class="tag gold">'+UT('kt.busy')+'</span>';
   else btn='<button class="pixel-btn btn-sm btn-gold" data-act="kyaTalk" data-cid="'+d.cid+'">'+UT('kt.talk')+'</button>';
   return '<div class="card" style="display:flow-root">'+portraitHtml(d.cid,44)+'<div class="row"><b>'+esc(c.name)+'</b><span class="tag gray">'+tag+'</span></div>'
@@ -15521,6 +15532,12 @@ function kyaRivalDealsHtml(){
   }).join(''):'<div class="notice tiny">'+UT('kt.hallEmpty')+'</div>';
   return '<div class="kya-hall-list">'+rows+'</div>';
 }
+/** 俄商一區全部列出（#166）：不管談不談得上話都列，標明為什麼不能談；能談的在前，再來好感不夠的、在談的、同業在談的、鎖住的；已成交的不列。 */
+function kyaRuAllHtml(L){
+  const K=kyaEnsure(),rank=d=>kyaBjLocked(d)?4:K.bars.some(b=>b.cid===d.cid)?2:(K.ruRival[d.cid]&&!K.ruRival[d.cid].done)||(typeof gyCanTalk==='function'&&!gyCanTalk(d))?3:kyaCanTrade(d)?0:1;
+  const A=L.filter(d=>!K.done[kyaDoneKey(d)]).sort((a,b)=>rank(a)-rank(b));
+  return A.length?A.map(d=>kyaCardHtml(d,'ru')).join(''):'<div class="notice tiny">'+UT('kt.secEmpty')+'</div>';
+}
 /** 交易分頁：俄國交易大廳、蒙古交易各自只顯示自己的內容。 */
 function kyaTradeHtml(side){
   kyaSync();const K=kyaEnsure(),ru=side!=='mg';
@@ -15535,8 +15552,8 @@ function kyaTradeHtml(side){
     if(K.batchKey===null)h+='<div class="notice tiny">'+UT('kt.ruClosed')+'</div>';
     else{   // 八甲單、自由單分兩區（#165）
       const bjL=K.ru.filter(d=>d.kind==='bj'),frL=K.ru.filter(d=>d.kind!=='bj'),locked=bjL.length&&kyaBjLocked(bjL[0]);
-      h+='<div class="small bold" style="margin-top:4px">'+UT('kt.secBj')+'</div>'+(locked?'<div class="notice tiny">'+UT('kt.bjLockNote')+'</div>'+bjL.filter(d=>!K.done[kyaDoneKey(d)]&&!K.ruRival[d.cid]).map(d=>kyaCardHtml(d,'ru')).join(''):list(bjL,'ru','kt.noRu'));
-      h+='<div class="small bold" style="margin-top:6px">'+UT('kt.secFree')+'</div>'+list(frL,'ru','kt.noRu');
+      h+='<div class="small bold" style="margin-top:4px">'+UT('kt.secBj')+'</div>'+(locked?'<div class="notice tiny">'+UT('kt.bjLockNote')+'</div>':'')+kyaRuAllHtml(bjL);
+      h+='<div class="small bold" style="margin-top:6px">'+UT('kt.secFree')+'</div>'+kyaRuAllHtml(frL);
     }
   }else{
     h+='<div class="loc-title" style="margin-top:4px">'+UT('kt.mgHead')+'</div>'+list(K.seat.map(s=>K.mg[s.cid]).filter(Boolean).map(kyaMgView),'mg','kt.noMg')+kyaMgSnubHtml();   // 零星買賣與拒談（#141）
