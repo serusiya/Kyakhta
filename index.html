@@ -1146,7 +1146,7 @@ const ODDS={
     mgBigN1:[2,2],
     supplyLate:{fur:{11:0.5,12:0.5,1:0.5,2:0.5},foxSable:{11:0.5,12:0.5,1:0.5,2:0},woolen:{1:1.5,2:1.5,3:1.5,4:1.5,5:1.5,6:1.5,7:1.5,8:1.5,9:1.5,10:1.5,11:1.5,12:1.5},hardware:{1:1.5,2:1.5,3:1.5,4:1.5,5:1.5,6:1.5,7:1.5,8:1.5,9:1.5,10:1.5,11:1.5,12:1.5}}}
   ,kyaLate:{name:'後期的俄商與蒙古商人（07zzzz_era.js，#150、#154）：大俄商皮畜收購單值多少盧布、小俄商開收購單的機率與值、小俄商茶布雜貨自由單的值；收購單收哪些皮畜（挑一種付，列其中 furPick 種）、自由單收哪些口內貨；蒙古每批幾位大商人、單量倍數、蒙古商人要貨清單另加的俄貨',
-    bigV:[800,2000],smallFurP:0.5,smallFurV:[150,400],teaV:[150,400],furPays:['hide','cattle'],furPick:[2,2],teaPays:['silk','cloth','herb','rhuLow','sundry'],teaPick:[2,3],   // #160：收購單只收粗皮與牛羊；洋貨自由單不收茶（茶單一律歸八甲）
+    bigV:[800,2000],smallFurP:0.5,smallFurV:[150,400],teaV:[150,400],furPays:['hide','cattle'],furPick:[2,2],teaPays:['silk','cloth','sundry'],teaPick:[2,3],   // #160：收購單只收粗皮與牛羊；洋貨自由單不收茶（茶單一律歸八甲）
     mgBigN:[3,4],mgBigMul:3,mgOthers:['woolen','hardware']}
   ,zjk:{name:'張家口訂單（07zzzz_zjk.js，#142、#154；獨立商人用）：每張部票的訂單值多少兩、皮毛與輕工業品各佔幾成（後期）、皮的分配、輕工業品的分配；交貨抵口內貨時每箱照同業行市基準價乘 credit、超額最多算到訂單的 over 倍；付白銀買口內貨照行市基準價乘 buyMul；哪幾個月能要貨',
     perPiao:3000,share:{fur:0.2,light:0.8},fur:{squirrel:0.5,foxSable:0.2,hide:0.3},light:{woolen:0.5,hardware:0.5},credit:1.15,over:1.3,buyMul:0.8,months:[8,9,10,11,12,1,2,3,4]}
@@ -1202,19 +1202,18 @@ const ODDS={
       rhuLow:{1:0.2,2:0.2,3:0.2,4:0.2,5:0.2,6:0.2,7:0.2,8:0.2,9:0.3,10:0.3,11:0.2,12:0.2}}}
   ,kyaLang:{name:'外語（07zz_enlist.js，續七十二）：開局有幾位清國商人會俄語（可延攬）；每年一月上旬幾位清國商人自己學會蒙語或俄語；鋪內不會蒙語的夥計每年一月上旬學會的機率（第二年起每年至少一位）；小管帳當滿幾旬學會俄語',startRu:[2,4],yearMer:[3,5],staffMg:0.1,jrTurns:24}
   ,kyaTea:{name:'細茶的時效（07zzzc_boss.js，續七十一、七十四）：會變質的茶（只有細茶；磚茶不設保存期限）；哪幾個月受潮變質、每旬損幾成；哪個月上旬剩下的全部報廢；哪幾個月推進前提醒（每月一次）；磚茶轉茶帖的折扣（照磚茶的草原價）',keys:['fineTea'],spoil:[5],per:0.3,scrap:6,warn:[4,5],toTieh:0.9}
-  ,kyaRhu:{name:'大黃（07zzze_rhubarb.js，#155、#156、#158，數字暫定）：俄方大黃局的官價（盧布，只收上、中等）與時期倍數（前期、轉型期、後期，官價慢慢下滑）；大黃特許（俄方稽查官或邊界專員的請託，一年一張、五月換新）花多少盧布、一年准賣幾箱；放久掉一等：每月上旬照月份掉幾成（上→中、中→下；夏天受潮多），倉儲方向、大倉、櫃夥一樣能減；西路蒙古商人：單子的茶帖值、要哪些貨與出現機率、收貨時的算法倍數（洋貨算得寬、磚茶算得緊）、賣錦紋大黃的機率',
+  ,kyaRhu:{name:'大黃（07zzze_rhubarb.js，#155、#156、#158，數字暫定）：俄方邊界委員會（#165 起取代大黃局）的官價（盧布，只收上、中等）與時期倍數（前期、轉型期、後期，官價慢慢下滑）；大黃特許（邊界專員的請託，一年一張、五月換新）花多少盧布、一年准賣幾箱；放久掉一等：每月上旬照月份掉幾成（上→中、中→下；夏天受潮多），倉儲方向、大倉、櫃夥一樣能減；西路蒙古商人：單子的茶帖值、要哪些貨與出現機率、收貨時的算法倍數（洋貨算得寬、磚茶算得緊）、賣錦紋大黃的機率',
     official:{rhuTop:30,herb:15},eraMul:[1,0.9,0.8],lic:{fee:50,quota:120},
     decay:{per:{6:0.12,7:0.15,8:0.12},other:0.04},
     west:{v:[150,350],wants:[['woolen',0.9],['hardware',0.7],['brickTea',0.4]],payMul:{woolen:1.8,hardware:1.8,brickTea:0.6,fineTea:0.6},topP:0.4},
-    /* 第二輪（#159）：私賣給俄商與查私、清方大黃禁運。priv＝私賣價（照俄方價 KG.ru、時期倍數同官價）與禁運時的倍數；
-       ru＝俄方查私（基準、每箱加、上限、俄國官員最高好感每 100 減多少、罰款＝貨值盧布的幾成、俄國官員好感扣多少）；
-       qing＝禁運時清方查私（同上，罰白銀＝貨值照同業行市基準價的幾倍）；dealMul＝俄商單子裡夾帶大黃的查私倍數；
-       heardP＝沒被查到也傳到東家耳中的機率；strikes 次（strikeWin 旬內）被俄方查到就 banTurns 旬不准跟俄方交易；
+    /* 第二輪（#159，#165 改寫）：add＝附單（自由單掛附單的機率、箱數、價＝官價的幾成、黃渣每箱幾盧布）；
+       offer＝禁運時俄國官員私下來買（每旬機率、好感門檻、箱數、價＝官價的幾倍、黃渣價、成交後好感加多少）；
+       qing＝清方查私（基準、每箱加、上限、清國官員最高好感每 100 減多少、罰銀＝貨值照同業行市基準價的幾倍）；heardP＝沒被查到也傳到東家耳中的機率；
        emb＝禁運：每月上旬擲一次的機率、第幾年起、兩次之間至少隔幾旬、持續幾旬 */
-    priv:{mul:1,embMul:2.2},
-    ru:{base:0.06,per:0.0015,max:0.6,offAff:0.15,fine:0.5,aff:5},
+    add:{p:0.5,n:[1,10],mul:0.6,low:4},
+    offer:{p:0.25,aff:30,n:[5,20],mul:2,low:8,affGain:3},
     qing:{base:0.1,per:0.002,max:0.7,offAff:0.15,fine:1.0},
-    dealMul:0.5,heardP:0.25,strikes:2,strikeWin:36,banTurns:9,
+    heardP:0.25,
     emb:{p:0.05,minYear:1,gap:18,dur:[9,18]}}
   ,relief:{name:'災情救濟',soupFame:6,soupHeat:3,soupStaple:0.75,soupAff:10,importTurns:2,importMult:2,importFame:2,buildTurns:2,buildMul:1.4,buildFame:3}
   ,kyaRoute:{name:'口外商路（照問屋委託採買，07i_voyage.js＋07zzzg_route.js，續六十八、六十九，數字暫定）：每趟運量（單位）、臨時組商隊的花費（白銀，回來就解散）、最少、最多帶多少（茶帖、盧布）；許可的花費與俄國一年幾趟；回來放不下時商隊不解散、每單位每旬開銷（官倉約 0.5）；產地價（照那一方基準價：base−per×商才，上下限；豐歉只看產地供貨指數加季節，招牌／次要與俄國前期只影響買得到多少）；路上出事時改成延誤的機率與旬數（貨損照問屋）；蒙古城賴帳；走私查獲（基準、每旬、風聲、膽識減免、罰款、被關機率與旬數、俄方官員好感）；俄國城前期供貨倍數；蒙古季節供貨；各城：哪一方、合法與否、來回旬數、價錢倍數、物產（1 招牌、0.5 次要）',
@@ -4728,6 +4727,15 @@ const UI_TXT={
   'kt.ruHead':'🧔 俄商',
   'kt.mgHead':'🐑 蒙古商人',
   'kt.ruOpen':'🧔 尚未落定的俄商',
+  'kt.secBj':'📜 八甲單（茶、布換皮）',
+  'kt.secFree':'📦 自由單',
+  'kt.bjLocked':'要部票',
+  'kt.bjLockNote':'八甲單歸八甲管，要有自己的部票、入了八甲才能談；眼下只能看著別家談。',
+  'kt.rhuAdd':'🌿 附單：順便收大黃，最多 {n} 箱（錦紋大黃 {a}、大黃 {b}、黃渣 {c} 盧布）。',
+  'kt.rhuAddEmb':'🌿 附單：禁運期間不收大黃。',
+  'kt.rhuAddT':'🌿 附單：順便收大黃，最多 {n} 箱',
+  'kt.rhuAddRow':'{g}　{p} 盧布／箱　手上 {h}　交 <b>{q}</b>',
+  'kt.rhuAddNote':'價錢不如委員會，三等都收；成交時照倉裡現有的交，盧布一起付。',
   'kt.rivalHead':'👥 同業正在洽談',
   'kt.rivalNone':'眼下沒有同業在大廳裡談生意。',
   'kt.rivalPair':'{r} × {m}',
@@ -4802,41 +4810,31 @@ const UI_TXT={
   'cm.tab.ru':'🤝 交易大廳',
   'cm.tab.mg':'🐑 蒙古交易',
   'cm.tab.city':'🏪 同業行市',
-  'cm.tab.rhu':'🌿 大黃局',
+  'cm.tab.rhu':'🌿 邊界委員會',
   'rhu.tag':'今年還能賣 {n} 箱',
   'rhu.tagNone':'沒有特許',
-  'rhu.title':'俄方大黃局',
-  'rhu.lead':'俄方官署設的大黃局，照官價收錦紋大黃與大黃，當場付盧布；價錢穩，一年收多少看你手上的「大黃特許」。每次交割花 1 行動。朝廷下令禁運時停收。',
+  'rhu.title':'俄方邊界委員會',
+  'rhu.lead':'俄方的邊界委員會照官價收錦紋大黃與大黃，當場付盧布；價錢穩，一年收多少看你手上的「大黃特許」。每次交割花 1 行動。黃渣委員會不收，可以掛在俄商自由單的附單裡賣。朝廷下令禁運時停收。',
   'rhu.licHas':'📜 今年有大黃特許：還能賣 <b>{n}</b> 箱（一年 {q} 箱，五月換新）。',
-  'rhu.licNone':'📜 還沒有大黃特許。到俄國官商那裡拜訪稽查官或邊界專員，請託「大黃特許」才能賣。',
+  'rhu.licNone':'📜 還沒有大黃特許。到俄國官商那裡拜訪邊界專員，請託「大黃特許」才能賣。',
   'rhu.row':'{g}　官價 {p} 盧布／箱　手上 {h} {u}　交 <b>{q}</b> {u}',
-  'rhu.lowNo':'{g}成色太差，大黃局不收；只能賣給俄商、蒙古人或同行。',
+  'rhu.lowNo':'{g}成色太差，委員會不收；俄商自由單的附單會收，也能賣給同行。',
   'rhu.sellBtn':'交割：{q} 箱，拿 {r} 盧布',
   'rhu.sellNone':'交割（先拉要交的大黃）',
-  'rhu.licGot':'稽查官點了頭，發下大黃特許，花了 {a} 盧布；今年大黃局收你 {q} 箱。',
+  'rhu.licGot':'邊界專員點了頭，發下大黃特許，花了 {a} 盧布；今年委員會收你 {q} 箱。',
   'rhu.decayLine':'{a}掉成{b} {n} 箱',
-  'rhu.tagBan':'俄方不准交易',
   'rhu.tagEmb':'禁運中',
-  'rhu.embBanner':'🚫 朝廷下令大黃禁運，大黃局停收；還要 {n} 旬才解禁。私下出手價錢翻了幾倍，清方也在查。',
-  'rhu.banBanner':'⛔ 私賣大黃被俄方查到太多回，{n} 旬內不准跟俄方做買賣。',
-  'rhu.heard':'這事傳到張家口：東家不准私賣大黃，下封信少一格可寫。',
-  'rhu.ruCaught':'俄方稽查官當場查扣，貨全沒收，另罰 {f} 盧布；俄國官員對你的印象也壞了。',
-  'rhu.ruCaughtDeal':'俄方稽查官查出單子裡夾帶大黃，罰了 {f} 盧布；俄國官員對你的印象也壞了。',
-  'rhu.banNow':'俄方記上一筆：{n} 旬內不准你跟俄方做買賣，談到一半的單子都作罷了。',
-  'rhu.qingCaught':'清國的人也盯上了：禁運期間私運大黃，貨沒收，罰銀 {f} 兩。',
-  'rhu.qingCaughtDeal':'清國的人查出你在禁運期間把大黃賣給俄商，罰銀 {f} 兩。',
-  'rhu.privTitle':'私下賣給俄商',
-  'rhu.privLead':'不走大黃局，私下交給相熟的俄商：三等都收、不限量，價錢比官價好。被俄方稽查官撞見，貨要沒收、還要罰錢；跟俄國官員交情好，就少被盯。每次花 1 行動。',
-  'rhu.privLeadEmb':'禁運期間，俄商搶著要大黃，價錢翻了幾倍；可是俄方、清方兩邊都在查，被逮到罰得更重。每次花 1 行動。',
-  'rhu.privBoss':'東家不准私賣大黃；傳到張家口，下封信要少一格。',
-  'rhu.privBanned':'俄方正禁止你做買賣，這時候沒人敢收。',
-  'rhu.privRow':'{g}　私價 {p} 盧布／箱　手上 {h} {u}　出 <b>{q}</b> {u}',
-  'rhu.riskHi':'貨量這麼大，風聲一定不小，很可能被盯上。',
-  'rhu.riskLo':'量不大，悄悄送過去應該不會惹人注意。',
-  'rhu.privBtn':'私下交貨：{q} 箱，約拿 {r} 盧布',
-  'rhu.privNone':'私下交貨（先拉要出手的大黃）',
-  'rhu.privCaught':'{g}送到一半就出事了。',
-  'rhu.privDone':'{g}悄悄交了出去，俄商付了 {r} 盧布。',
+  'rhu.tagOffer':'有官員私下來問',
+  'rhu.offerTitle':'私下交貨',
+  'rhu.offerCard':'禁運期間，他私下來問：要大黃 {n} 箱，錦紋大黃 {a}、大黃 {b}、黃渣 {c} 盧布一箱，先拿好的。這是走私，清國的人會查。只等這一旬，交貨花 1 行動。',
+  'rhu.offerYes':'交給他',
+  'rhu.offerNo':'回絕',
+  'rhu.offerDone':'{g}悄悄交給了「{n}」，拿到 {r} 盧布。',
+  'rhu.offerCaught':'{g}送到一半就出事了。',
+  'rhu.embBanner':'🚫 朝廷下令大黃禁運，委員會停收、附單作罷；還要 {n} 旬才解禁。認識的俄國官員可能私下來買，那就是走私。',
+  'rhu.heard':'這事傳到張家口：東家不准走私，下封信少一格可寫。',
+  'rhu.qingCaught':'清國的人盯上了：禁運期間私運大黃，貨沒收，罰銀 {f} 兩。',
+  'rhu.privBoss':'東家不准走私；傳到張家口，下封信要少一格。',
   'cm.title':'🏪 同業行市',
   'cm.lead':'同業行市是同鄉字號之間的調貨平台，各幫有各幫的價，也只能在自己這一幫的平台買賣；本幫在城的字號越多，平台越大。買得多，買價馬上漲；賣得多，賣價馬上跌——同一旬內來回買賣一定虧，要隔幾旬等價錢回來。價錢與市面上有多少貨都看時節：九、十月茶隊到齊，茶賤皮貴；開市初俄商搶茶，皮大量進城；尾市細茶、細皮有價無貨，雙方雜貨都在清倉。每旬每種貨最多賣 {c} 個單位，買得到多少看市面。每次成交扣 1 行動。',
   'cm.cat.fur':'皮毛',
@@ -4888,6 +4886,8 @@ const UI_TXT={
   /* 口外商路（07zzzg_route.js＋07i_voyage.js 委託採買，續六十三～六十九） */
   ,'kr.title':'🗺️ 口外商路'
   ,'kr.cnt':'{r} {a} 人　{m} {b} 人'
+  ,'kr.dOnly':'{a} 旬'
+  ,'kr.lead.all':'七座城都在這裡：往蒙古的四城派出撥子帶茶帖，換皮毛、牛羊、木材、甘草、大黃；往俄國的三城派大管帳帶盧布，買呢布、五金。先點要去的城，再挑人、定帶多少。庫倫、額爾德尼召要章京的口外小票；烏里雅蘇台、科布多是西商的地盤，去了就是私闖；俄國三城要邊界專員的路票，一年只准幾趟。'
   ,'kr.side.mg':'🐎 蒙古商路'
   ,'kr.side.ru':'🛷 俄國商路'
   ,'kr.map.ru':'俄國'
@@ -4952,7 +4952,7 @@ const UI_TXT={
   ,'fav.qPass.d':'章京批一張口外小票，派人去庫倫、額爾德尼召就是正當買賣。每年五月換新，打點約 {fee} 兩。'
   ,'fav.ruPass':'俄國路票'
   ,'fav.rhuLic':'大黃特許'
-  ,'fav.rhuLic.d':'讓大黃局收你的錦紋大黃與大黃，一年 {q} 箱，花 {fee} 盧布；每年五月換新。'
+  ,'fav.rhuLic.d':'讓邊界委員會收你的錦紋大黃與大黃，一年 {q} 箱，花 {fee} 盧布；每年五月換新。'
   ,'fav.ruPass.d':'邊界專員發一張越境路票，一年能合法派 {n} 趟去俄國城。每年五月換新，花 {fee} 盧布。'
   ,'spend.route':'組商隊、許可與罰銀'
   ,'spend.yard':'院子裡等候的商隊'
@@ -5005,7 +5005,7 @@ const UI_TXT={
   ,'intro.t5':'頭一年為什麼不能大做'
   ,'intro.p5':'你來得晚，開市季只剩後半段，也就是〔尾市〕。手上沒有部票，就沒有東家整隊的貨；俄商的大生意，也輪不到沒入〔八甲〕的新字號。\n所以頭一年別急著跟俄商做大買賣。先在城裡站穩腳步，讓東家看見你在做事，再把部票辦下來。'
   ,'intro.t6':'先做蒙古生意'
-  ,'intro.p6':'恰克圖每季都有一批〔蒙古商人〕趕貨進城，隔季輪流往返草原，收磚茶、綢布，拿皮毛來換。生意不大，卻是你眼下唯一做得起來的買賣。其中一兩位〔西路商人〕帶著〔大黃〕，他們要的是〔洋貨〕，換到的大黃可以賣給俄方的〔大黃局〕換盧布。\n頭一次見面要靠〔牙人〕引見，再上門送禮拉交情；交情夠了，就能讓〔出撥子〕去跟他們談。\n換到的皮托〔順路商隊〕捎回張家口，東家收到了，就知道你在做事。剩下的磚茶也可以轉成〔茶帖〕，留著跟蒙古人打交道。'
+  ,'intro.p6':'恰克圖每季都有一批〔蒙古商人〕趕貨進城，隔季輪流往返草原，收磚茶、綢布，拿皮毛來換。生意不大，卻是你眼下唯一做得起來的買賣。其中一兩位〔西路商人〕帶著〔大黃〕，他們要的是〔洋貨〕，換到的大黃可以賣給俄方的〔邊界委員會〕換盧布。\n頭一次見面要靠〔牙人〕引見，再上門送禮拉交情；交情夠了，就能讓〔出撥子〕去跟他們談。\n換到的皮托〔順路商隊〕捎回張家口，東家收到了，就知道你在做事。剩下的磚茶也可以轉成〔茶帖〕，留著跟蒙古人打交道。'
   ,'intro.t7':'先立住，再圖自立'
   ,'intro.p7':'部票是眼下立足的根本：有了部票，才入得了八甲，東家才會照著部票派一隊貨來，你也才有茶跟俄商換皮。\n部票要在五月以後，打點〔恰克圖章京〕或〔筆帖式〕「代請部票」，花費不小。先拜會他們，把交情拉起來，錢也省著用。\n趁著尾市，也到對面拜訪俄商，先認認人，十一月開市時才好說話。\n「東家」分頁列的是眼前要辦好的差事；它不是終點，而是你累積本錢、信用、人脈與班底的第一步。'
   ,'intro.jing.t3':'京幫總號的情況'
@@ -5066,7 +5066,7 @@ const UI_TXT={
   ,'wk.g13.t':'🌟 知名度'
   ,'wk.g13':'知名度是城裡同業、俄商、官員、蒙古人對你的看法。成交、皮運回張家口、領部票、入八甲、拜會官員都會漲，越高越難漲。知名度不夠，位高的官員不見你。\n十月下旬的例會改選〔甲首〕，候選的多半是名望最高的兩家。'
   ,'wk.g15.t':'🌿 大黃'
-  ,'wk.g15':'〔大黃〕是第三條路：量小、價高、受官府管。\n大黃從西路來：〔西路商人〕帶進城，他們要〔洋貨〕，拿呢布、五金去換最划算，拿茶去換就吃虧；也可以派商隊私闖烏里雅蘇台、科布多去收。\n大黃賣給俄方的〔大黃局〕，照官價付盧布，要先請到〔大黃特許〕；黃渣大黃局不收。\n也可以私下賣給俄商，價錢更好、三等都收，但被稽查官撞見就沒收罰錢，查到太多回會一陣子不准跟俄方做買賣。有東家的話，東家不准私賣。\n朝廷偶爾下令〔禁運〕：大黃局停收，私下的價錢翻了幾倍，清國的人也會查。\n盧布到俄國城買洋貨，洋貨跟西路商人換大黃，大黃再賣給大黃局換回盧布——起步時一趟本錢兩三百，回來三四百。'
+  ,'wk.g15':'〔大黃〕是第三條路：量小、價高、受官府管。\n大黃從西路來：〔西路商人〕帶進城，他們要〔洋貨〕，拿呢布、五金去換最划算，拿茶去換就吃虧；也可以派商隊私闖烏里雅蘇台、科布多去收。\n大黃賣給俄方的〔邊界委員會〕，照官價付盧布，要先請到〔大黃特許〕；黃渣委員會不收。\n俄商的自由單有時掛著附單，順便收一點大黃，三等都收，只是價錢差。\n朝廷偶爾下令〔禁運〕：委員會停收、附單作罷，認識的俄國官員可能私下來買，價錢好，但這是走私，清國的人會查；有東家的話，東家不准走私。\n盧布到俄國城買洋貨，洋貨跟西路商人換大黃，大黃再賣給委員會換回盧布——起步時一趟本錢兩三百，回來三四百。'
   ,'wk.g16.t':'🌐 茶與洋貨：世道的變化'
   ,'wk.g16':'〔世道〕分三段：前期、轉型期、後期，都在十一月開市時換。茶路和洋貨兩條路一直都在，只是此消彼長。\n前期，俄商的單子八九成是茶換皮；轉型期剩六七成，後期只剩四五成。其餘是收購單（收生皮與粗毛、牛羊，付盧布）與洋貨的單子（收綢布、大黃雜貨，換呢布、五金或盧布）。茶單不論哪一期都歸〔八甲〕管。\n茶價跟著往下掉，俄國三座城的洋貨越來越多，草原上也出現大商人。有東家的話，東家前期不收洋貨，轉型期起要的皮減半、改要呢布、五金，後期洋貨佔八成。\n晉商、京幫、客幫到第四年冬天才轉型、第五年冬天進後期；口外商一到任就是轉型期。'
   ,'wk.g14.t':'⚠️ 風險與官府'
@@ -5101,7 +5101,7 @@ const UI_TXT={
   ,'wk.grp.fur':'皮貨'
   ,'wk.grp.fur.d':'東家要的就是這些。俄商、蒙古人都拿得出來。'
   ,'wk.grp.rhu':'大黃'
-  ,'wk.grp.rhu.d':'量小價高，分上中下三等，成色一看就知道。西路蒙古商人帶進城，賣給俄方大黃局換盧布；放久了會掉一等。'
+  ,'wk.grp.rhu.d':'量小價高，分上中下三等，成色一看就知道。西路蒙古商人帶進城，賣給俄方邊界委員會換盧布；放久了會掉一等。'
   ,'wk.grp.ru':'俄貨'
   ,'wk.grp.ru.d':'俄國的輕工業品，前期東家不要。'
   ,'wk.grp.mg':'蒙古貨'
@@ -5110,9 +5110,9 @@ const UI_TXT={
   ,'wk.k.brickTea':'壓成磚的粗茶，蒙古人天天喝，俄商也收。放多久都不壞，用不完可以換茶帖。'
   ,'wk.k.silk':'南邊來的綢緞，俄商和蒙古王公都收；換皮有八甲的公價。'
   ,'wk.k.cloth':'粗細布疋，換皮有八甲的公價；蒙古人做衣裳、包貨都用得上。'
-  ,'wk.k.rhuTop':'上等的錦紋大黃，切面有花紋，西藏、青海的駝隊運到烏里雅蘇台、科布多，量少。大黃局照官價收。'
-  ,'wk.k.herb':'中等的大黃。大黃局照官價收；張家口也捎得來一點。'
-  ,'wk.k.rhuLow':'下等的碎渣，大黃局不收，只能賣給俄商、蒙古人或同行。'
+  ,'wk.k.rhuTop':'上等的錦紋大黃，切面有花紋，西藏、青海的駝隊運到烏里雅蘇台、科布多，量少。邊界委員會照官價收。'
+  ,'wk.k.herb':'中等的大黃。邊界委員會照官價收；張家口也捎得來一點。'
+  ,'wk.k.rhuLow':'下等的碎渣，邊界委員會不收；俄商自由單的附單會收，蒙古人、同行也收。'
   ,'wk.k.sundry':'煙、糖、瓷器、小百貨，便宜又佔位，多半拿來湊單、送禮。'
   ,'wk.k.foxSable':'紅狐皮與貂皮，皮貨裡最貴。京幫的東家只要這一種。'
   ,'wk.k.squirrel':'灰鼠皮，皮貨的大宗；晉商的東家要得最多。'
@@ -5128,11 +5128,11 @@ const UI_TXT={
   ,'gl.小管帳':'跟在大管帳身邊學的人，滿二十四旬學會俄語，才能升大管帳。'
   ,'gl.口外小票':'恰克圖章京發的許可，有了才能派商隊去庫倫、額爾德尼召。'
   ,'gl.大黃':'西藏、青海出的藥材，分錦紋大黃、大黃、黃渣三等，成色一看就知道；放久了受潮生蟲會掉一等。'
-  ,'gl.大黃局':'俄方官署收大黃的地方，照官價付盧布，價錢穩；要有大黃特許，朝廷禁運時停收。在交易分頁。'
-  ,'gl.大黃特許':'俄國稽查官或邊界專員發的許可，一年准你賣多少箱給大黃局；跟部票一樣每年五月換新。'
+  ,'gl.邊界委員會':'俄方收大黃的官署，照官價付盧布，價錢穩；只收錦紋大黃與大黃，要有大黃特許，朝廷禁運時停收。在交易分頁。'
+  ,'gl.大黃特許':'邊界專員發的許可，一年准你賣多少箱給邊界委員會；跟部票一樣每年五月換新。'
   ,'gl.西路商人':'從烏里雅蘇台、科布多那邊來的蒙古商人，每批一兩位，帶大黃進城，要的是呢布、五金這些洋貨。'
   ,'gl.洋貨':'俄國的輕工業品：呢布、五金。俄國三座城買得到，西路商人、後來的東家與草原大商人都要。'
-  ,'gl.禁運':'朝廷偶爾下令大黃不准賣給俄國，一兩季才解禁；這段時間大黃局停收，私下的價錢翻了幾倍，兩邊都在查。'
+  ,'gl.禁運':'朝廷偶爾下令大黃不准賣給俄國，一兩季才解禁；這段時間委員會停收、附單作罷，認識的俄國官員可能私下來買，那就是走私，清國的人會查。'
   ,'gl.世道':'茶與洋貨兩條路此消彼長：開頭幾年茶是金字招牌，之後俄商的茶單越來越少、洋貨越來越吃香。開市時世道會變，消息會告訴你。'
   ,'ppl.cause.fired':'{a}，因連年未能交齊東家要的回貨，遭總號辭退返鄉。'
   ,'ltr.cardHead':'✉️ 給東家寫信'
@@ -5418,9 +5418,9 @@ const UI_TXT={
   'intro.kou.t4':'世道正在翻',
   'intro.kou.p4':'今年冬天開市，俄商的茶單已經少了，收粗皮、牲口的單子和洋貨的買賣多了起來；俄商也知道你皮多，收你的皮與牛羊要多一倍才肯付同樣的盧布。\n再過一個冬天，茶就徹底不值錢了，俄國那邊的城裡呢布、五金要多少有多少。口外同鄉的調貨平台小，皮與牛羊在那裡也賣不出價錢。',
   'intro.kou.t5':'洋貨與大黃',
-  'intro.kou.p5':'西路的蒙古商人帶著大黃進城，他們要的是呢布、五金，拿茶去換就吃虧。\n大黃賣給俄方的大黃局換盧布，盧布再到俄國的城裡買洋貨——這是你最熟的一圈。私下賣給俄商價錢更好，只是得小心稽查官。',
+  'intro.kou.p5':'西路的蒙古商人帶著大黃進城，他們要的是呢布、五金，拿茶去換就吃虧。\n大黃賣給俄方的邊界委員會換盧布，盧布再到俄國的城裡買洋貨——這是你最熟的一圈。俄商的自由單有時也順便收一點大黃。',
   'intro.kou.t6':'八月到任',
-  'intro.kou.p6':'你八月到，離開市還有三個月。先去拜會蒙古的官員與商人——他們跟你是自己人，交情來得快。\n再去請〔俄國路票〕、找俄國稽查官請大黃特許，盧布才有地方花、大黃才有地方賣。',
+  'intro.kou.p6':'你八月到，離開市還有三個月。先去拜會蒙古的官員與商人——他們跟你是自己人，交情來得快。\n再去請〔俄國路票〕、找邊界專員請大黃特許，盧布才有地方花、大黃才有地方賣。',
   'intro.kou.t7':'沒有人替你作主',
   'intro.kou.p7':'沒有東家催你交差，也沒有人保你不賠。\n要做多大，全看你的本事。',
   'intro.ke.t1':'口外事情',
@@ -5432,7 +5432,7 @@ const UI_TXT={
   'intro.ke.t4':'這個時候的恰克圖',
   'intro.ke.p4':'頭幾年，俄商照舊拿皮換茶，茶單歸〔八甲〕管；也有俄商收粗皮、收牲口付〔盧布〕，或拿呢布、五金換口內的雜貨。\n過幾年茶會越來越不值錢，洋貨越來越吃香。哪一年翻過來，到時你就感覺得到。',
   'intro.ke.t5':'走哪條路',
-  'intro.ke.p5':'可以跟著八甲做茶換皮；可以拿洋貨跟西路蒙古商人換大黃，再賣給俄方大黃局換盧布；也可以到草原換粗皮牛羊賣給俄商。\n哪一段划算、哪一段該省，全看你自己。',
+  'intro.ke.p5':'可以跟著八甲做茶換皮；可以拿洋貨跟西路蒙古商人換大黃，再賣給俄方邊界委員會換盧布；也可以到草原換粗皮牛羊賣給俄商。\n哪一段划算、哪一段該省，全看你自己。',
   'intro.ke.t6':'五月到任',
   'intro.ke.p6':'你五月到，正是備市的開頭。張家口的訂單已經公布，八月起可以向張家口要口內貨，交到的貨能抵貨款。\n五到十月先去〔俄國城〕與〔草原〕跑商路，十一月開市再跟俄商做大買賣。',
   'intro.ke.t7':'沒有人替你作主',
@@ -5955,18 +5955,18 @@ const MSG_TXT={
   ,'kr.permitHeld':'今年的許可已經在手上了。'
   ,'rhu.licHeld':'今年的大黃特許已經在手上了。'
   ,'rhu.licFee':'大黃特許要 {a} 盧布，手上不夠。'
-  ,'rhu.noLic':'沒有大黃特許，大黃局不收。'
+  ,'rhu.noLic':'沒有大黃特許，委員會不收。'
   ,'rhu.overQuota':'今年的特許只剩 {n} 箱。'
-  ,'rhu.sold':'大黃局收下 {g}，付了 {r} 盧布。'
-  ,'rhu.embClosed':'禁運期間，大黃局不收。'
-  ,'rhu.banned':'俄方正禁止你做買賣。'
+  ,'rhu.sold':'邊界委員會收下 {g}，付了 {r} 盧布。'
+  ,'rhu.embClosed':'禁運期間，委員會不收。'
+  ,'rhu.offerNone':'手上沒有大黃。'
   ,'kr.permitFee':'要 {a} {u}，不夠。'
   ,'ltr.alreadySent':'這一季已經寄過信給東家了。'
   ,'ltr.cantPlace':'這一格放不下，試著旋轉或換個位置。'
   ,'ltr.noFit':'信紙空位不足，這塊方塊放不上去（可調小拉桿或先收回其他方塊）。'
   ,'ltr.cantRot':'周圍被擋住了，這塊方塊轉不過去。'
   ,'ltr.sent':'書信已封緘交驛站寄往張家口，約兩旬後有回音。'
-  ,'guide.done':'🏮 開業指引完成！恰克圖的門道已經摸清。往後還有西路商人的大黃、俄方的大黃局可以試試，筆記的百科都寫著。'
+  ,'guide.done':'🏮 開業指引完成！恰克圖的門道已經摸清。往後還有西路商人的大黃、俄方的邊界委員會可以試試，筆記的百科都寫著。'
   ,'qSeize.room':'倉庫空位不足，裝不下這批查沒貨物。'
   ,'qSeize.silver':'現銀不足，至少要準備 {a} 兩才能接下查沒貨物。'
   ,'krush.short':'手頭現貨或銀兩不足，還沒辦法當場交割。'
@@ -6401,14 +6401,15 @@ const NEWS_TXT={
   'kr.late':'🐫【商路】「{n}」往【{c}】的路上耽擱了，要晚 {d} 旬回來。',
   'tea.spoil':'🍵【貨棧】天暖受潮，茶葉變了味，損了 {g}。',
   'rhu.decay':'🌿【貨棧】大黃放久了，受潮生蟲，{g}。',
-  'rhu.licExp':'📜 去年的大黃特許到期了，要再賣給大黃局得重新請託。',
+  'rhu.licExp':'📜 去年的大黃特許到期了，要再賣給邊界委員會得重新請託。',
   'era.to1':'🌐【世道】今年開市，俄商的茶單少了，收粗皮、牲口的單子和洋貨買賣多了起來；茶價往下走，東家也開始要呢布、五金。',
   'era.to2':'🌐【世道】茶徹底不值錢了：俄商的茶單只剩四五成，俄國城裡洋貨要多少有多少，草原上的大商人也搶著要。',
-  'rhu.embStart':'🚫【禁運】朝廷下令大黃禁運，大黃局停收，約 {n} 旬後才解禁；俄商私下出的價錢一下子翻了幾倍。',
-  'rhu.embEnd':'🌿【禁運】大黃解禁了，大黃局照常收貨。',
-  'rhu.ban':'⛔【俄方】私賣大黃被查到太多回，{n} 旬內不准你跟俄方做買賣。',
-  'rhu.caught':'🚨【查私】私賣的{g}被查到了。',
-  'rhu.dealLine':'🚨【查私】跟「{n}」那筆買賣夾帶大黃：{t}',
+  'rhu.embStart':'🚫【禁運】朝廷下令大黃禁運，邊界委員會停收、附單作罷，約 {n} 旬後才解禁；認識的俄國官員可能私下來買。',
+  'rhu.embEnd':'🌿【禁運】大黃解禁了，邊界委員會照常收貨。',
+  'rhu.offer':'🤫【大黃】「{n}」私下來問，想買大黃 {q} 箱；到交易分頁的邊界委員會看看，只等這一旬。',
+  'rhu.addDone':'🌿【附單】「{n}」順便收了{g}，付 {r} 盧布。',
+  'rhu.addEmb':'🌿【附單】禁運期間，「{n}」的附單作罷。',
+  'rhu.caught':'🚨【查私】禁運期間私運的{g}被查到了。',
   'tea.scrap':'🍵【貨棧】放到六月的 {g} 全都霉了，只能倒掉。',
   'ltr.sent':'✉️【總號】寄出本季家書往張家口{s}{g}。',
   'ltr.reply':'✉️【回信】{t}{s}',
@@ -6470,14 +6471,14 @@ const NEWS_FMT={head:/^[^【]*【[^】]*】/,tagEnd:/^[^】]*】/,paren:/（[^�
  *  NEWS_SEA／NEWS_LAND：年酒上優先由船長／押運開口的話題。 */
 const NEWS_CAT={
   firm:["of.forget","mv.agree","mv.cancel","mv.void.dead","mv.void.jail","mv.void.enemy","mv.void.gone","mv.expire","mv.lastTurn","mv.arrive","mv.arriveSys","mv.yearRoad","mv.gmOut","of.meet","kake.unlock","kake.unlockMine","branch.open","branch.closed","relief.soup","sev.quit","sev.poached","newGame.1","chief.uneasy","empTick.1","charity.1","smugTick.5","enemy.introQuit","kya.piaoGrant","kya.piaoJoin","pc.arrive","ltr.sent","ltr.reply","ltr.auditOk","ltr.auditBon","ltr.auditShort","ltr.period","boss.block","lang.jr","lang.staff","kya.rentEnd"],
-  market:["era.to1","era.to2","rhu.embStart","rhu.embEnd","rhu.ban","rhu.caught","rhu.dealLine","rhu.decay","rhu.licExp","daimyo.pass","rival.heir","rival.heirF","rivalDump","luxDry","luxBurst","setEv.3","setEv.6","setEv.8","setEv.9","rival.good","rival.bad","rival.bad.fire","rival.bad.theft","rival.bad.wreck","kya.openSeason","kya.nextBatch","kya.closeSeason","kya.mgSeason","kya.mgVoid","kya.rushNew","kya.rushNewHold","kya.rushExp","kya.debtShort","kya.debtPaid","pc.arriveZ","zjk.pub","zjk.close","zjk.sent","kya.debtVisit","kya.bzStart","kya.bzDumpEnd","kya.bzEnd","kya.debtDun","jr.depart","jr.departNoChief","jr.back","kya.done","kya.void","kya.beaten","troupe.come","cityTick.1","cara.go","cara.arrive","kr.back","lang.mer"],
+  market:["rhu.offer","rhu.addDone","rhu.addEmb","era.to1","era.to2","rhu.embStart","rhu.embEnd","rhu.caught","rhu.decay","rhu.licExp","daimyo.pass","rival.heir","rival.heirF","rivalDump","luxDry","luxBurst","setEv.3","setEv.6","setEv.8","setEv.9","rival.good","rival.bad","rival.bad.fire","rival.bad.theft","rival.bad.wreck","kya.openSeason","kya.nextBatch","kya.closeSeason","kya.mgSeason","kya.mgVoid","kya.rushNew","kya.rushNewHold","kya.rushExp","kya.debtShort","kya.debtPaid","pc.arriveZ","zjk.pub","zjk.close","zjk.sent","kya.debtVisit","kya.bzStart","kya.bzDumpEnd","kya.bzEnd","kya.debtDun","jr.depart","jr.departNoChief","jr.back","kya.done","kya.void","kya.beaten","troupe.come","cityTick.1","cara.go","cara.arrive","kr.back","lang.mer"],
   disaster:["bandit.home.sea","bandit.home.land","bandit.smugRobbed","holdTheft.1","holdTheft.2","holdTheft.3","setEv.1","setEv.2","setEv.4","setEv.5","thieves.2","invUpkeep.1","riot.1","tea.spoil","tea.scrap","cara.summer"],
   official:["works.roadOk","urge.start","urge.end","urge.push","urge.refuse","urge.kyusaiDone","works.portOk","works.kokuOk","extort.report.fall","extort.report.stay","ronin.appoint","ronin.promote","bandit.quelled.sea","bandit.quelled.land","relief.import","relief.build","inspection.2","inspection.3","officialFall.1","officialFall.2","officialFall.3","peopleMove.official","officialExtort.1","regionTick.1","appGrant.1","tribute.ok","tribute.fail","kr.permitExp"],
   trouble:["urge.kyusaiFail","urge.yamiCaught","cm.fail","kake.fail","kake.fail.banto","kake.bad.half","kake.bad.all","rush.fineNews","artisan.fail","escort.risk","sev.creditor","officialExtort.2","evalCartel.1","evalCartel.2","smugTick.2","smugTick.3","smugTick.4","exileTick.1","exileTick.2","exileTick.3","kr.late","kr.yardFee"],
   family:["wife.left","wife.bullyOut","marry.1","yearTick.2","yearTick.3","yearTick.4","yearTick.5","yearTick.6","ransom.1"]
 };
 const NEWS_HIDE=["kya.debtShort","kya.debtPaid","kya.debtVisit","kya.debtDun","rush.bust","inspectTick.1","inspectResolve.2","xgoodsTick.1","xgoodsTick.2","fr.lend.news","fr.swap.news"];
-const NEWS_MOVE=["era.to1","era.to2","rhu.embStart","rhu.embEnd","rhu.ban","kya.bzStart","kya.bzDumpEnd","kya.bzEnd","peopleMove.official","peopleMove.residence","drift.leave","troupe.come","cityTick.1","kya.openSeason","kya.nextBatch","kya.closeSeason","kya.piaoGrant","kya.piaoJoin","pc.arrive","ltr.reply","ltr.auditOk","ltr.auditBon","ltr.auditShort","ltr.period","tea.spoil","tea.scrap","cara.summer","kr.permitExp"];
+const NEWS_MOVE=["era.to1","era.to2","rhu.embStart","rhu.embEnd","kya.bzStart","kya.bzDumpEnd","kya.bzEnd","peopleMove.official","peopleMove.residence","drift.leave","troupe.come","cityTick.1","kya.openSeason","kya.nextBatch","kya.closeSeason","kya.piaoGrant","kya.piaoJoin","pc.arrive","ltr.reply","ltr.auditOk","ltr.auditBon","ltr.auditShort","ltr.period","tea.spoil","tea.scrap","cara.summer","kr.permitExp"];
 const NEWS_SEA=["setEv.4","smugTick.2","regionHeld.2"];
 const NEWS_LAND=["regionHeld.1"];
 const NEWS_CAT_OF={};Object.entries(NEWS_CAT).forEach(([c,L])=>L.forEach(k=>NEWS_CAT_OF[k]=c));
@@ -6490,6 +6491,15 @@ const NEWS_HIDE_SET=new Set(NEWS_HIDE),NEWS_MOVE_SET=new Set(NEWS_MOVE),NEWS_SEA
  *  每次送出新版時，在最上面加一筆當天的更新內容；同一天併進同一筆。
  * ===================================================================== */
 const CHANGELOG=[
+  {date:'2026年12月11日',items:[
+    '俄商的單子分成八甲單（茶、布換皮）與自由單兩區：八甲單要有自己的部票、入了八甲才能談；自由單不經開市選商，每批至少有一張沒同業搶。',
+    '「大黃局」改稱俄方的邊界委員會，大黃特許找邊界專員請。',
+    '不再私下賣大黃給俄商：俄商的自由單有時掛著附單，順便收一點大黃，三等都收，價錢差一些。',
+    '禁運時委員會停收、附單作罷；認識的俄國官員可能私下來買，價錢好，但這是走私，清國的人會查。',
+  ]},
+  {date:'2026年12月10日',items:[
+    '商路不再分蒙古、俄國兩頁：七座城列成一張清單，標明蒙古或俄國；先點要去的城，再挑人、定帶多少。',
+  ]},
   {date:'2026年12月9日',items:[
     '藥材改成大黃，分錦紋大黃、大黃、黃渣三等；放久了受潮生蟲會掉一等，夏天掉得快。',
     '蒙古商人裡多了從西路來的商人，帶著大黃進城，想要呢布、五金這些洋貨，拿茶去換就吃虧；烏里雅蘇台、科布多也買得到大黃。',
@@ -15088,7 +15098,9 @@ function kyaSeasonTurn(){const m=G.month,i=m>=11?m-11:(m<=4?m+1:-1);return i<0?-
 function kyaBatchKey(){const t=kyaSeasonTurn();if(t<0)return null;const y=G.month>=11?G.year:G.year-1;return y*4+Math.min(3,Math.floor(t/ODDS.kyaTrade.batchLen))}
 const kyaBatchNo=()=>{const t=kyaSeasonTurn();return t<0?0:Math.min(3,Math.floor(t/ODDS.kyaTrade.batchLen))+1}
 const kyaRuOpenBatch=()=>kyaBatchNo()===1;
-const kyaCanTrade=d=>!!d&&(d.kind==='mg'?(!kyaMgSnubbed(d.cid)&&schMgOk(d.cid)&&!(d.big&&kyaAff(d.cid)<ODDS.kyaTrade.affTrade)):(!(typeof rhuRuBanned==='function'&&rhuRuBanned())&&(kyaRuOpenBatch()||kyaAff(d.cid)>=ODDS.kyaTrade.affTrade)));   // 私賣大黃被俄方查到幾次，一段時間不准跟俄方交易（#159）   // 蒙古商人沒交情也肯做零星買賣，只有拒談期間不行（#141）
+/** 八甲單（茶、布換皮）只有入了八甲的字號能談；沒有自己的部票（晉商第一年搭朋票）鎖住（#165）。 */
+const kyaBjLocked=d=>!!d&&d.kind==='bj'&&!(typeof baJiaMember==='function'&&baJiaMember());
+const kyaCanTrade=d=>!!d&&(d.kind==='mg'?(!kyaMgSnubbed(d.cid)&&schMgOk(d.cid)&&!(d.big&&kyaAff(d.cid)<ODDS.kyaTrade.affTrade)):(!kyaBjLocked(d)&&(kyaRuOpenBatch()||kyaAff(d.cid)>=ODDS.kyaTrade.affTrade)));   // 八甲單要有自己的部票、入了八甲才能談（#165）   // 蒙古商人沒交情也肯做零星買賣，只有拒談期間不行（#141）
 /** 本批還剩幾旬。 */
 function kyaBatchLeft(){const t=kyaSeasonTurn();if(t<0)return 0;const b=Math.min(3,Math.floor(t/ODDS.kyaTrade.batchLen));return Math.max(1,Math.ceil((b+1)*ODDS.kyaTrade.batchLen)-t)}
 /** 八甲價改由公議指導價與頭幫定盤決定（07zzzp_gongyi.js 的 bjFloorMul，#123）；舊的每年隨機係數不再使用。 */
@@ -15132,7 +15144,7 @@ function kyaRollRu(key){
       return {cid:c.id,big,kind:'bj',want,shares:[['squirrel',1-fox],['foxSable',fox]],fairV:Vw,bottomV:Vw*pf,openF:open};
     }
     const V=T.freeV[0]+rd()*(T.freeV[1]-T.freeV[0]);
-    const want=kyaSplit(V,[[rd()<0.3?'herb':'rhuLow',0.5],['sundry',0.5]],'ru'),Vw=kyaVal(want,'ru');   // 原本的藥材改成大黃，以中、下等為主（#158）
+    const want=kyaSplit(V,[['sundry',0.6],[rd()<0.5?'silk':'cloth',0.4]],'ru'),Vw=kyaVal(want,'ru');   // 自由單不收大黃，大黃改走附單（#165）
     return {cid:c.id,big:false,kind:'free',want,quotes:['woolen','hardware','ruble'],fairV:Vw,bottomV:Vw*pf,openF:open};
   };
   K.prevRu=K.ru.map(m=>m.cid);
@@ -15472,6 +15484,7 @@ function kyaCardHtml(d,side){
   const give=d.kind==='bj'?kyaBasketTxt(kyaOffer(d,null,0).open):d.quotes.map(k=>kgName(k)).join(UT('kt.or'));
   let btn;
   if(done)btn='<span class="tag green">'+UT('kt.done')+'</span>';
+  else if(kyaBjLocked(d))btn='<span class="tag red">'+UT('kt.bjLocked')+'</span>';
   else if(busy)btn='<span class="tag gold">'+UT('kt.busy')+'</span>';
   else btn='<button class="pixel-btn btn-sm btn-gold" data-act="kyaTalk" data-cid="'+d.cid+'">'+UT('kt.talk')+'</button>';
   return '<div class="card" style="display:flow-root">'+portraitHtml(d.cid,44)+'<div class="row"><b>'+esc(c.name)+'</b><span class="tag gray">'+tag+'</span></div>'
@@ -15480,6 +15493,7 @@ function kyaCardHtml(d,side){
     +(d.kind==='mg'&&d.big&&a<ODDS.kyaTrade.affTrade?'<div class="tiny" style="color:#8a4a1e">'+UT('kt.mgBigAff',{a:ODDS.kyaTrade.affTrade})+'</div>':'')
     +'<div class="tiny">'+UT(kyaPays(d).length>1?'kt.wantsPick':'kt.wants',{g:kyaPaysTxt(d)})+(kyaHaveAny(d)?'':UT('kt.short'))+'</div>'
     +'<div class="tiny">'+UT(d.kind==='bj'?'kt.offerBj':'kt.offerFree',{g:give})+'</div>'
+    +(typeof rhuAddLine==='function'?rhuAddLine(d):'')
     +'<div class="row" style="justify-content:flex-end;margin-top:3px">'+btn+'</div></div>';
 }
 /** 俄國交易大廳裡可旁觀的同業洽談（精簡列表＋篩選）。 */
@@ -15518,7 +15532,12 @@ function kyaTradeHtml(side){
   if(ru){
     h+='<div class="loc-title" style="margin-top:4px">'+UT('kt.rivalHead')+'</div>'+kyaRivalDealsHtml();
     h+='<div class="loc-title" style="margin-top:4px">'+UT('kt.ruOpen')+'<span class="tiny muted">'+(K.batchKey===null?'':UT('kt.batch',{b:kyaBatchNo(),n:kyaBatchLeft()}))+'</span></div>';
-    h+=K.batchKey===null?'<div class="notice tiny">'+UT('kt.ruClosed')+'</div>':list(K.ru,'ru','kt.noRu');
+    if(K.batchKey===null)h+='<div class="notice tiny">'+UT('kt.ruClosed')+'</div>';
+    else{   // 八甲單、自由單分兩區（#165）
+      const bjL=K.ru.filter(d=>d.kind==='bj'),frL=K.ru.filter(d=>d.kind!=='bj'),locked=bjL.length&&kyaBjLocked(bjL[0]);
+      h+='<div class="small bold" style="margin-top:4px">'+UT('kt.secBj')+'</div>'+(locked?'<div class="notice tiny">'+UT('kt.bjLockNote')+'</div>'+bjL.filter(d=>!K.done[kyaDoneKey(d)]&&!K.ruRival[d.cid]).map(d=>kyaCardHtml(d,'ru')).join(''):list(bjL,'ru','kt.noRu'));
+      h+='<div class="small bold" style="margin-top:6px">'+UT('kt.secFree')+'</div>'+list(frL,'ru','kt.noRu');
+    }
   }else{
     h+='<div class="loc-title" style="margin-top:4px">'+UT('kt.mgHead')+'</div>'+list(K.seat.map(s=>K.mg[s.cid]).filter(Boolean).map(kyaMgView),'mg','kt.noMg')+kyaMgSnubHtml();   // 零星買賣與拒談（#141）
   }
@@ -15566,6 +15585,7 @@ SHEETS.kya_deal=()=>{
     +stepRow('<input type="range" id="kya-p" min="0" max="'+mx+'" step="5" value="'+Math.round(S.p*100)+'" data-chg="kyaPct">','kya-p',S.p<=0,S.p*100>=mx);
   if(d.kind==='bj')h+='<div class="tiny muted">'+UT('kt.bjCap',{a:Math.round(o.floor*100)})+'</div>';
   h+='<div class="small">'+UT('kt.get',{g:kyaBasketTxt(o.ask)})+'</div>';
+  if(typeof rhuAddSheet==='function')h+=rhuAddSheet(d);   // 附單：順便收一點大黃（#165）
   h+=sid?kyaStaffSay(sid,'look',L):'<div class="tiny muted" style="margin:4px 0">'+UT(side==='mg'?'kt.noStaffMg':'kt.noStaffRu')+'</div>';
   h+='<button class="pixel-btn btn-gold" style="width:100%;margin-top:4px" data-act="kyaOpen" '+(staff&&kyaHave(pay)?'':'disabled')+'>'+UT('kt.start')+'</button>';
   return {title:UT('kt.dealTitle'),html:h};
@@ -15589,6 +15609,7 @@ ACT.kyaOpen=()=>{
   if(cut){const rr=R(cut.rivalCid),loss=ODDS.kyaTrade.interveneAffLoss;setAff(rr,Math.max(0,rr.aff-loss));logRel(cut.rivalCid,UT('kt.interveneLog',{m:CH(d.cid).name,a:loss}))}
   const emp0=kyaEmp(staff[0]);
   K.bars.push({cid:d.cid,side,deal:d,pick:S.pick,p:S.p,p0:S.p,edits:[],staffName:emp0?emp0.name:'',staffRank:emp0?emp0.rank:'',prog:Math.min(ODDS.kyaTrade.startMax,Math.max(0,(kyaAff(d.cid)-ODDS.kyaTrade.affTrade)/2)),lock,staff,rev:{t:G.turn},editT:G.turn,openT:G.turn});   // 開談這一旬不能再調整
+  if(typeof rhuAddTake==='function'){const ra=rhuAddTake(d);if(ra)K.bars[K.bars.length-1].rhu=ra}   // 附單（#165）
   UI.s.kyaBar=d.cid;                                              // 交易分頁展開這一筆，露出商人的真反應
   toast(MSG(cut?'kya.intervened':'kya.open',{n:CH(d.cid).name,r:cut?nameOf(cut.rivalCid):''}));sfx.tap();UI.closeSheet();UI.render();
 };
@@ -16310,7 +16331,7 @@ function cmTick(){
   Object.entries(M.g).forEach(([k,x])=>{const T=cmTarget(k);x.bid+=(T*(1-h)-x.bid)*O.back;x.ask+=(T*(1+h)-x.ask)*O.back;if(M.hist&&M.hist[k])M.hist[k][G.month-1]=+((x.bid+x.ask)/2).toFixed(1)});
 }
 {const _a=advanceTurn;advanceTurn=function(){const r=_a.apply(this,arguments);try{if(G&&!G.ended)cmTick()}catch(e){console.error(e)}return r}}
-/* 交易分頁：俄國交易大廳、蒙古交易、城內行市、大黃局四個全寬手風琴按鈕，預設全收合，再按一次關閉。 */
+/* 交易分頁：俄國交易大廳、蒙古交易、城內行市、邊界委員會四個全寬手風琴按鈕，預設全收合，再按一次關閉。 */
 ACT.tradeTab=el=>{UI.s.tradeTab=UI.s.tradeTab===el.dataset.k?null:el.dataset.k;sfx.tap();UI.render()};
 renderMarket=function(){
   const v=$('#view-market');if(!v)return;
@@ -16320,7 +16341,7 @@ renderMarket=function(){
   const mgOk=(K.seat||[]).map(s=>K.mg[s.cid]).filter(d=>d&&kyaCanTrade(d)).length;
   const meta={ru:K.batchKey===null?UT('kt.ruClosedTag'):typeof gyDraftMyTurn==='function'&&gyDraftMyTurn()?UT('gy.d.tag'):UT('kt.ruLiveTag',{n:ruLive}),mg:UT('kt.mgReadyTag',{n:mgOk}),city:UT('cm.goodsCount',{n:KG_ORDER.length}),rhu:rhuTag()};
   const bodyOf=k=>k==='city'?cityMktHtml():k==='rhu'?rhuBureauHtml():kyaTradeHtml(k);
-  v.innerHTML='<div class="acc-list">'+['ru','mg','city','rhu'].map(k=>{   // 第四顆：俄方大黃局（#158）
+  v.innerHTML='<div class="acc-list">'+['ru','mg','city','rhu'].map(k=>{   // 第四顆：俄方邊界委員會（#158）
     const open=t===k;
     return '<div class="acc-item"><div class="acc-hd'+(open?' on':'')+'" data-act="tradeTab" data-k="'+k+'"><span>'+UT('cm.tab.'+k)+'</span><span class="acc-meta"><span class="tag">'+meta[k]+'</span><span>'+(open?'▴':'▾')+'</span></span></div>'+(open?'<div class="acc-bd">'+bodyOf(k)+'</div>':'')+'</div>';
   }).join('')+'</div>';
@@ -16329,52 +16350,49 @@ renderMarket=function(){
 'use strict';
 /* =====================================================================
  * 07zzze_rhubarb.js — 大黃（#155、#156、#158；筆記第九節第 11 點、第十四節第 108 點）
- *  第一輪：大黃的迴圈（盧布 → 俄國城買洋貨 → 跟西路蒙古商人換大黃 → 大黃賣給俄方大黃局換回盧布）。
+ *  第一輪：大黃的迴圈（盧布 → 俄國城買洋貨 → 跟西路蒙古商人換大黃 → 大黃賣給俄方邊界委員會換回盧布）。
  *  - 貨：錦紋大黃 rhuTop（上等）、大黃 herb（中等，沿用舊「藥材」的鍵）、黃渣 rhuLow（下等），表在 07zzz_trade.js 的 KG。
  *  - 西路蒙古商人：07zzz_trade.js 的 KYA_MG_CATS（west）與 kyaRollMgWest；本檔替舊存檔補人（rhuAddWest）。
- *  - 俄方大黃局：交易分頁第四個大按鈕（07zzzd_citymkt.js 的 renderMarket 呼叫 rhuBureauHtml）；只收上、中等，付盧布，
- *    一年的量看「大黃特許」（俄方稽查官、邊界專員的請託；跟口外小票、俄國路票一樣跟著部票年，五月換新）。
+ *  - 俄方邊界委員會（#165 起取代「大黃局」）：交易分頁第四個大按鈕（07zzzd_citymkt.js 的 renderMarket 呼叫 rhuBureauHtml）；只收上、中等，付盧布，
+ *    一年的量看「大黃特許」（邊界專員的請託；跟口外小票、俄國路票一樣跟著部票年，五月換新）。
  *  - 放久掉一等：每月上旬照 ODDS.kyaRhu.decay 掉成色（中→下先算、再上→中），夏天多；八甲倉儲方向、大倉、櫃夥一樣減（bjLossMul）。
- *  - 存檔 G.rhu={lic:部票年|null,used:{部票年:箱數},exp:部票年}；數值 ODDS.kyaRhu；文字 01e 的 rhu.*、fav.rhuLic*，01f 的 rhu.*，01g 的 rhu.*。
- *  第二輪（#159）：
- *  - 私賣給俄商：同一個分頁的第二塊（rhuPrivHtml、ACT.rhuPriv），三等都收、不限量、價比官價高；交貨當下擲俄方查私
- *    （rhuCheck：基準＋每箱、減俄國官員最高好感），查到就沒收、罰盧布、俄國官員好感扣；strikes 次以內再被查到，banTurns 旬不准跟俄方交易
- *    （rhuRuBanned，接在 07zzz_trade.js 的 kyaCanTrade 與大黃局）。俄商單子裡夾帶的大黃成交時也擲一次（包 kyaSettle，倍數 dealMul，不沒收）。
- *  - 東家規矩「不准走私」（軟）：有東家時被查到一定、沒被查到 heardP 機會傳到張家口，信紙多一整格死格（rhuBossHear）；獨立商人不管。
- *  - 清方大黃禁運：每月上旬擲（rhuEmbTick），持續一兩季；期間大黃局停收、私賣價乘 embMul、清方也查（罰白銀、沒收）。
- *  - 存檔 G.rhu 另有 emb{s,e,last}、strikes[旬]、ban（解禁旬）。
- *  - 尚未做：送錯等級退貨（成色一看就知道，大黃局面板只收上、中等，暫不做）。
+ *  - 存檔 G.rhu={lic:部票年|null,used:{部票年:箱數},exp:部票年,emb:{s,e,last},offer:{cid,n,t}|null}；數值 ODDS.kyaRhu；文字 01e 的 rhu.*、kt.rhuAdd*、fav.rhuLic*，01f 的 rhu.*，01g 的 rhu.*。
+ *  第二輪（#159，#165 改寫）：
+ *  - 附單：俄商的自由單（八甲單以外）照機率掛一張，順便收 1～10 箱大黃（三等都收，價比官價低）；開談時拉要交幾箱，成交時照倉裡現有的交、付盧布
+ *    （rhuPostRoll 掛單並保證每批至少一張自由單、一張沒同業搶；rhuAddSheet／rhuAddTake／包 kyaSettle）。#159 的「私下賣給俄商」與俄方查私、禁止交易都拿掉了。
+ *  - 清方大黃禁運：每月上旬擲（rhuEmbTick），持續一兩季；期間委員會停收、附單作罷，認識的俄國官員（好感夠）會私下來買（rhuOfferRoll／ACT.rhuOffer），
+ *    價高但算走私：清方會查（沒收、罰銀），有東家時被查到一定、沒被查到 heardP 機會傳到張家口，信紙多一整格死格（rhuBossHear）。
+ *  - 尚未做：送錯等級退貨（成色一看就知道，委員會面板只收上、中等，暫不做）。
  * ===================================================================== */
 const RHU_KEYS=['rhuTop','herb','rhuLow'];
-const RHU_OFF=['rhuTop','herb'];   // 大黃局只收上、中等
+const RHU_OFF=['rhuTop','herb'];   // 邊界委員會只收上、中等
 const RHO=()=>ODDS.kyaRhu;
 function rhuState(){return G.rhu||(G.rhu={lic:null,used:{},exp:null})}
 const rhuPY=()=>piaoYear();
 const rhuHasLic=()=>rhuState().lic===rhuPY();
 const rhuLeft=()=>rhuHasLic()?Math.max(0,RHO().lic.quota-(rhuState().used[rhuPY()]||0)):0;
-/** 大黃局的官價（盧布）：價穩，只隨時期慢慢往下。 */
+/** 邊界委員會的官價（盧布）：價穩，只隨時期慢慢往下。 */
 const rhuPrice=k=>Math.round(RHO().official[k]*(RHO().eraMul[typeof krEra==='function'?krEra():0]||1)*10)/10;
 
-/* ---------- 大黃特許（俄方稽查官、邊界專員） ---------- */
-FAVORS.ru=(FAVORS.ru||[]).concat([{k:'rhuLic',rank:3,pos:['ru_03','ru_05'],cd:2,name:UT('fav.rhuLic'),desc:UT('fav.rhuLic.d',{fee:fmt(ODDS.kyaRhu.lic.fee),q:fmt(ODDS.kyaRhu.lic.quota)})}]);
+/* ---------- 大黃特許（邊界專員，#165） ---------- */
+FAVORS.ru=(FAVORS.ru||[]).concat([{k:'rhuLic',rank:3,pos:['ru_05'],cd:2,name:UT('fav.rhuLic'),desc:UT('fav.rhuLic.d',{fee:fmt(ODDS.kyaRhu.lic.fee),q:fmt(ODDS.kyaRhu.lic.quota)})}]);
 {const _c=regFavorCheck;regFavorCheck=function(f,n){
   if(f&&f.k==='rhuLic'){if(rhuHasLic())return MSG('rhu.licHeld');if((G.ruble||0)<RHO().lic.fee)return MSG('rhu.licFee',{a:fmt(RHO().lic.fee)})}
   return _c.apply(this,arguments);
 }}
 REG_FAVOR.rhuLic=()=>{const f=RHO().lic.fee,S=rhuState();G.ruble-=f;S.lic=rhuPY();S.exp=null;return UT('rhu.licGot',{a:fmt(f),q:fmt(rhuLeft())})};
 
-/* ---------- 大黃局（交易分頁） ---------- */
+/* ---------- 邊界委員會（交易分頁；#165 起取代「大黃局」） ---------- */
 function rhuDraft(){const S=UI.s.rhu||(UI.s.rhu={});RHU_OFF.forEach(k=>{S[k]=Math.max(0,Math.floor(S[k]||0))});return S}
 /** 這一項最多能拉到多少：手上的貨、今年剩下的額度（扣掉另一項已拉的）。 */
 function rhuMax(k){const S=rhuDraft(),other=RHU_OFF.filter(x=>x!==k).reduce((a,x)=>a+S[x],0);return Math.max(0,Math.min(G.kinv[k]||0,rhuLeft()-other))}
-const rhuTag=()=>rhuRuBanned()?UT('rhu.tagBan'):rhuEmbOn()?UT('rhu.tagEmb'):rhuHasLic()?UT('rhu.tag',{n:fmt(rhuLeft())}):UT('rhu.tagNone');
+const rhuTag=()=>rhuState().offer&&rhuState().offer.t===G.turn?UT('rhu.tagOffer'):rhuEmbOn()?UT('rhu.tagEmb'):rhuHasLic()?UT('rhu.tag',{n:fmt(rhuLeft())}):UT('rhu.tagNone');
 function rhuBureauHtml(){
   const S=rhuDraft();RHU_OFF.forEach(k=>{S[k]=Math.min(S[k],rhuMax(k))});
   let h='<div class="pixel-box" style="padding:8px;margin-bottom:6px"><b>'+UT('rhu.title')+'</b><div class="tiny muted">'+UT('rhu.lead')+'</div></div>';
   if(rhuEmbOn())h+='<div class="card tiny" style="border-color:var(--cin)"><b style="color:var(--cin)">'+UT('rhu.embBanner',{n:fmt(rhuEmbLeft())})+'</b></div>';
-  if(rhuRuBanned())h+='<div class="card tiny" style="border-color:var(--cin)"><b style="color:var(--cin)">'+UT('rhu.banBanner',{n:fmt(rhuState().ban-G.turn)})+'</b></div>';
   h+='<div class="card tiny">'+(rhuHasLic()?UT('rhu.licHas',{n:fmt(rhuLeft()),q:fmt(RHO().lic.quota)}):UT('rhu.licNone'))+'</div>';
-  if(rhuEmbOn()||rhuRuBanned())return h+rhuPrivHtml();
+  if(rhuEmbOn())return h+rhuOfferHtml();
   let tot=0,q=0;
   h+='<div class="pixel-box" style="padding:8px">';
   RHU_OFF.forEach(k=>{
@@ -16384,14 +16402,13 @@ function rhuBureauHtml(){
   });
   h+='<div class="tiny muted" style="margin-top:6px">'+UT('rhu.lowNo',{g:kgName('rhuLow')})+'</div>';
   h+='<button class="pixel-btn btn-gold" style="width:100%;margin-top:8px;padding:10px" data-act="rhuSell" '+(q>0?'':'disabled')+'>'+(q>0?UT('rhu.sellBtn',{q:fmt(q),r:fmt(Math.round(tot))}):UT('rhu.sellNone'))+'</button></div>';
-  return h+rhuPrivHtml();
+  return h;
 }
 CHG.rhuQ=el=>{const S=rhuDraft(),k=el.dataset.k;S[k]=Math.max(0,Math.min(+el.value||0,rhuMax(k)));UI.render()};
-/** 交割：扣 1 行動，貨交給大黃局，當場付盧布。 */
+/** 交割：扣 1 行動，貨交給邊界委員會，當場付盧布。 */
 ACT.rhuSell=()=>{
   const S=rhuDraft(),bk={};let got=0;
   if(rhuEmbOn()){toast(MSG('rhu.embClosed'));return}
-  if(rhuRuBanned()){toast(MSG('rhu.banned'));return}
   if(!rhuHasLic()){toast(MSG('rhu.noLic'));return}
   RHU_OFF.forEach(k=>{const q=Math.min(S[k],G.kinv[k]||0);if(q>0)bk[k]=q});
   const n=Object.values(bk).reduce((a,x)=>a+x,0);if(!n)return;
@@ -16437,7 +16454,7 @@ function rhuAddWest(K){
 {const _e=kyaEnsure;kyaEnsure=function(){const K=_e.apply(this,arguments);try{if(K&&!K.westOk){rhuAddWest(K);K.westOk=1}}catch(e){console.error(e)}return K}}
 
 /* =====================================================================
- * 第二輪（#159）：私賣、查私、禁運
+ * 第二輪（#159，#165 改寫）：附單、禁運、官員私下來買
  * ===================================================================== */
 const RHP=()=>ODDS.kyaRhu;
 /* ---------- 禁運 ---------- */
@@ -16445,88 +16462,111 @@ function rhuEmb(){const S=rhuState();return S.emb||(S.emb={s:null,e:null,last:nu
 const rhuEmbOn=()=>{const E=rhuEmb();return E.s!==null&&G.turn>=E.s&&G.turn<E.e};
 const rhuEmbLeft=()=>Math.max(0,rhuEmb().e-G.turn);
 function rhuEmbTick(){
-  const E=rhuEmb(),O=RHP().emb;
-  if(E.s!==null&&G.turn>=E.e){E.last=E.e;E.s=null;E.e=null;pushNews(NEWS('rhu.embEnd'));return}
-  if(E.s!==null||G.cycle!==1||G.year<O.minYear)return;
+  const E=rhuEmb(),O=RHP().emb,S=rhuState();
+  if(S.offer&&S.offer.t<G.turn)S.offer=null;   // 官員私下來問，只等這一旬
+  if(E.s!==null&&G.turn>=E.e){E.last=E.e;E.s=null;E.e=null;S.offer=null;pushNews(NEWS('rhu.embEnd'));return}
+  if(E.s!==null){rhuOfferRoll();return}
+  if(G.cycle!==1||G.year<O.minYear)return;
   if(E.last!==null&&G.turn-E.last<O.gap)return;
   if(!chance(O.p))return;
   E.s=G.turn;E.e=G.turn+rint(O.dur[0],O.dur[1]);pushNews(NEWS('rhu.embStart',{n:fmt(E.e-E.s)}));
 }
-/* ---------- 俄方不准交易 ---------- */
-const rhuRuBanned=()=>{const S=G&&G.rhu;return !!(S&&S.ban&&G.turn<S.ban)};
-/* ---------- 私賣的價 ---------- */
-/** 私下賣給俄商的價（盧布／箱）：照俄方價、時期倍數同官價；禁運時暴漲。 */
-const rhuPrivPrice=k=>Math.round(KG[k].ru*RHP().priv.mul*(RHP().eraMul[typeof krEra==='function'?krEra():0]||1)*(rhuEmbOn()?RHP().priv.embMul:1)*10)/10;
-/** 把關官員裡對你最好的好感（俄方或清方）。 */
+/* ---------- 附單：俄商自由單順便收一點大黃（#165） ---------- */
+/** 附單的價（盧布／箱）：比委員會官價低；黃渣另訂。 */
+const rhuAddPrice=k=>{const A=RHP().add;return Math.round((k==='rhuLow'?A.low:RHO().official[k]*A.mul)*(RHO().eraMul[typeof krEra==='function'?krEra():0]||1)*10)/10};
+const rhuAddOpen=d=>!!(d&&d.rhu&&d.kind!=='bj'&&d.kind!=='mg'&&!rhuEmbOn());
+/** 每一批俄商排好以後（07zzzz_era.js 最外層呼叫）：至少一張自由單、至少一張沒同業搶；自由單照機率掛附單。 */
+function rhuPostRoll(key){
+  const K=kyaEnsure(),A=RHP().add,rd=seeded('rhuPost'+key+'|'+gameSeed()),isFree=d=>d.kind!=='bj';
+  if(!K.ru.length)return;
+  if(!K.ru.some(isFree)){   // 一張自由單都沒有：把最後一位小俄商改開洋貨自由單
+    const i=K.ru.map((d,j)=>[d,j]).filter(([d])=>!d.big).map(([,j])=>j).pop();
+    if(i!==undefined){const d=K.ru[i],E=typeof krEra==='function'?krEra():0,V=ODDS.kyaEra.freeV[E][0]+rd()*(ODDS.kyaEra.freeV[E][1]-ODDS.kyaEra.freeV[E][0]);
+      const ks=eraPickN(ODDS.kyaLate.teaPays,2,rd),pays=eraPays(ks,V),Vw=kyaVal(pays[0],'ru'),T=ODDS.kyaTrade;
+      K.ru[i]={cid:d.cid,big:false,kind:'free',late:'tea',pays,want:pays[0],quotes:['woolen','hardware','ruble'],fairV:Vw,bottomV:Vw*kyaMerPf(d.cid),openF:T.openRu[0]+rd()*(T.openRu[1]-T.openRu[0])};
+      if(K.ruRival)delete K.ruRival[d.cid]}
+  }
+  const fr=K.ru.filter(isFree);
+  if(K.ruRival&&fr.length&&fr.every(d=>K.ruRival[d.cid])){const d=fr.slice().sort((a,b)=>Number(a.big)-Number(b.big))[0];delete K.ruRival[d.cid]}   // 至少一張自己能談、不用跟同業搶
+  fr.forEach(d=>{if(rd()<A.p)d.rhu={n:rint(A.n[0],A.n[1])}});
+}
+/** 俄商卡片上的附單說明。 */
+function rhuAddLine(d){
+  if(!d||!d.rhu||d.kind==='bj'||d.kind==='mg')return '';
+  if(rhuEmbOn())return '<div class="tiny muted">'+UT('kt.rhuAddEmb')+'</div>';
+  return '<div class="tiny">'+UT('kt.rhuAdd',{n:d.rhu.n,a:cmFmt(rhuAddPrice('rhuTop')),b:cmFmt(rhuAddPrice('herb')),c:cmFmt(rhuAddPrice('rhuLow'))})+'</div>';
+}
+function rhuAddDraft(d){const S=UI.s.kya||{},A=S.rhu||(S.rhu={});RHU_KEYS.forEach(k=>{A[k]=Math.max(0,Math.min(Math.floor(A[k]||0),G.kinv[k]||0))});return A}
+const rhuAddMax=(d,k)=>{const A=rhuAddDraft(d),other=RHU_KEYS.filter(x=>x!==k).reduce((a,x)=>a+A[x],0);return Math.max(0,Math.min(G.kinv[k]||0,d.rhu.n-other))};
+/** 開談面板裡的附單：三等各拉幾箱，合計不超過這張附單的箱數。 */
+function rhuAddSheet(d){
+  if(!rhuAddOpen(d))return '';
+  const A=rhuAddDraft(d);RHU_KEYS.forEach(k=>{A[k]=Math.min(A[k],rhuAddMax(d,k))});
+  let h='<div class="pixel-box" style="padding:6px;margin:6px 0"><div class="small bold">'+UT('kt.rhuAddT',{n:d.rhu.n})+'</div>';
+  RHU_KEYS.forEach(k=>{const mx=rhuAddMax(d,k);
+    h+='<div class="tiny" style="margin-top:3px">'+UT('kt.rhuAddRow',{g:kgName(k),p:cmFmt(rhuAddPrice(k)),h:fmt(G.kinv[k]||0),q:A[k]})+'</div>'
+      +stepRow('<input type="range" id="kra-'+k+'" min="0" max="'+mx+'" step="1" value="'+A[k]+'" data-chg="kyaRhu" data-k="'+k+'"'+(mx?'':' disabled')+'>','kra-'+k,A[k]<=0,A[k]>=mx)});
+  return h+'<div class="tiny muted">'+UT('kt.rhuAddNote')+'</div></div>';
+}
+CHG.kyaRhu=el=>{const S=UI.s.kya,d=S&&kyaDeal(S.cid);if(!d||!d.rhu)return;const A=rhuAddDraft(d),k=el.dataset.k;A[k]=Math.max(0,Math.min(+el.value||0,rhuAddMax(d,k)));refreshSheet()};
+/** 開談時記下附單要交的箱數（成交時才從倉裡拿貨、付盧布）。 */
+function rhuAddTake(d){if(!rhuAddOpen(d))return null;const A=rhuAddDraft(d),o={};RHU_KEYS.forEach(k=>{if(A[k]>0)o[k]=A[k]});return Object.keys(o).length?o:null}
+/** 成交：附單照倉裡現有的交（禁運時作罷）。 */
+{const _s=kyaSettle;kyaSettle=function(b){
+  const r=_s.apply(this,arguments);
+  try{if(b&&b.rhu){
+    if(rhuEmbOn())pushNews(NEWS('rhu.addEmb',{n:CH(b.cid).name}));
+    else{const bk={};let got=0;RHU_KEYS.forEach(k=>{const q=Math.min(b.rhu[k]||0,G.kinv[k]||0);if(q>0){bk[k]=q;G.kinv[k]-=q;got+=q*rhuAddPrice(k)}});
+      if(Object.keys(bk).length){got=Math.round(got);G.ruble=(G.ruble||0)+got;pushNews(NEWS('rhu.addDone',{n:CH(b.cid).name,g:kyaBasketTxt(bk),r:fmt(got)}))}}
+  }}catch(e){console.error(e)}
+  return r;
+}}
+/* ---------- 禁運時：認識的俄國官員私下來買（走私，#165） ---------- */
+/** 把關官員裡對你最好的好感（清方）。 */
 const rhuGateAff=court=>{const L=officialsOf(G.cityId).filter(n=>n.pos&&n.pos.court===court).map(n=>R(n.cid).aff||0);return L.length?Math.max(...L):0};
-/** 被查到的機率：基準＋每箱加，減把關官員最高好感。 */
-function rhuCatchP(side,qty,mul){const O=RHP()[side];return clamp((O.base+O.per*qty-O.offAff*rhuGateAff(side==='ru'?'ru':'qing')/100)*(mul||1),0.01,O.max)}
-/** 東家聽說私賣大黃：一整格死格（軟限制；獨立商人不管）。 */
+/** 清方查到的機率：基準＋每箱加，減清國官員最高好感。 */
+function rhuCatchP(qty){const O=RHP().qing;return clamp(O.base+O.per*qty-O.offAff*rhuGateAff('qing')/100,0.01,O.max)}
+/** 東家聽說私運大黃：一整格死格（軟限制；獨立商人不管）。 */
 function rhuBossHear(){
   if(!G||G.indep||typeof letterState!=='function')return '';
   const L=letterState();if(ltrDeadList(L).length>=5)return UT('ltr.heard.full');
   L.dead.push({ev:[{k:'rhuSmug',t:G.turn,m:G.month,c:G.cycle}]});return UT('rhu.heard');
 }
-/** 查私：bk＝這次出手的大黃，conf＝查到時要不要沒收（私賣沒收；俄商單子裡的已經交出去，只罰）。回傳 {caught,lines}。 */
-function rhuCheck(bk,conf,mul){
-  const qty=Object.values(bk).reduce((a,x)=>a+x,0),lines=[],O=RHP();let caught=false;
-  const ruVal=Object.entries(bk).reduce((a,[k,q])=>a+q*rhuPrivPrice(k),0),cnVal=Object.entries(bk).reduce((a,[k,q])=>a+q*(ODDS.kyaMkt.base[k]||0),0);
-  if(chance(rhuCatchP('ru',qty,mul))){
-    caught=true;const fine=Math.min(G.ruble||0,Math.round(ruVal*O.ru.fine));G.ruble=(G.ruble||0)-fine;
-    officialsOf(G.cityId).filter(n=>n.pos&&n.pos.court==='ru').forEach(n=>{const r=R(n.cid);setAff(r,Math.max(0,(r.aff||0)-O.ru.aff))});
-    const S=rhuState();S.strikes=(S.strikes||[]).filter(t=>G.turn-t<O.strikeWin);S.strikes.push(G.turn);
-    lines.push(UT(conf?'rhu.ruCaught':'rhu.ruCaughtDeal',{f:fmt(fine)}));
-    if(S.strikes.length>=O.strikes){S.ban=G.turn+O.banTurns;S.strikes=[];S.banVoid=true;   // 談判中的俄商單子在 rhuBanVoid 作罷（成交當下不能動 bars）
-      lines.push(UT('rhu.banNow',{n:fmt(O.banTurns)}));pushNews(NEWS('rhu.ban',{n:fmt(O.banTurns)}))}
-  }
-  if(rhuEmbOn()&&chance(rhuCatchP('qing',qty,mul))){
-    caught=true;const fine=Math.round(cnVal*O.qing.fine);payPublic('spend.rhuFine',fine);
-    lines.push(UT(conf?'rhu.qingCaught':'rhu.qingCaughtDeal',{f:fmt(fine)}));
-  }
-  if(bossBanOn()&&!G.indep&&(caught||chance(O.heardP))){const t=rhuBossHear();if(t)lines.push(t)}
-  if(caught)pushNews(NEWS('rhu.caught',{g:kyaBasketTxt(bk)}));
-  return {caught,lines};
+const rhuOfferPrice=k=>Math.round((k==='rhuLow'?RHP().offer.low:RHO().official[k]*RHP().offer.mul)*(RHO().eraMul[typeof krEra==='function'?krEra():0]||1)*10)/10;
+/** 禁運期間每旬：好感夠的俄國官員有機會私下來問。 */
+function rhuOfferRoll(){
+  const S=rhuState(),O=RHP().offer;if(S.offer||!chance(O.p))return;
+  const L=officialsOf(G.cityId).filter(n=>n.pos&&n.pos.court==='ru'&&(R(n.cid).aff||0)>=O.aff);if(!L.length)return;
+  const n=pick(L);S.offer={cid:n.cid,n:rint(O.n[0],O.n[1]),t:G.turn};
+  pushNews(NEWS('rhu.offer',{n:CH(n.cid).name,q:fmt(S.offer.n)}));
 }
-/** 剛被禁止跟俄方交易：談判中的俄商單子作罷、貨退回貨棧。 */
-function rhuBanVoid(){const S=rhuState();if(!S.banVoid)return;S.banVoid=false;kyaEnsure().bars.filter(b=>b.side==='ru').forEach(b=>kyaVoid(b,'kya.void'))}
-/* ---------- 私賣面板 ---------- */
-function rhuPrivDraft(){const S=UI.s.rhuP||(UI.s.rhuP={});RHU_KEYS.forEach(k=>{S[k]=Math.max(0,Math.min(Math.floor(S[k]||0),G.kinv[k]||0))});return S}
-function rhuPrivHtml(){
-  const S=rhuPrivDraft();let h='<div class="pixel-box" style="padding:8px;margin-top:8px"><b>'+UT('rhu.privTitle')+'</b><div class="tiny muted">'+UT(rhuEmbOn()?'rhu.privLeadEmb':'rhu.privLead')+'</div>';
-  if(bossBanOn()&&!G.indep)h+='<div class="tiny" style="color:var(--cin);margin-top:3px">'+UT('rhu.privBoss')+'</div>';
-  if(rhuRuBanned())return h+'<div class="tiny" style="margin-top:6px"><b>'+UT('rhu.privBanned')+'</b></div></div>';
-  let q=0,tot=0;
-  RHU_KEYS.forEach(k=>{const mx=G.kinv[k]||0,p=rhuPrivPrice(k);q+=S[k];tot+=S[k]*p;
-    h+='<div class="small" style="margin-top:6px">'+UT('rhu.privRow',{g:kgName(k),p:cmFmt(p),h:fmt(mx),u:kgUnit(k),q:S[k]})+'</div>'
-      +stepRow('<input type="range" id="rhuP-'+k+'" min="0" max="'+mx+'" step="1" value="'+S[k]+'" data-chg="rhuP" data-k="'+k+'"'+(mx?'':' disabled')+'>','rhuP-'+k,S[k]<=0,S[k]>=mx)});
-  if(q>0)h+='<div class="tiny muted" style="margin-top:4px">'+UT(rhuCatchP('ru',q)>0.25||(rhuEmbOn()&&rhuCatchP('qing',q)>0.25)?'rhu.riskHi':'rhu.riskLo')+'</div>';
-  h+='<button class="pixel-btn" style="width:100%;margin-top:8px;padding:10px" data-act="rhuPriv" '+(q>0?'':'disabled')+'>'+(q>0?UT('rhu.privBtn',{q:fmt(q),r:fmt(Math.round(tot))}):UT('rhu.privNone'))+'</button></div>';
-  return h;
+/** 委員會那一頁的私下來問卡。 */
+function rhuOfferHtml(){
+  const S=rhuState(),o=S.offer;if(!o||o.t<G.turn)return '';
+  const have=RHU_KEYS.reduce((a,k)=>a+(G.kinv[k]||0),0);
+  return '<div class="card" style="border-color:var(--cin);display:flow-root">'+portraitHtml(o.cid,44)+'<b>'+esc(CH(o.cid).name)+'</b><div class="tiny">'
+    +UT('rhu.offerCard',{n:fmt(o.n),a:cmFmt(rhuOfferPrice('rhuTop')),b:cmFmt(rhuOfferPrice('herb')),c:cmFmt(rhuOfferPrice('rhuLow'))})+'</div>'
+    +(bossBanOn()&&!G.indep?'<div class="tiny" style="color:var(--cin)">'+UT('rhu.privBoss')+'</div>':'')
+    +'<div class="row" style="justify-content:flex-end;gap:6px;margin-top:4px"><button class="pixel-btn btn-sm" data-act="rhuOfferNo">'+UT('rhu.offerNo')+'</button><button class="pixel-btn btn-sm btn-gold" data-act="rhuOffer" '+(have?'':'disabled')+'>'+UT('rhu.offerYes')+'</button></div></div>';
 }
-CHG.rhuP=el=>{const S=rhuPrivDraft(),k=el.dataset.k;S[k]=Math.max(0,Math.min(+el.value||0,G.kinv[k]||0));UI.render()};
-/** 私下交貨：扣 1 行動；沒被查到拿盧布，查到就沒收、罰款。 */
-ACT.rhuPriv=()=>{
-  if(rhuRuBanned()){toast(MSG('rhu.banned'));return}
-  const S=rhuPrivDraft(),bk={};RHU_KEYS.forEach(k=>{if(S[k]>0)bk[k]=S[k]});if(!Object.keys(bk).length)return;
+ACT.rhuOfferNo=()=>{rhuState().offer=null;sfx.tap();UI.render()};
+/** 交給官員：先給好的（錦紋大黃→大黃→黃渣），扣 1 行動；擲清方查私。 */
+ACT.rhuOffer=()=>{
+  const S=rhuState(),o=S.offer;if(!o||o.t<G.turn||!rhuEmbOn())return;
+  const bk={};let left=o.n;RHU_KEYS.forEach(k=>{const q=Math.min(left,G.kinv[k]||0);if(q>0){bk[k]=q;left-=q}});
+  if(!Object.keys(bk).length){toast(MSG('rhu.offerNone'));return}
   if(!spendAP())return;
-  Object.entries(bk).forEach(([k,q])=>G.kinv[k]-=q);
-  const got=Math.round(Object.entries(bk).reduce((a,[k,q])=>a+q*rhuPrivPrice(k),0));
-  const res=rhuCheck(bk,true);rhuBanVoid();
-  if(!res.caught)G.ruble=(G.ruble||0)+got;
-  RHU_KEYS.forEach(k=>S[k]=0);
-  const head=res.caught?UT('rhu.privCaught',{g:kyaBasketTxt(bk)}):UT('rhu.privDone',{g:kyaBasketTxt(bk),r:fmt(got)});
-  UI.showInfo(UT('rhu.privTitle'),'<div class="notice small">'+head+(res.lines.length?'<br>'+res.lines.join('<br>'):'')+'</div>');
-  if(res.caught)sfx.bad();else sfx.coin();UI.render();
+  const qty=Object.values(bk).reduce((a,x)=>a+x,0);let got=0;Object.entries(bk).forEach(([k,q])=>{G.kinv[k]-=q;got+=q*rhuOfferPrice(k)});got=Math.round(got);
+  const lines=[];let caught=false;
+  if(chance(rhuCatchP(qty))){caught=true;const fine=Math.round(Object.entries(bk).reduce((a,[k,q])=>a+q*(ODDS.kyaMkt.base[k]||0),0)*RHP().qing.fine);payPublic('spend.rhuFine',fine);lines.push(UT('rhu.qingCaught',{f:fmt(fine)}));pushNews(NEWS('rhu.caught',{g:kyaBasketTxt(bk)}))}
+  else{G.ruble=(G.ruble||0)+got;const r=R(o.cid);setAff(r,Math.min(100,(r.aff||0)+RHP().offer.affGain))}
+  if(bossBanOn()&&!G.indep&&(caught||chance(RHP().heardP))){const t=rhuBossHear();if(t)lines.push(t)}
+  S.offer=null;
+  UI.showInfo(UT('rhu.offerTitle'),'<div class="notice small">'+(caught?UT('rhu.offerCaught',{g:kyaBasketTxt(bk)}):UT('rhu.offerDone',{n:esc(CH(o.cid).name),g:kyaBasketTxt(bk),r:fmt(got)}))+(lines.length?'<br>'+lines.join('<br>'):'')+'</div>');
+  if(caught)sfx.bad();else sfx.coin();UI.render();
 };
-/* ---------- 俄商單子裡夾帶的大黃 ---------- */
-{const _s=kyaSettle;kyaSettle=function(b){
-  const bk={};if(b&&b.side==='ru'&&b.lock)RHU_KEYS.forEach(k=>{if(b.lock[k]>0)bk[k]=b.lock[k]});
-  const r=_s.apply(this,arguments);
-  try{if(Object.keys(bk).length){const res=rhuCheck(bk,false,RHP().dealMul);res.lines.forEach(t=>pushNews(NEWS('rhu.dealLine',{n:CH(b.cid).name,t})))}}catch(e){console.error(e)}
-  return r;
-}}
 /* ---------- 每旬 ---------- */
-{const _a=advanceTurn;advanceTurn=function(){const r=_a.apply(this,arguments);try{if(G&&!G.ended){rhuBanVoid();rhuEmbTick()}}catch(e){console.error(e)}return r}}
+{const _a=advanceTurn;advanceTurn=function(){const r=_a.apply(this,arguments);try{if(G&&!G.ended)rhuEmbTick()}catch(e){console.error(e)}return r}}
 
 'use strict';
 /* =====================================================================
@@ -16695,9 +16735,9 @@ const krHeld=side=>Math.floor(side==='ru'?(G.ruble||0):(G.tieh||0));
 const krForm=mode=>Math.round(KRO().form*(mode==='mg'&&typeof bzOn==='function'&&bzOn()?ODDS.kyaBaizai.formMul:1));
 /** 一趟最多帶多少茶帖、盧布（續七十）。 */
 const krMaxB=side=>{const m=KRO().maxBudget[side];return Array.isArray(m)?m[krEra()]||m[m.length-1]:m};   // 隨時期（#150）
-/** 目的地清單：那一方的城，走私的照樣列出（標明原因）。 */
+/** 目的地清單：那一方的城（'all'＝七城都列，先蒙古四城、再俄國三城；#163），走私的照樣列出（標明原因）。 */
 function krDestList(mode){
-  return KR_IDS().filter(k=>KRO().cities[k].side===mode).map(k=>{const c=KRO().cities[k],id='kr_'+k;return {ct:CITY(id),d:c.d,own:Object.keys(c.g),oth:[],blocked:false,why:krSmugWhy(id)}});
+  return KR_IDS().filter(k=>mode==='all'||KRO().cities[k].side===mode).map(k=>{const c=KRO().cities[k],id='kr_'+k;return {ct:CITY(id),side:c.side,d:c.d,own:Object.keys(c.g),oth:[],blocked:false,why:krSmugWhy(id)}});
 }
 /** 清單裡同一種錢已經排了多少。 */
 const krQueued=mode=>voyQ().filter(q=>q.mode===mode).reduce((a,q)=>a+q.budget,0);
@@ -16837,16 +16877,16 @@ REG_FAVOR.ruPass=()=>{const f=KRO().permit.ru.fee;G.ruble-=f;krState().permit.ru
 ACT.routeGo=el=>{const k=el&&el.dataset.k;UI.s.route.mode=k==='ru'?'ru':'mg';UI.s.route.dest=null;UI.go('routes')};
 /** 示意地圖：恰克圖在中間，北邊俄國三城，南邊蒙古四城，張家口在東南（部票運輸隊走的路）。 */
 const KR_POS={kya:[160,78],verkh:[212,46],irk:[92,30],chita:[292,36],urga:[178,128],erdene:[118,146],uliastai:[62,118],khovd:[22,92],kalgan:[292,184]};
-/** 商路示意圖；side＝'ru'／'mg' 只亮那一邊，'all' 兩邊都亮（百科用）。 */
-function krMap(side){
+/** 商路示意圖；side＝'ru'／'mg' 只亮那一邊，'all' 兩邊都亮；sel＝選中的城，那條路加粗（#163）。 */
+function krMap(side,sel){
   const P=KR_POS,line=(a,b,col,dash,w)=>'<line x1="'+P[a][0]+'" y1="'+P[a][1]+'" x2="'+P[b][0]+'" y2="'+P[b][1]+'" stroke="'+col+'" stroke-width="'+(w||1.6)+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>';
   let s='<svg viewBox="0 0 320 196" style="width:100%;display:block;background:#f3e9d2;border:1px solid var(--border);border-radius:4px">';
   s+='<path d="M0 66 Q60 58 120 70 T240 62 T320 68" fill="none" stroke="#9a3b2e" stroke-width="1" stroke-dasharray="2 3"/>';
   s+='<text x="6" y="12" font-size="9" fill="#5a6b8a">'+esc(UT('kr.map.ru'))+'</text><text x="6" y="190" font-size="9" fill="#7a5c3a">'+esc(UT('kr.map.mg'))+'</text>';
   s+=line('kya','urga','#b5a98f','3 3',1.2)+line('urga','kalgan','#b5a98f','3 3',1.2);
-  KR_IDS().forEach(id=>{const c=KRO().cities[id],on=side==='all'||c.side===side,col=c.side==='ru'?'#3d5a80':c.legal?'#7a5c3a':'#9a3b2e';s+=line('kya',id,on?col:'#cbbd9c',c.legal?'':'4 3',on?2:1.2)});
+  KR_IDS().forEach(id=>{const c=KRO().cities[id],on=side==='all'||c.side===side,col=c.side==='ru'?'#3d5a80':c.legal?'#7a5c3a':'#9a3b2e';s+=line('kya',id,on?col:'#cbbd9c',c.legal?'':'4 3',id===sel?3.4:on?2:1.2)});
   const dot=(id,label,col,r)=>'<circle cx="'+P[id][0]+'" cy="'+P[id][1]+'" r="'+r+'" fill="'+col+'" stroke="#3a2c1c" stroke-width="0.8"/><text x="'+P[id][0]+'" y="'+(P[id][1]+(id==='irk'||id==='chita'||id==='verkh'?-6:12))+'" font-size="8.5" text-anchor="middle" fill="#3a2c1c">'+esc(label)+'</text>';
-  KR_IDS().forEach(id=>{const c=KRO().cities[id];s+=dot(id,UT('kr.city.'+id),side!=='all'&&c.side!==side?'#ddd2b8':c.side==='ru'?'#8fb0d6':c.legal?'#d9b77a':'#d98a7a',4)});
+  KR_IDS().forEach(id=>{const c=KRO().cities[id];s+=dot(id,UT('kr.city.'+id),side!=='all'&&c.side!==side?'#ddd2b8':c.side==='ru'?'#8fb0d6':c.legal?'#d9b77a':'#d98a7a',id===sel?5.5:4)});
   s+=dot('kya',UT('kr.map.kya'),'#c0392b',5.5)+dot('kalgan',UT('kr.map.kalgan'),'#ddd2b8',4);
   return s+'</svg>';
 }
@@ -16855,19 +16895,23 @@ function krPermitCard(side){
   if(side==='ru'&&krHasPermit('ru'))t+=UT('kr.permit.trips',{n:krRuLeft(),m:KRO().permit.ru.trips});
   return '<div class="card tiny" style="margin:6px 0">'+t+'</div>';
 }
-/** 委託採買面板（口外版）：選人、選城、拉帶去的茶帖或盧布、加入出運清單。 */
+/** 委託採買面板（口外版，#163 起七城一張清單）：先選城（城決定派出撥子帶茶帖、還是派大管帳帶盧布），再選人、拉帶去的錢、加入出運清單。 */
 let KR_NOTE='';
-function krVoyagePanel(mode){
+function krVoyagePanel(){
   KR_NOTE='';
   const R_=UI.s.route;voyQPrune();
+  const dl=krDestList('all');
+  if(!dl.some(x=>x.ct.id===R_.dest)){const f=dl.find(x=>idleCaptains(x.side).length)||dl[0];R_.dest=f.ct.id}
+  const mode=krCityOf(R_.dest).side;R_.mode=mode;
   const caps=idleCaptains(mode),crew=NM('crew',mode);
-  if(!caps.length)return '<div class="notice">'+UT(idleCaptains(mode,true).length?'kr.allQueued':'kr.noFree',{r:crew})+'</div>';
-  const dl=krDestList(mode);
+  const capOf=side=>{const c=idleCaptains(side);return c.find(e=>e.id===R_.capt)||c[0]||null};
+  let h=UT('voy.voyagePanel.14',{a:dl.map(x=>{const cp=capOf(x.side);
+    return '<div class="mkt-row '+(x.ct.id===R_.dest?'on':'')+'" data-act="vDest" data-id="'+x.ct.id+'"><div><span class="tag '+(x.side==='ru'?'navy':'gray')+'">'+UT('kr.map.'+x.side)+'</span> <b class="small">'+esc(x.ct.name)+'</b> '+(x.why?'<span class="tag red">'+UT('kr.why.'+x.why)+'</span>':'<span class="tag green">'+UT('kr.tag.ok')+'</span>')
+      +'<div class="tiny muted">'+(cp?UT('voy.voyagePanel.12',{a:x.d,b:Math.round(voyRisk(cp,x.d,'land')*100)})+'%':UT('kr.dOnly',{a:x.d}))+'</div></div><div style="text-align:right" class="tiny">'+UT('kr.prods',{g:x.own.map(kgName).join(UT('voy.voyagePanel.9'))})+'</div></div>'}).join('')});
+  if(!caps.length)return h+'<div class="notice">'+UT(idleCaptains(mode,true).length?'kr.allQueued':'kr.noFree',{r:crew})+'</div>';
   if(!caps.some(e=>e.id===R_.capt))R_.capt=caps[0].id;
-  if(!dl.some(x=>x.ct.id===R_.dest))R_.dest=dl[0].ct.id;
   const cap=caps.find(e=>e.id===R_.capt),u=UT('kr.cur.'+mode),cash=Math.min(krMaxB(mode),krHeld(mode)-krQueued(mode)),minB=KRO().minBudget[mode];   // 拉桿上限：一趟最多帶的量，或手上還沒排進清單的量
-  let h=UT('voy.h',{a:crew,b:caps.map(e=>'<span class="pill '+(e.id===R_.capt?'on':'')+'" data-act="vCapt" data-id="'+e.id+'">'+esc(e.name)+' '+ratingStars(e.cid||statsOfEmp(e))+'</span>').join('')})+'</div>';
-  h+=UT('voy.voyagePanel.14',{a:dl.map(x=>'<div class="mkt-row '+(x.ct.id===R_.dest?'on':'')+'" data-act="vDest" data-id="'+x.ct.id+'"><div><b class="small">'+esc(x.ct.name)+'</b> '+(x.why?'<span class="tag red">'+UT('kr.why.'+x.why)+'</span>':'<span class="tag green">'+UT('kr.tag.ok')+'</span>')+'<div class="tiny muted">'+UT('voy.voyagePanel.12',{a:x.d,b:Math.round(voyRisk(cap,x.d,'land')*100)})+'%</div></div><div style="text-align:right" class="tiny">'+UT('kr.prods',{g:x.own.map(kgName).join(UT('voy.voyagePanel.9'))})+'</div></div>').join('')});
+  h+=UT('voy.h',{a:crew,b:caps.map(e=>'<span class="pill '+(e.id===R_.capt?'on':'')+'" data-act="vCapt" data-id="'+e.id+'">'+esc(e.name)+' '+ratingStars(e.cid||statsOfEmp(e))+'</span>').join('')})+'</div>';
   if(cash<minB)return h+'<div class="notice tiny">'+UT('kr.poor.'+mode,{n:minB})+'</div>';
   R_.kb=clamp(Math.round(R_.kb||cash),minB,cash);
   h+=UT('kr.budgetT',{a:fmt(R_.kb),u});
@@ -16879,22 +16923,22 @@ function krVoyagePanel(mode){
   return h;
 }
 CHG.krB=el=>{UI.s.route.kb=+el.value||0;renderRoutes()};
-function krOutHtml(mode){
-  const T=G.ships.filter(s=>s.mode===mode),Y=krState().yard;
+function krOutHtml(){
+  const T=G.ships.filter(s=>KR_MODE(s.mode)),Y=krState().yard;   // 蒙古、俄國的商隊一起列（#163）
   let h='';
-  if(T.length)h+='<div class="small bold">'+UT('kr.outTitle')+'</div>'+T.map(s=>'<div class="card"><div class="row"><b class="small">'+UT('kr.outRow',{i:MODE_ICON[mode],n:esc(s.captName),c:esc(CITY(s.origId).name)})+(s.smug?' <span class="tag red">'+UT('kr.tag.smug')+'</span>':'')+'</b><span class="tag '+(s.eta<=1?'green':'gray')+'">'+UT('rt.left',{n:s.eta})+'</span></div><div class="tiny muted">'+UT('kr.outSub',{b:fmt(s.budget),u:UT('kr.cur.'+mode)})+'</div></div>').join('');
+  if(T.length)h+='<div class="small bold">'+UT('kr.outTitle')+'</div>'+T.map(s=>'<div class="card"><div class="row"><b class="small">'+UT('kr.outRow',{i:MODE_ICON[s.mode],n:esc(s.captName),c:esc(CITY(s.origId).name)})+(s.smug?' <span class="tag red">'+UT('kr.tag.smug')+'</span>':'')+'</b><span class="tag '+(s.eta<=1?'green':'gray')+'">'+UT('rt.left',{n:s.eta})+'</span></div><div class="tiny muted">'+UT('kr.outSub',{b:fmt(s.budget),u:UT('kr.cur.'+s.mode)})+'</div></div>').join('');
   else h+='<div class="notice">'+UT('kr.noneOut')+'</div>';
   if(Y.length)h+='<div class="small bold" style="margin-top:4px">'+UT('kr.yardT')+'</div>'+Y.map(y=>'<div class="card tiny">'+UT('kr.yardRow',{c:krName(y.city),g:krLoadTxt(y.load),a:fmt(Math.round(krUnits(y.load)*KRO().yard))})+'</div>').join('');
   return h;
 }
 renderRoutes=function(){
-  krState();const R_=UI.s.route;if(!KR_MODE(R_.mode))R_.mode='mg';const mode=R_.mode;
+  krState();const R_=UI.s.route;
   let h='<div class="pixel-box" style="padding:8px"><div class="row" style="border-bottom:1px solid var(--border);padding-bottom:5px"><b>'+UT('kr.title')+'</b><span class="tag navy">'+UT('kr.cnt',{r:NM('crew','ru'),a:G.emps.filter(e=>e.rank==='banto').length,m:NM('crew','mg'),b:G.emps.filter(e=>e.rank==='cbz').length})+'</span></div>';
-  h+='<div style="margin:6px 0">'+['mg','ru'].map(m=>'<span class="pill '+(mode===m?'on':'')+'" data-act="rMode" data-m="'+m+'">'+UT('kr.side.'+m)+'</span>').join('')+'</div>';
-  h+=krMap(mode)+'<div class="tiny muted" style="margin-top:4px">'+UT('kr.lead.'+mode)+'</div>'+krPermitCard(mode);
-  h+=krOutHtml(mode);
+  const panel=krVoyagePanel(),mode=R_.mode,sel=String(R_.dest||'').replace(/^kr_/,'');   // 先排面板：選的城決定這一趟是蒙古還是俄國（#163，不再分兩個索引）
+  h+='<div style="margin-top:6px">'+krMap('all',sel)+'</div><div class="tiny muted" style="margin-top:4px">'+UT('kr.lead.all')+'</div>'+krPermitCard('mg')+krPermitCard('ru');
+  h+=krOutHtml();
   h+='<hr class="sep"><div class="small bold">'+UT('rt.entrust')+'</div>';
-  h+=krVoyagePanel(mode);
+  h+=panel;
   h+=voyQueueCard();
   h+=KR_NOTE;KR_NOTE='';
   h+=voyLogCard();
@@ -18153,7 +18197,7 @@ function jrResolve(A){
 }}
 
 /* ---------- 出門期間擋下不花行動的動作；看面板照常 ---------- */
-const JR_BLOCK=['allow','apprentice','audit','auditDo','banquet','caraDepart','caraGo','cartel','charity','chiefBook','cmDeal','enlist','festWalk','fire','fireDock','gmBribe','gmCanvass','gmLevyOk','gmLevyPick','gmLevySelf','gmReport','hire','kyaEdit','kyaEditOk','kyaIntervene','kyaOpen','kyaQuit','kyaTalk','kyaVisit','ltrOpen','ltrSend','makeIntro','marryGo','meetGo','meetBid','meetVote','ppFill','promote','purse','purseBack','recruit','rentWh','reqAsk','rhuPriv','rhuSell','rushAccept','scout','shipBook','shipCancel','shipOpen','skim','staffChat','staffOrder','teaTieh','tripGo','vAdd','vGoAll','vQGo','visit','whUp','jrPlan'];
+const JR_BLOCK=['allow','apprentice','audit','auditDo','banquet','caraDepart','caraGo','cartel','charity','chiefBook','cmDeal','enlist','festWalk','fire','fireDock','gmBribe','gmCanvass','gmLevyOk','gmLevyPick','gmLevySelf','gmReport','hire','kyaEdit','kyaEditOk','kyaIntervene','kyaOpen','kyaQuit','kyaTalk','kyaVisit','ltrOpen','ltrSend','makeIntro','marryGo','meetGo','meetBid','meetVote','ppFill','promote','purse','purseBack','recruit','rentWh','reqAsk','rhuOffer','rhuSell','rushAccept','scout','shipBook','shipCancel','shipOpen','skim','staffChat','staffOrder','teaTieh','tripGo','vAdd','vGoAll','vQGo','visit','whUp','jrPlan'];
 JR_BLOCK.forEach(k=>{const f=ACT[k];if(typeof f!=='function')return;ACT[k]=function(){if(jrAway()){toast(MSG('jr.blocked'));return}return f.apply(this,arguments)}});
 {const _g=ACT.go;ACT.go=function(el){if(jrAway()){const k=el&&el.dataset.go;if(k&&SHEETS[k]){UI.openSheet(k);return}toast(MSG('jr.blocked'));return}return _g.apply(this,arguments)}}
 
@@ -18474,7 +18518,7 @@ function gyDraftStart(O){
   gyDraftRun();
 }
 /** 還沒被挑走的俄商。 */
-const gyDraftLeft=D=>kyaEnsure().ru.filter(d=>!D.picks.some(x=>x.ru===d.cid));
+const gyDraftLeft=D=>kyaEnsure().ru.filter(d=>d.kind==='bj'&&!D.picks.some(x=>x.ru===d.cid));   // 選商只挑八甲單（#165）
 /** 同業挑：先挑大商，其次貨值大的。 */
 function gyRivalPick(f,D){
   const L=gyDraftLeft(D);if(!L.length)return;
@@ -18512,17 +18556,17 @@ function gyDraftExpire(){
 }
 /** 頭市：這位俄商你能不能談（選商期間只能談自己挑的；選完後沒人挑的誰都能談）。 */
 function gyCanTalk(d){
-  const D=gyDraft();if(!D||d.kind==='mg')return true;
+  const D=gyDraft();if(!D||d.kind!=='bj')return true;   // 自由單不受頭市限制（#165）
   return D.mine.includes(d.cid)||(D.done&&!D.picks.some(x=>x.ru===d.cid));
 }
 /** 頭市禁止並列競談（免得打亂頭市定價）。 */
 const gyNoRace=()=>!!gyDraft();
 {const _o=ACT.kyaOpen;ACT.kyaOpen=function(){
   const S=UI.s.kya,d=S&&kyaDeal(S.cid);
-  if(d&&d.kind!=='mg'){if(S.rivalCid&&gyNoRace()){toast(MSG('gy.noRace'));return}if(!gyCanTalk(d)){toast(MSG('gy.notMine'));return}}
+  if(d&&d.kind==='bj'){if(S.rivalCid&&gyNoRace()){toast(MSG('gy.noRace'));return}if(!gyCanTalk(d)){toast(MSG('gy.notMine'));return}}
   return _o.apply(this,arguments);
 }}
-{const _i=ACT.kyaIntervene;ACT.kyaIntervene=function(){if(gyNoRace()){toast(MSG('gy.noRace'));return}return _i.apply(this,arguments)}}
+{const _i=ACT.kyaIntervene;ACT.kyaIntervene=function(el){const d=el&&kyaDeal(el.dataset.cid);if(gyNoRace()&&(!d||d.kind==='bj')){toast(MSG('gy.noRace'));return}return _i.apply(this,arguments)}}
 /** 交易分頁：選商卡（輪到你時可以挑）。 */
 function gyDraftHtml(){
   const D=gyDraft();if(!D)return '';const O=gyState().open[gyBatch().y];
@@ -19352,6 +19396,9 @@ function eraSync(){
   if(G.turn>0)pushNews(NEWS('era.to'+t));
 }
 {const _s=kyaSync;kyaSync=function(){try{eraSync()}catch(e){console.error(e)}return _s.apply(this,arguments)}}
+
+/* 每一批俄商排好以後：至少一張自由單、至少一張沒同業搶；自由單掛附單（#165，07zzze_rhubarb.js 的 rhuPostRoll）。放在最外層，前期、轉型期、後期都經過。 */
+{const _r=kyaRollRu;kyaRollRu=function(key){const r=_r.apply(this,arguments);try{if(typeof rhuPostRoll==='function')rhuPostRoll(key)}catch(e){console.error(e)}return r}}
 
 'use strict';
 /* ======================= 客幫與張家口訂單（#142、#154；筆記第四節第 1、2 點） =======================
