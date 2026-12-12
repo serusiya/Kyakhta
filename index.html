@@ -661,9 +661,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 
 let G=null;                       // 遊戲狀態（可序列化）
 /** 遊戲版本。存檔版本與此不同就不相容（0.7 起改為許可制，舊存檔不相容）。 */
-const GAME_VER='0.3';   // 0.3：1b 期換骨架，舊存檔不讀（續七十九）
+const GAME_VER='0.5';   // 0.3：1b 期換骨架，舊存檔不讀（續七十九）；0.5（#169）：0.3 的存檔照讀
 /** 讀檔與匯入時接受的存檔版本（讀進來後由 migrateSave 補欄位、改標為 GAME_VER）。'0.7'＝中文鍵的舊存檔，由 migrateKeys 轉成代號。 */
-const SAVE_VERS=[GAME_VER];
+const SAVE_VERS=[GAME_VER,'0.3'];
 const saveVerOK=v=>SAVE_VERS.includes(String(v));
 const SAVE_KEY='sansi_kou_save03';
 /** 0.7 中文鍵存檔用的存檔鍵：0.7.1 起改存到 SAVE_KEY，舊版網頁（快取）就讀不到新格式，不會讀壞或清掉它；
@@ -1202,6 +1202,7 @@ const ODDS={
       rhuLow:{1:0.2,2:0.2,3:0.2,4:0.2,5:0.2,6:0.2,7:0.2,8:0.2,9:0.3,10:0.3,11:0.2,12:0.2}}}
   ,kyaLang:{name:'外語（07zz_enlist.js，續七十二）：開局有幾位清國商人會俄語（可延攬）；每年一月上旬幾位清國商人自己學會蒙語或俄語；鋪內不會蒙語的夥計每年一月上旬學會的機率（第二年起每年至少一位）；小管帳當滿幾旬學會俄語',startRu:[2,4],yearMer:[3,5],staffMg:0.1,jrTurns:24}
   ,kyaTea:{name:'細茶的時效（07zzzc_boss.js，續七十一、七十四）：會變質的茶（只有細茶；磚茶不設保存期限）；哪幾個月受潮變質、每旬損幾成；哪個月上旬剩下的全部報廢；哪幾個月推進前提醒（每月一次）；磚茶轉茶帖的折扣（照磚茶的草原價）',keys:['fineTea'],spoil:[5],per:0.3,scrap:6,warn:[4,5],toTieh:0.9}
+  ,zili:{name:'自立區（07zzzz_zzili.js，#168、#169）：step＝現款轉自立款一格幾兩（只能整格、只挪白銀、不花行動、只進不出）；div＝五月合帳的分紅比例（照東家需求的貨物總價值，交到的部分）；門檻在 school.<流派>.indep',step:500,div:{jin:0.25,jing:0.2}}
   ,kyaRhu:{name:'大黃（07zzze_rhubarb.js，#155、#156、#158，數字暫定）：俄方邊界委員會（#165 起取代大黃局）的官價（盧布，只收上、中等）與時期倍數（前期、轉型期、後期，官價慢慢下滑）；大黃特許（邊界專員的請託，一年一張、五月換新）花多少盧布、一年准賣幾箱；放久掉一等：每月上旬照月份掉幾成（上→中、中→下；夏天受潮多），倉儲方向、大倉、櫃夥一樣能減；西路蒙古商人：單子的茶帖值、要哪些貨與出現機率、收貨時的算法倍數（洋貨算得寬、磚茶算得緊）、賣錦紋大黃的機率',
     official:{rhuTop:30,herb:15},eraMul:[1,0.9,0.8],lic:{fee:50,quota:120},
     decay:{per:{6:0.12,7:0.15,8:0.12},other:0.04},
@@ -5451,6 +5452,16 @@ const UI_TXT={
   'intro.ke.p6':'你五月到，正是備市的開頭。張家口的訂單已經公布，八月起可以向張家口要口內貨，交到的貨能抵貨款。\n五到十月先去〔俄國城〕與〔草原〕跑商路，十一月開市再跟俄商做大買賣。',
   'intro.ke.t7':'沒有人替你作主',
   'intro.ke.p7':'沒有東家催你交差，也沒有人保你不賠。\n打點官員請部票、請〔口外小票〕與〔俄國路票〕，都得自己掏錢；要做多大，全看你的本事。'
+  ,'zl.t':'🏮 自立'
+  ,'zl.prog':'自立款 {f}／{n} 兩'
+  ,'zl.lead':'每年五月合帳，東家照交到的回貨分你 {p}% 的紅，存進這裡；也可以把現款挪進來。攢滿了，自己的招牌就掛得起來。'
+  ,'zl.move.t':'現款轉自立款'
+  ,'zl.move.q':'挪 {v} 兩進自立款'
+  ,'zl.move.none':'現款不到 {s} 兩，挪不了。'
+  ,'zl.move.warn':'放進自立款就不能再取出來周轉，請謹慎。'
+  ,'zl.move.btn':'挪進自立款'
+  ,'zl.st.short':'還差 {v} 兩。攢滿以後，五月合帳完就能自立。'
+  ,'zl.st.full':'自立款攢滿了。五月合帳完就能自立（自立的做法還在準備中）。'
 };
 /** 取按鈕／選項文字，並代入 {變數}。 */
 function UT(key,vars){
@@ -5988,6 +5999,7 @@ const MSG_TXT={
   ,'krush.done':'🔥 急單當場成交！交付 {a}，換得 {b}。'
   ,'krush.gone':'你忙別的事去了，{n}等不及，另找別家。',
   'bj.corveeLocked':'人已經出工了，下個月上旬才能換。','bj.corveeBusy':'這人手上有事，派不出去。','bj.corveeFull':'這個月的人數已經派足了。','gy.picked':'挑了{n}。','gy.noRace':'頭市照開市的先後各談各的，不能跟同業搶。','gy.notMine':'頭市只能談自己挑到的俄商。'
+  ,'zl.moved':'{v} 兩現款挪進了自立款。'
 };
 /** 取訊息並代入 {變數}。 */
 function MSG(key,vars){
@@ -6461,6 +6473,8 @@ const NEWS_TXT={
   "lz.cardsBoss":"📮【東家】東家聽說你在鋪裡跟夥計聚賭，來信責備。",
   "lz.debtRepaid":"🐎【蒙古商人】{n}請你作客，席間當場還了一筆欠貨。",
   "gy.passAuto":"🏮【開市選商】這一輪你沒有挑，算放棄，後面的字號接著挑。",
+  "zl.div":"🏮【分紅】合帳完，東家分了紅利 {v} 兩，存進你的自立款。",
+  "zl.full":"🏮【自立款】自立的本錢攢滿了。口外的世道，也快要變了。",
   "gy.review":"⚖️【八甲例會】檢討破行規：{n}上一季跌破公議價，受罰，今年不能參選甲首。"
 };
 /** 取新聞文字並代入 {變數}；同時記下「文字→新聞鍵」，讓旬報、大事簿依鍵分類（newsKey）。 */
@@ -6484,7 +6498,7 @@ const NEWS_FMT={head:/^[^【]*【[^】]*】/,tagEnd:/^[^】]*】/,paren:/（[^�
  *  NEWS_HIDE：旬報「本旬大事」不重列（另有卡片或來訪視窗）。NEWS_MOVE：旬報優先列出的人事異動。
  *  NEWS_SEA／NEWS_LAND：年酒上優先由船長／押運開口的話題。 */
 const NEWS_CAT={
-  firm:["of.forget","mv.agree","mv.cancel","mv.void.dead","mv.void.jail","mv.void.enemy","mv.void.gone","mv.expire","mv.lastTurn","mv.arrive","mv.arriveSys","mv.yearRoad","mv.gmOut","of.meet","kake.unlock","kake.unlockMine","branch.open","branch.closed","relief.soup","sev.quit","sev.poached","newGame.1","chief.uneasy","empTick.1","charity.1","smugTick.5","enemy.introQuit","kya.piaoGrant","kya.piaoJoin","pc.arrive","ltr.sent","ltr.reply","ltr.auditOk","ltr.auditBon","ltr.auditShort","ltr.period","boss.block","lang.jr","lang.staff","kya.rentEnd"],
+  firm:["zl.div","zl.full","of.forget","mv.agree","mv.cancel","mv.void.dead","mv.void.jail","mv.void.enemy","mv.void.gone","mv.expire","mv.lastTurn","mv.arrive","mv.arriveSys","mv.yearRoad","mv.gmOut","of.meet","kake.unlock","kake.unlockMine","branch.open","branch.closed","relief.soup","sev.quit","sev.poached","newGame.1","chief.uneasy","empTick.1","charity.1","smugTick.5","enemy.introQuit","kya.piaoGrant","kya.piaoJoin","pc.arrive","ltr.sent","ltr.reply","ltr.auditOk","ltr.auditBon","ltr.auditShort","ltr.period","boss.block","lang.jr","lang.staff","kya.rentEnd"],
   market:["rhu.offer","rhu.addDone","rhu.addEmb","era.to1","era.to2","rhu.embStart","rhu.embEnd","rhu.caught","rhu.decay","rhu.licExp","daimyo.pass","rival.heir","rival.heirF","rivalDump","luxDry","luxBurst","setEv.3","setEv.6","setEv.8","setEv.9","rival.good","rival.bad","rival.bad.fire","rival.bad.theft","rival.bad.wreck","kya.openSeason","kya.nextBatch","kya.closeSeason","kya.mgSeason","kya.mgVoid","kya.rushNew","kya.rushNewHold","kya.rushExp","kya.debtShort","kya.debtPaid","pc.arriveZ","zjk.pub","zjk.close","zjk.sent","kya.debtVisit","kya.bzStart","kya.bzDumpEnd","kya.bzEnd","kya.debtDun","jr.depart","jr.departNoChief","jr.back","kya.done","kya.void","kya.beaten","troupe.come","cityTick.1","cara.go","cara.arrive","kr.back","lang.mer"],
   disaster:["bandit.home.sea","bandit.home.land","bandit.smugRobbed","holdTheft.1","holdTheft.2","holdTheft.3","setEv.1","setEv.2","setEv.4","setEv.5","thieves.2","invUpkeep.1","riot.1","tea.spoil","tea.scrap","cara.summer"],
   official:["works.roadOk","urge.start","urge.end","urge.push","urge.refuse","urge.kyusaiDone","works.portOk","works.kokuOk","extort.report.fall","extort.report.stay","ronin.appoint","ronin.promote","bandit.quelled.sea","bandit.quelled.land","relief.import","relief.build","inspection.2","inspection.3","officialFall.1","officialFall.2","officialFall.3","peopleMove.official","officialExtort.1","regionTick.1","appGrant.1","tribute.ok","tribute.fail","kr.permitExp"],
@@ -6492,7 +6506,7 @@ const NEWS_CAT={
   family:["wife.left","wife.bullyOut","marry.1","yearTick.2","yearTick.3","yearTick.4","yearTick.5","yearTick.6","ransom.1"]
 };
 const NEWS_HIDE=["kya.debtShort","kya.debtPaid","kya.debtVisit","kya.debtDun","rush.bust","inspectTick.1","inspectResolve.2","xgoodsTick.1","xgoodsTick.2","fr.lend.news","fr.swap.news"];
-const NEWS_MOVE=["era.to1","era.to2","rhu.embStart","rhu.embEnd","kya.bzStart","kya.bzDumpEnd","kya.bzEnd","peopleMove.official","peopleMove.residence","drift.leave","troupe.come","cityTick.1","kya.openSeason","kya.nextBatch","kya.closeSeason","kya.piaoGrant","kya.piaoJoin","pc.arrive","ltr.reply","ltr.auditOk","ltr.auditBon","ltr.auditShort","ltr.period","tea.spoil","tea.scrap","cara.summer","kr.permitExp"];
+const NEWS_MOVE=["zl.div","zl.full","era.to1","era.to2","rhu.embStart","rhu.embEnd","kya.bzStart","kya.bzDumpEnd","kya.bzEnd","peopleMove.official","peopleMove.residence","drift.leave","troupe.come","cityTick.1","kya.openSeason","kya.nextBatch","kya.closeSeason","kya.piaoGrant","kya.piaoJoin","pc.arrive","ltr.reply","ltr.auditOk","ltr.auditBon","ltr.auditShort","ltr.period","tea.spoil","tea.scrap","cara.summer","kr.permitExp"];
 const NEWS_SEA=["setEv.4","smugTick.2","regionHeld.2"];
 const NEWS_LAND=["regionHeld.1"];
 const NEWS_CAT_OF={};Object.entries(NEWS_CAT).forEach(([c,L])=>L.forEach(k=>NEWS_CAT_OF[k]=c));
@@ -6506,6 +6520,8 @@ const NEWS_HIDE_SET=new Set(NEWS_HIDE),NEWS_MOVE_SET=new Set(NEWS_MOVE),NEWS_SEA
  * ===================================================================== */
 const CHANGELOG=[
   {date:'2026年12月12日',items:[
+    '版本升為 0.5，0.3 的存檔照樣能讀。',
+    '東家分頁最下面多了「自立」：看得到自立款攢了多少；每年五月合帳，東家照交到的回貨分紅存進來（晉商二成五、京幫二成）；也能用拉桿把現款一次 500 兩挪進自立款，挪了就拿不回來。自立款攢滿，世道會提早翻轉。',
     '交易大廳拆成三塊：「俄商・洽談中」「俄商・八甲單」「俄商・自由單」，各自一顆大按鈕，按鈕上就看得到在談幾筆、能談幾家。',
   ]},
   {date:'2026年12月11日',items:[
@@ -19631,6 +19647,90 @@ ACT.zjkSend=()=>{
         const L=G.lastRep;if(L&&Array.isArray(L.logs))L.logs=L.logs.map(x=>typeof x==='string'?x.split(o0).join(t):Array.isArray(x)?x.map(y=>y===o0?t:y):x)}
     }
   }catch(e){console.error(e)}
+  return r;
+}}
+
+/* =====================================================================
+ * 07zzzz_zzili.js — 自立區（#169）：自立款、分紅、現款轉自立款、自立款存滿提早轉型
+ *  - 只有晉商、京幫（ODDS.school.<流派>.indep 是數字＝門檻）有；口外商、客幫是獨立商人，沒有。
+ *  - G.zili＝{fund 自立款（兩）, fullSy 存滿後要轉型的開市季年, div{部票年:分紅}}。
+ *  - 分紅：每年五月上旬合帳（letterYearAudit）時，照東家需求的貨物總價值（交到的部分、不超過需求）乘上流派的分紅比例（ODDS.zili.div），放進自立款。
+ *  - 現款轉自立款：東家分頁最下面一張卡，一格 ODDS.zili.step 兩、只能整格，只挪白銀（G.silver），不花行動，只進不出。
+ *  - 自立款存滿：最近的一個開市季（11 月上旬）轉型、再下一個進後期（筆記第四節第 3 點；照 eraTarget 取兩者較早）。
+ *  - 自立本身（五月上旬按自立鈕結算、新字號、舊東家變成張家口訂單，#168）尚未實作，卡上只寫狀態。
+ * ===================================================================== */
+/** 這一幫的自立門檻（兩）；沒有自立的幫回 0。 */
+const zlNeed=()=>{const v=(schCfg()||{}).indep;return typeof v==='number'?v:0};
+/** 有沒有自立區：晉商、京幫，且還沒自立。 */
+const zlOn=()=>!!(G&&!G.indep&&zlNeed()>0);
+function zlState(){if(!G.zili)G.zili={fund:0,div:{}};if(!G.zili.div)G.zili.div={};return G.zili}
+/** 自立款進帳；第一次存滿記下要轉型的開市季年。 */
+function zlAdd(v){
+  const Z=zlState();Z.fund=Math.max(0,Math.round((Z.fund||0)+v));
+  if(Z.fullSy===undefined&&Z.fund>=zlNeed()){
+    Z.fullSy=G.month>=11?G.year+1:G.year;   // 最近的一個 11 月上旬（已過了這一季的開市就算下一季）
+    pushNews(NEWS('zl.full'));
+  }
+}
+/** 存滿提早轉型：轉型期在 fullSy，後期在 fullSy＋1。 */
+{const _t=eraTarget;eraTarget=function(){
+  const t=_t.apply(this,arguments);
+  const Z=G&&G.zili;if(!Z||Z.fullSy===undefined)return t;
+  const sy=eraSeasonYear(),z=sy>=Z.fullSy+1?2:sy>=Z.fullSy?1:0;
+  return Math.max(t,z);
+}}
+/* 五月上旬合帳後分紅 */
+{const _a=letterYearAudit;letterYearAudit=function(){
+  const on=zlOn()&&G.month===5&&G.cycle===1,L=on?letterState():null,py=on?piaoYear()-1:0,was=on&&!!L.settledYr[py];
+  const r=_a.apply(this,arguments);
+  try{
+    if(on&&!was&&L.settledYr[py]&&!G.ended){
+      const Y=(bossState().yr||{})[py],rate=(ODDS.zili.div||{})[G.school]||0;
+      let v=0;if(Y&&Y.need)Object.entries(Y.need).forEach(([k,q])=>{v+=Math.min(q,Y.got[k]||0)*KG[k].val});
+      const d=Math.round(v*rate);
+      zlState().div[py]=d;
+      if(d>0){zlAdd(d);pushNews(NEWS('zl.div',{v:fmt(d)}))}
+    }
+  }catch(e){console.error(e)}
+  return r;
+}}
+/** 拉桿最多幾格。 */
+const zlMaxSteps=()=>Math.floor(Math.max(0,G.silver||0)/ODDS.zili.step);
+function zlCardHtml(){
+  if(!zlOn())return '';
+  const Z=zlState(),need=zlNeed(),f=Z.fund||0,st=ODDS.zili.step,mx=zlMaxSteps(),U=UI.s;
+  const pct=Math.min(100,Math.round(f/need*100));
+  let h='<div class="card" id="zl-card"><b>'+UT('zl.t')+'</b>';
+  h+='<div class="small" style="margin-top:4px">'+UT('zl.prog',{f:fmt(f),n:fmt(need)})+'</div>';
+  h+='<div style="height:8px;background:rgba(0,0,0,.12);border-radius:4px;margin:3px 0 2px;overflow:hidden"><div style="height:100%;width:'+pct+'%;background:#b8860b"></div></div>';
+  h+='<div class="tiny muted">'+UT('zl.lead',{p:Math.round(((ODDS.zili.div||{})[G.school]||0)*100)})+'</div>';
+  // 現款轉自立款
+  h+='<div style="margin-top:6px;padding-top:6px;border-top:1px dashed rgba(0,0,0,.2)"><b class="small">'+UT('zl.move.t')+'</b>';
+  if(mx<1)h+='<div class="tiny" style="margin-top:3px">'+UT('zl.move.none',{s:fmt(st)})+'</div>';
+  else{
+    U.zlQ=clamp(Math.round(U.zlQ===undefined?1:U.zlQ),1,mx);
+    h+='<div class="tiny" style="margin-top:3px" id="zl-q-txt">'+UT('zl.move.q',{v:fmt(U.zlQ*st)})+'</div>';
+    h+=stepRow('<input type="range" id="zl-q" min="1" max="'+mx+'" step="1" value="'+U.zlQ+'" data-chg="zlQ">','zl-q',U.zlQ<=1,U.zlQ>=mx);
+    h+='<div class="notice tiny" style="margin-top:4px">'+UT('zl.move.warn')+'</div>';
+    h+='<button class="pixel-btn btn-gold" style="width:100%;margin-top:4px" data-act="zlMove">'+UT('zl.move.btn')+'</button>';
+  }
+  h+='</div>';
+  // 自立的狀態
+  const left=Math.max(0,need-f);
+  h+='<div class="tiny" style="margin-top:6px;padding-top:6px;border-top:1px dashed rgba(0,0,0,.2)">'+(left>0?UT('zl.st.short',{v:fmt(left)}):UT('zl.st.full'))+'</div>';
+  return h+'</div>';
+}
+CHG.zlQ=el=>{UI.s.zlQ=+el.value||1;const t=document.getElementById('zl-q-txt');if(t)t.textContent=UT('zl.move.q',{v:fmt(UI.s.zlQ*ODDS.zili.step)})};
+ACT.zlMove=()=>{
+  if(!zlOn())return;
+  const mx=zlMaxSteps(),q=clamp(Math.round(UI.s.zlQ||1),0,mx);if(q<=0)return;
+  const v=q*ODDS.zili.step;G.silver-=v;zlAdd(v);UI.s.zlQ=undefined;
+  sfx.coin();toast(MSG('zl.moved',{v:fmt(v)}));save();UI.render();
+};
+/* 東家分頁最下面放自立區 */
+{const _b=renderBoss;renderBoss=function(){
+  const r=_b.apply(this,arguments);
+  try{const h=zlCardHtml(),v=$('#view-boss');if(h&&v)v.insertAdjacentHTML('beforeend',h)}catch(e){console.error(e)}
   return r;
 }}
 
