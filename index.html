@@ -1203,15 +1203,16 @@ const ODDS={
   ,kyaLang:{name:'外語（07zz_enlist.js，續七十二）：開局有幾位清國商人會俄語（可延攬）；每年一月上旬幾位清國商人自己學會蒙語或俄語；鋪內不會蒙語的夥計每年一月上旬學會的機率（第二年起每年至少一位）；小管帳當滿幾旬學會俄語',startRu:[2,4],yearMer:[3,5],staffMg:0.1,jrTurns:24}
   ,kyaTea:{name:'細茶的時效（07zzzc_boss.js，續七十一、七十四）：會變質的茶（只有細茶；磚茶不設保存期限）；哪幾個月受潮變質、每旬損幾成；哪個月上旬剩下的全部報廢；哪幾個月推進前提醒（每月一次）；磚茶轉茶帖的折扣（照磚茶的草原價）',keys:['fineTea'],spoil:[5],per:0.3,scrap:6,warn:[4,5],toTieh:0.9}
   ,zili:{name:'自立區（07zzzz_zzili.js，#168、#169）：step＝現款轉自立款一格幾兩（只能整格、只挪白銀、不花行動、只進不出）；div＝五月合帳的分紅比例（照東家需求的貨物總價值，交到的部分）；門檻在 school.<流派>.indep',step:500,div:{jin:0.25,jing:0.2}}
-  ,kyaRhu:{name:'大黃（07zzze_rhubarb.js，#155、#156、#158，數字暫定）：俄方邊界委員會（#165 起取代大黃局）的官價（盧布，只收上、中等）與時期倍數（前期、轉型期、後期，官價慢慢下滑）；大黃特許（邊界專員的請託，一年一張、五月換新）花多少盧布、一年准賣幾箱；放久掉一等：每月上旬照月份掉幾成（上→中、中→下；夏天受潮多），倉儲方向、大倉、櫃夥一樣能減；西路蒙古商人：單子的茶帖值、要哪些貨與出現機率、收貨時的算法倍數（洋貨算得寬、磚茶算得緊）、賣錦紋大黃的機率',
-    official:{rhuTop:30,herb:15},eraMul:[1,0.9,0.8],lic:{fee:50,quota:120},
+  ,kyaRhu:{name:'大黃（07zzze_rhubarb.js，#155、#156、#158，數字暫定）：俄方邊界委員會（#165 起取代大黃局）的官價（盧布，只收上、中等）與時期倍數（前期、轉型期、後期，官價慢慢下滑）；大黃票（#171 起改由清方核發：章京 fee 兩、掌案筆帖式 fee4 兩，一年一張、五月換新）、一年准賣幾箱；放久掉一等：每月上旬照月份掉幾成（上→中、中→下；夏天受潮多），倉儲方向、大倉、櫃夥一樣能減；西路蒙古商人：單子的茶帖值、要哪些貨與出現機率、收貨時的算法倍數（洋貨算得寬、磚茶算得緊）、賣錦紋大黃的機率',
+    official:{rhuTop:30,herb:15},eraMul:[1,0.9,0.8],lic:{fee:200,fee4:300,quota:120},
     decay:{per:{6:0.12,7:0.15,8:0.12},other:0.04},
     west:{v:[150,350],wants:[['woolen',0.9],['hardware',0.7],['brickTea',0.4]],payMul:{woolen:1.8,hardware:1.8,brickTea:0.6,fineTea:0.6},topP:0.4},
     /* 第二輪（#159，#165 改寫）：add＝附單（自由單掛附單的機率、箱數、價＝官價的幾成、黃渣每箱幾盧布）；
        offer＝禁運時俄國官員私下來買（每旬機率、好感門檻、箱數、價＝官價的幾倍、黃渣價、成交後好感加多少）；
        qing＝清方查私（基準、每箱加、上限、清國官員最高好感每 100 減多少、罰銀＝貨值照同業行市基準價的幾倍）；heardP＝沒被查到也傳到東家耳中的機率；
        emb＝禁運：每月上旬擲一次的機率、第幾年起、兩次之間至少隔幾旬、持續幾旬 */
-    add:{p:0.5,n:[1,10],mul:0.6,low:4},
+    add:{p:0,n:[1,10],mul:0.6,low:4},   // #170 起不再掛附單（p＝0），只留給舊存檔裡已開談的附單結帳
+    low:{n:[5,15],price:4.5,cd:4},   // #170：黃渣請託（通事與書記）：一次收幾箱（照倉裡有的）、每箱幾盧布、冷卻幾旬；禁運時停
     offer:{p:0.25,aff:30,n:[5,20],mul:2,low:8,affGain:3},
     qing:{base:0.1,per:0.002,max:0.7,offAff:0.15,fine:1.0},
     heardP:0.25,
@@ -3559,6 +3560,7 @@ const UI_TXT={
   'fav.qPiao.d':'備市時（五月到十月）託他代請一張部票，下一旬就核下來。花費連同票費與各處打點：筆帖式經手 {fee} 兩，章京親自辦只要 {fee2} 兩。一年可以請好幾張，一次一張。',
   'qfav.piao':'付了票費連同打點 {a} 兩，部票下一旬核下。',
   'spend.piao':'部票與打點',
+  'spend.rhuLic':'大黃票規費',
   'fav.mono5':'專賣株（一月）',
   'fav.mono5.d':'付 5,000 兩：挑一項有交易許可的本業貨，三旬內本城只有你能賣，進貨上限加倍；全城的需求都要靠你供應。',
   'fav.mono6':'專賣株（一季）',
@@ -4819,7 +4821,7 @@ const UI_TXT={
   'cm.tab.ruFree':'📦 俄商・自由單',
   'kt.lead.talk':'你跟同業正在跟俄商談的生意都在這裡：看進度、看臉色，同業談的也能插手競談。',
   'kt.lead.bj':'八甲單是茶、布換皮，歸八甲管，價錢照公議；要有自己的部票、入了八甲才能談。開市第一批先由八甲各家輪流選商。',
-  'kt.lead.free':'八甲單以外的都是自由單：收購單收粗皮、牛羊付盧布，洋貨單拿呢布、五金或盧布換口內貨；有的掛著附單順便收大黃。開市第一批誰都能談，之後要好感 30。',
+  'kt.lead.free':'八甲單以外的都是自由單：收購單收粗皮、牛羊付盧布，洋貨單拿呢布、五金或盧布換口內貨；大黃是俄國官方專營，俄商不收。開市第一批誰都能談，之後要好感 30。',
   'kt.invLine':'倉裡：{g}　茶帖 {t}　盧布 {r}',
   'kt.talkTag':'你 {a}／同業 {b}',
   'kt.canTag':'可談 {n}',
@@ -4829,14 +4831,14 @@ const UI_TXT={
   'rhu.tag':'今年還能賣 {n} 箱',
   'rhu.tagNone':'沒有特許',
   'rhu.title':'俄方邊界委員會',
-  'rhu.lead':'俄方的邊界委員會照官價收錦紋大黃與大黃，當場付盧布；價錢穩，一年收多少看你手上的「大黃特許」。每次交割花 1 行動。黃渣委員會不收，可以掛在俄商自由單的附單裡賣。朝廷下令禁運時停收。',
-  'rhu.licHas':'📜 今年有大黃特許：還能賣 <b>{n}</b> 箱（一年 {q} 箱，五月換新）。',
-  'rhu.licNone':'📜 還沒有大黃特許。到俄國官商那裡拜訪邊界專員，請託「大黃特許」才能賣。',
+  'rhu.lead':'俄方的邊界委員會照官價收錦紋大黃與大黃，當場付盧布；價錢穩，一年收多少看你手上的「大黃票」。每次交割花 1 行動。黃渣委員會不收，可以託通事與書記收去。朝廷下令禁運時停收。',
+  'rhu.licHas':'📜 今年有大黃票：還能賣 <b>{n}</b> 箱（一年 {q} 箱，五月換新）。',
+  'rhu.licNone':'📜 還沒有大黃票。到清國官商那裡拜訪章京或掌案筆帖式，請託「大黃票」才能賣。',
   'rhu.row':'{g}　官價 {p} 盧布／箱　手上 {h} {u}　交 <b>{q}</b> {u}',
-  'rhu.lowNo':'{g}成色太差，委員會不收；俄商自由單的附單會收，也能賣給同行。',
+  'rhu.lowNo':'{g}成色太差，委員會不收；可以向俄方的通事與書記請託收去，也能賣給同行。',
   'rhu.sellBtn':'交割：{q} 箱，拿 {r} 盧布',
   'rhu.sellNone':'交割（先拉要交的大黃）',
-  'rhu.licGot':'邊界專員點了頭，發下大黃特許，花了 {a} 盧布；今年委員會收你 {q} 箱。',
+  'rhu.licGot':'衙門核下大黃票，規費連同打點花了 {a} 兩；今年准你賣 {q} 箱給委員會。',
   'rhu.decayLine':'{a}掉成{b} {n} 箱',
   'rhu.tagEmb':'禁運中',
   'rhu.tagOffer':'有官員私下來問',
@@ -4846,7 +4848,7 @@ const UI_TXT={
   'rhu.offerNo':'回絕',
   'rhu.offerDone':'{g}悄悄交給了「{n}」，拿到 {r} 盧布。',
   'rhu.offerCaught':'{g}送到一半就出事了。',
-  'rhu.embBanner':'🚫 朝廷下令大黃禁運，委員會停收、附單作罷；還要 {n} 旬才解禁。認識的俄國官員可能私下來買，那就是走私。',
+  'rhu.embBanner':'🚫 朝廷下令大黃禁運，委員會停收，書記也不收黃渣；還要 {n} 旬才解禁。認識的俄國官員可能私下來買，那就是走私。',
   'rhu.heard':'這事傳到張家口：東家不准走私，下封信少一格可寫。',
   'rhu.qingCaught':'清國的人盯上了：禁運期間私運大黃，貨沒收，罰銀 {f} 兩。',
   'rhu.privBoss':'東家不准走私；傳到張家口，下封信要少一格。',
@@ -4966,8 +4968,11 @@ const UI_TXT={
   ,'fav.qPass':'口外小票'
   ,'fav.qPass.d':'章京批一張口外小票，派人去庫倫、額爾德尼召就是正當買賣。每年五月換新，打點約 {fee} 兩。'
   ,'fav.ruPass':'俄國路票'
-  ,'fav.rhuLic':'大黃特許'
-  ,'fav.rhuLic.d':'讓邊界委員會收你的錦紋大黃與大黃，一年 {q} 箱，花 {fee} 盧布；每年五月換新。'
+  ,'fav.rhuLow':'收黃渣'
+  ,'fav.rhuLow.d':'託書記把你的黃渣收去，混進二等交給委員會；一次收 {n} 箱，每箱約 {p} 盧布。禁運時不收。'
+  ,'rhu.lowGot':'書記收了 {q} 箱黃渣，給你 {r} 盧布。'
+  ,'fav.rhuLic':'大黃票'
+  ,'fav.rhuLic.d':'清國准你把錦紋大黃與大黃賣給俄方委員會，一年 {q} 箱；章京親自辦 {fee} 兩，掌案筆帖式經手 {fee4} 兩。每年五月換新，禁運時不發。'
   ,'fav.ruPass.d':'邊界專員發一張越境路票，一年能合法派 {n} 趟去俄國城。每年五月換新，花 {fee} 盧布。'
   ,'spend.route':'組商隊、許可與罰銀'
   ,'spend.yard':'院子裡等候的商隊'
@@ -5081,7 +5086,7 @@ const UI_TXT={
   ,'wk.g13.t':'🌟 知名度'
   ,'wk.g13':'知名度是城裡同業、俄商、官員、蒙古人對你的看法。成交、皮運回張家口、領部票、入八甲、拜會官員都會漲，越高越難漲。知名度不夠，位高的官員不見你。\n十月下旬的例會改選〔甲首〕，候選的多半是名望最高的兩家。'
   ,'wk.g15.t':'🌿 大黃'
-  ,'wk.g15':'〔大黃〕是第三條路：量小、價高、受官府管。\n大黃從西路來：〔西路商人〕帶進城，他們要〔洋貨〕，拿呢布、五金去換最划算，拿茶去換就吃虧；也可以派商隊私闖烏里雅蘇台、科布多去收。\n大黃賣給俄方的〔邊界委員會〕，照官價付盧布，要先請到〔大黃特許〕；黃渣委員會不收。\n俄商的自由單有時掛著附單，順便收一點大黃，三等都收，只是價錢差。\n朝廷偶爾下令〔禁運〕：委員會停收、附單作罷，認識的俄國官員可能私下來買，價錢好，但這是走私，清國的人會查；有東家的話，東家不准走私。\n盧布到俄國城買洋貨，洋貨跟西路商人換大黃，大黃再賣給委員會換回盧布——起步時一趟本錢兩三百，回來三四百。'
+  ,'wk.g15':'〔大黃〕是第三條路：量小、價高、受官府管。\n大黃從西路來：〔西路商人〕帶進城，他們要〔洋貨〕，拿呢布、五金去換最划算，拿茶去換就吃虧；也可以派商隊私闖烏里雅蘇台、科布多去收。\n大黃賣給俄方的〔邊界委員會〕，照官價付盧布，要先請到〔大黃票〕；黃渣委員會不收，可以向俄方的通事與書記請託，他們收去混進二等交差，價錢低。大黃是俄國官方〔專營〕，俄商不收。\n朝廷偶爾下令〔禁運〕：委員會停收，書記也不收黃渣，認識的俄國官員可能私下來買，價錢好，但這是走私，清國的人會查；有東家的話，東家不准走私。\n盧布到俄國城買洋貨，洋貨跟西路商人換大黃，大黃再賣給委員會換回盧布——起步時一趟本錢兩三百，回來三四百。'
   ,'wk.g16.t':'🌐 茶與洋貨：世道的變化'
   ,'wk.g16':'〔世道〕分三段：前期、轉型期、後期，都在十一月開市時換。茶路和洋貨兩條路一直都在，只是此消彼長。\n前期，俄商的單子八九成是茶換皮；轉型期剩六七成，後期只剩四五成。其餘是收購單（收生皮與粗毛、牛羊，付盧布）與洋貨的單子（收綢布、大黃雜貨，換呢布、五金或盧布）。茶單不論哪一期都歸〔八甲〕管。\n茶價跟著往下掉，俄國三座城的洋貨越來越多，草原上也出現大商人。有東家的話，東家前期不收洋貨，轉型期起要的皮減半、改要呢布、五金，後期洋貨佔八成。\n晉商、京幫、客幫到第四年冬天才轉型、第五年冬天進後期；口外商一到任就是轉型期。'
   ,'wk.g14.t':'⚠️ 風險與官府'
@@ -5127,7 +5132,7 @@ const UI_TXT={
   ,'wk.k.cloth':'粗細布疋，換皮有八甲的公價；蒙古人做衣裳、包貨都用得上。'
   ,'wk.k.rhuTop':'上等的錦紋大黃，切面有花紋，西藏、青海的駝隊運到烏里雅蘇台、科布多，量少。邊界委員會照官價收。'
   ,'wk.k.herb':'中等的大黃。邊界委員會照官價收；張家口也捎得來一點。'
-  ,'wk.k.rhuLow':'下等的碎渣，邊界委員會不收；俄商自由單的附單會收，蒙古人、同行也收。'
+  ,'wk.k.rhuLow':'下等的碎渣，邊界委員會不收；俄方的通事與書記可以請託收去（禁運時不收），蒙古人、同行也收。'
   ,'wk.k.sundry':'煙、糖、瓷器、小百貨，便宜又佔位，多半拿來湊單、送禮。'
   ,'wk.k.foxSable':'紅狐皮與貂皮，皮貨裡最貴。京幫的東家只要這一種。'
   ,'wk.k.squirrel':'灰鼠皮，皮貨的大宗；晉商的東家要得最多。'
@@ -5143,11 +5148,12 @@ const UI_TXT={
   ,'gl.小管帳':'跟在大管帳身邊學的人，滿二十四旬學會俄語，才能升大管帳。'
   ,'gl.口外小票':'恰克圖章京發的許可，有了才能派商隊去庫倫、額爾德尼召。'
   ,'gl.大黃':'西藏、青海出的藥材，分錦紋大黃、大黃、黃渣三等，成色一看就知道；放久了受潮生蟲會掉一等。'
-  ,'gl.邊界委員會':'俄方收大黃的官署，照官價付盧布，價錢穩；只收錦紋大黃與大黃，要有大黃特許，朝廷禁運時停收。在交易分頁。'
-  ,'gl.大黃特許':'邊界專員發的許可，一年准你賣多少箱給邊界委員會；跟部票一樣每年五月換新。'
+  ,'gl.專營':'大黃在俄國由官方獨家收購，俄商不准私收；只能賣給邊界委員會，黃渣則由低階書記私下收去。'
+  ,'gl.邊界委員會':'俄方收大黃的官署，照官價付盧布，價錢穩；只收錦紋大黃與大黃，要有大黃票，朝廷禁運時停收。在交易分頁。'
+  ,'gl.大黃票':'清國衙門發的大黃出口許可，章京、掌案筆帖式都能辦；一年准你賣多少箱給俄方邊界委員會，跟部票一樣每年五月換新。'
   ,'gl.西路商人':'從烏里雅蘇台、科布多那邊來的蒙古商人，每批一兩位，帶大黃進城，要的是呢布、五金這些洋貨。'
   ,'gl.洋貨':'俄國的輕工業品：呢布、五金。俄國三座城買得到，西路商人、後來的東家與草原大商人都要。'
-  ,'gl.禁運':'朝廷偶爾下令大黃不准賣給俄國，一兩季才解禁；這段時間委員會停收、附單作罷，認識的俄國官員可能私下來買，那就是走私，清國的人會查。'
+  ,'gl.禁運':'朝廷偶爾下令大黃不准賣給俄國，一兩季才解禁；這段時間委員會停收、書記也不收黃渣，三等大黃都只能等認識的俄國官員私下來買，那就是走私，清國的人會查。'
   ,'gl.世道':'茶與洋貨兩條路此消彼長：開頭幾年茶是金字招牌，之後俄商的茶單越來越少、洋貨越來越吃香。開市時世道會變，消息會告訴你。'
   ,'ppl.cause.fired':'{a}，因連年未能交齊東家要的回貨，遭總號辭退返鄉。'
   ,'ltr.cardHead':'✉️ 給東家寫信'
@@ -5435,7 +5441,7 @@ const UI_TXT={
   'intro.kou.t5':'洋貨與大黃',
   'intro.kou.p5':'西路的蒙古商人帶著大黃進城，他們要的是呢布、五金，拿茶去換就吃虧。\n大黃賣給俄方的邊界委員會換盧布，盧布再到俄國的城裡買洋貨——這是你最熟的一圈。俄商的自由單有時也順便收一點大黃。',
   'intro.kou.t6':'八月到任',
-  'intro.kou.p6':'你八月到，離開市還有三個月。先去拜會蒙古的官員與商人——他們跟你是自己人，交情來得快。\n再去請〔俄國路票〕、找邊界專員請大黃特許，盧布才有地方花、大黃才有地方賣。',
+  'intro.kou.p6':'你八月到，離開市還有三個月。先去拜會蒙古的官員與商人——他們跟你是自己人，交情來得快。\n再去請〔俄國路票〕、找章京請大黃票，盧布才有地方花、大黃才有地方賣。',
   'intro.kou.t7':'沒有人替你作主',
   'intro.kou.p7':'沒有東家催你交差，也沒有人保你不賠。\n要做多大，全看你的本事。',
   'intro.ke.t1':'口外事情',
@@ -5978,9 +5984,10 @@ const MSG_TXT={
   ,'kr.sent':'{r}「{n}」往【{c}】去了，來回約 {d} 旬。'
   ,'kr.sentSmug':'{r}「{n}」悄悄往【{c}】去了，來回約 {d} 旬。'
   ,'kr.permitHeld':'今年的許可已經在手上了。'
-  ,'rhu.licHeld':'今年的大黃特許已經在手上了。'
-  ,'rhu.licFee':'大黃特許要 {a} 盧布，手上不夠。'
-  ,'rhu.noLic':'沒有大黃特許，委員會不收。'
+  ,'rhu.licHeld':'今年的大黃票已經在手上了。'
+  ,'rhu.licFee':'大黃票要 {a} 兩，手上不夠。'
+  ,'rhu.licEmb':'朝廷正在禁運大黃，衙門不發大黃票。'
+  ,'rhu.noLic':'沒有大黃票，委員會不收。'
   ,'rhu.overQuota':'今年的特許只剩 {n} 箱。'
   ,'rhu.sold':'邊界委員會收下 {g}，付了 {r} 盧布。'
   ,'rhu.embClosed':'禁運期間，委員會不收。'
@@ -6000,6 +6007,8 @@ const MSG_TXT={
   ,'krush.gone':'你忙別的事去了，{n}等不及，另找別家。',
   'bj.corveeLocked':'人已經出工了，下個月上旬才能換。','bj.corveeBusy':'這人手上有事，派不出去。','bj.corveeFull':'這個月的人數已經派足了。','gy.picked':'挑了{n}。','gy.noRace':'頭市照開市的先後各談各的，不能跟同業搶。','gy.notMine':'頭市只能談自己挑到的俄商。'
   ,'zl.moved':'{v} 兩現款挪進了自立款。'
+  ,'rhu.lowEmb':'禁運期間委員會停收，書記也沒處混貨，不收黃渣。'
+  ,'rhu.lowNone':'倉裡沒有黃渣。'
 };
 /** 取訊息並代入 {變數}。 */
 function MSG(key,vars){
@@ -6427,10 +6436,10 @@ const NEWS_TXT={
   'kr.late':'🐫【商路】「{n}」往【{c}】的路上耽擱了，要晚 {d} 旬回來。',
   'tea.spoil':'🍵【貨棧】天暖受潮，茶葉變了味，損了 {g}。',
   'rhu.decay':'🌿【貨棧】大黃放久了，受潮生蟲，{g}。',
-  'rhu.licExp':'📜 去年的大黃特許到期了，要再賣給邊界委員會得重新請託。',
+  'rhu.licExp':'📜 去年的大黃票到期了，要再賣給邊界委員會得重新請託。',
   'era.to1':'🌐【世道】今年開市，俄商的茶單少了，收粗皮、牲口的單子和洋貨買賣多了起來；茶價往下走，東家也開始要呢布、五金。',
   'era.to2':'🌐【世道】茶徹底不值錢了：俄商的茶單只剩四五成，俄國城裡洋貨要多少有多少，草原上的大商人也搶著要。',
-  'rhu.embStart':'🚫【禁運】朝廷下令大黃禁運，邊界委員會停收、附單作罷，約 {n} 旬後才解禁；認識的俄國官員可能私下來買。',
+  'rhu.embStart':'🚫【禁運】朝廷下令大黃禁運，邊界委員會停收，書記也不收黃渣，約 {n} 旬後才解禁；認識的俄國官員可能私下來買。',
   'rhu.embEnd':'🌿【禁運】大黃解禁了，邊界委員會照常收貨。',
   'rhu.offer':'🤫【大黃】「{n}」私下來問，想買大黃 {q} 箱；到交易分頁的邊界委員會看看，只等這一旬。',
   'rhu.addDone':'🌿【附單】「{n}」順便收了{g}，付 {r} 盧布。',
@@ -6519,6 +6528,11 @@ const NEWS_HIDE_SET=new Set(NEWS_HIDE),NEWS_MOVE_SET=new Set(NEWS_MOVE),NEWS_SEA
  *  每次送出新版時，在最上面加一筆當天的更新內容；同一天併進同一筆。
  * ===================================================================== */
 const CHANGELOG=[
+  {date:'2026年12月13日',items:[
+    '大黃改為俄國官方專營：俄商不再收大黃，自由單也沒有附單了；錦紋大黃、大黃照舊賣給邊界委員會。',
+    '大黃特許改由清國衙門核發，改稱「大黃票」：找章京或掌案筆帖式請託，付白銀，章京親自辦比較便宜；禁運時不發。',
+    '黃渣可以向俄方的通事與書記請託收去，一次收幾箱、價錢不高；禁運時書記也不收，只能等官員私下來買。',
+  ]},
   {date:'2026年12月12日',items:[
     '版本升為 0.5，0.3 的存檔照樣能讀。',
     '東家分頁最下面多了「自立」：看得到自立款攢了多少；每年五月合帳，東家照交到的回貨分紅存進來（晉商二成五、京幫二成）；也能用拉桿把現款一次 500 兩挪進自立款，挪了就拿不回來。自立款攢滿，世道會提早翻轉。',
@@ -15178,7 +15192,7 @@ function kyaRollRu(key){
       return {cid:c.id,big,kind:'bj',want,shares:[['squirrel',1-fox],['foxSable',fox]],fairV:Vw,bottomV:Vw*pf,openF:open};
     }
     const V=T.freeV[0]+rd()*(T.freeV[1]-T.freeV[0]);
-    const want=kyaSplit(V,[['sundry',0.6],[rd()<0.5?'silk':'cloth',0.4]],'ru'),Vw=kyaVal(want,'ru');   // 自由單不收大黃，大黃改走附單（#165）
+    const want=kyaSplit(V,[['sundry',0.6],[rd()<0.5?'silk':'cloth',0.4]],'ru'),Vw=kyaVal(want,'ru');   // 自由單不收大黃（#165；#170 起大黃是俄國官方專營，附單也拿掉）
     return {cid:c.id,big:false,kind:'free',want,quotes:['woolen','hardware','ruble'],fairV:Vw,bottomV:Vw*pf,openF:open};
   };
   K.prevRu=K.ru.map(m=>m.cid);
@@ -16441,7 +16455,7 @@ renderMarket=function(){
  *  - 貨：錦紋大黃 rhuTop（上等）、大黃 herb（中等，沿用舊「藥材」的鍵）、黃渣 rhuLow（下等），表在 07zzz_trade.js 的 KG。
  *  - 西路蒙古商人：07zzz_trade.js 的 KYA_MG_CATS（west）與 kyaRollMgWest；本檔替舊存檔補人（rhuAddWest）。
  *  - 俄方邊界委員會（#165 起取代「大黃局」）：交易分頁第四個大按鈕（07zzzd_citymkt.js 的 renderMarket 呼叫 rhuBureauHtml）；只收上、中等，付盧布，
- *    一年的量看「大黃特許」（邊界專員的請託；跟口外小票、俄國路票一樣跟著部票年，五月換新）。
+ *    一年的量看「大黃票」（#171 起由清方章京、掌案筆帖式核發，付白銀；跟口外小票、俄國路票一樣跟著部票年，五月換新）。
  *  - 放久掉一等：每月上旬照 ODDS.kyaRhu.decay 掉成色（中→下先算、再上→中），夏天多；八甲倉儲方向、大倉、櫃夥一樣減（bjLossMul）。
  *  - 存檔 G.rhu={lic:部票年|null,used:{部票年:箱數},exp:部票年,emb:{s,e,last},offer:{cid,n,t}|null}；數值 ODDS.kyaRhu；文字 01e 的 rhu.*、kt.rhuAdd*、fav.rhuLic*，01f 的 rhu.*，01g 的 rhu.*。
  *  第二輪（#159，#165 改寫）：
@@ -16449,6 +16463,7 @@ renderMarket=function(){
  *    （rhuPostRoll 掛單並保證每批至少一張自由單、一張沒同業搶；rhuAddSheet／rhuAddTake／包 kyaSettle）。#159 的「私下賣給俄商」與俄方查私、禁止交易都拿掉了。
  *  - 清方大黃禁運：每月上旬擲（rhuEmbTick），持續一兩季；期間委員會停收、附單作罷，認識的俄國官員（好感夠）會私下來買（rhuOfferRoll／ACT.rhuOffer），
  *    價高但算走私：清方會查（沒收、罰銀），有東家時被查到一定、沒被查到 heardP 機會傳到張家口，信紙多一整格死格（rhuBossHear）。
+ *  #170：大黃是俄國官方專營；附單拿掉（rhuAdd* 只留給舊存檔已開談的附單結帳），黃渣平時用請託賣給通事與書記（REG_FAVOR.rhuLow），禁運時停。
  *  - 尚未做：送錯等級退貨（成色一看就知道，委員會面板只收上、中等，暫不做）。
  * ===================================================================== */
 const RHU_KEYS=['rhuTop','herb','rhuLow'];
@@ -16461,13 +16476,28 @@ const rhuLeft=()=>rhuHasLic()?Math.max(0,RHO().lic.quota-(rhuState().used[rhuPY(
 /** 邊界委員會的官價（盧布）：價穩，只隨時期慢慢往下。 */
 const rhuPrice=k=>Math.round(RHO().official[k]*(RHO().eraMul[typeof krEra==='function'?krEra():0]||1)*10)/10;
 
-/* ---------- 大黃特許（邊界專員，#165） ---------- */
-FAVORS.ru=(FAVORS.ru||[]).concat([{k:'rhuLic',rank:3,pos:['ru_05'],cd:2,name:UT('fav.rhuLic'),desc:UT('fav.rhuLic.d',{fee:fmt(ODDS.kyaRhu.lic.fee),q:fmt(ODDS.kyaRhu.lic.quota)})}]);
+/* ---------- 大黃票（#171 起由清方核發：比照部票，章京、掌案筆帖式都能開，筆帖式經手較貴；付白銀） ---------- */
+/** 大黃票的規費：章京親自辦 fee，掌案筆帖式經手 fee4。 */
+const rhuLicFee=n=>n&&n.pos&&n.pos.rank>=5?RHO().lic.fee:RHO().lic.fee4;
+FAVORS.ru=(FAVORS.ru||[]).filter(f=>f.k!=='rhuLic');
+FAVORS.qing=(FAVORS.qing||[]).concat([{k:'rhuLic',rank:4,pos:['qing_04','qing_05'],qing:true,cd:2,name:UT('fav.rhuLic'),desc:UT('fav.rhuLic.d',{fee:fmt(ODDS.kyaRhu.lic.fee),fee4:fmt(ODDS.kyaRhu.lic.fee4),q:fmt(ODDS.kyaRhu.lic.quota)})}]);
 {const _c=regFavorCheck;regFavorCheck=function(f,n){
-  if(f&&f.k==='rhuLic'){if(rhuHasLic())return MSG('rhu.licHeld');if((G.ruble||0)<RHO().lic.fee)return MSG('rhu.licFee',{a:fmt(RHO().lic.fee)})}
+  if(f&&f.k==='rhuLic'){if(rhuHasLic())return MSG('rhu.licHeld');if(rhuEmbOn())return MSG('rhu.licEmb');const fee=rhuLicFee(n);if((G.silver||0)<fee)return MSG('rhu.licFee',{a:fmt(fee)})}
   return _c.apply(this,arguments);
 }}
-REG_FAVOR.rhuLic=()=>{const f=RHO().lic.fee,S=rhuState();G.ruble-=f;S.lic=rhuPY();S.exp=null;return UT('rhu.licGot',{a:fmt(f),q:fmt(rhuLeft())})};
+REG_FAVOR.rhuLic=n=>{const f=rhuLicFee(n),S=rhuState();payPublic('spend.rhuLic',f);S.lic=rhuPY();S.exp=null;return UT('rhu.licGot',{a:fmt(f),q:fmt(rhuLeft())})};
+
+/* ---------- 黃渣請託（通事與書記，#170）：大黃是俄國官方專營，黃渣委員會不收；低階書記收去混進二等交差，平時能賣，禁運時沒銷路就停 ---------- */
+FAVORS.ru=(FAVORS.ru||[]).concat([{k:'rhuLow',rank:2,pos:['ru_02'],cd:ODDS.kyaRhu.low.cd,name:UT('fav.rhuLow'),desc:UT('fav.rhuLow.d',{n:ODDS.kyaRhu.low.n[0]+'～'+ODDS.kyaRhu.low.n[1],p:cmFmt(ODDS.kyaRhu.low.price)})}]);
+{const _c=regFavorCheck;regFavorCheck=function(f,n){
+  if(f&&f.k==='rhuLow'){if(rhuEmbOn())return MSG('rhu.lowEmb');if((G.kinv.rhuLow||0)<1)return MSG('rhu.lowNone')}
+  return _c.apply(this,arguments);
+}}
+REG_FAVOR.rhuLow=()=>{
+  const L=RHO().low,q=Math.min(Math.floor(G.kinv.rhuLow||0),rint(L.n[0],L.n[1])),r=Math.round(q*L.price);
+  G.kinv.rhuLow-=q;G.ruble=(G.ruble||0)+r;
+  return UT('rhu.lowGot',{q:fmt(q),r:fmt(r)});
+};
 
 /* ---------- 邊界委員會（交易分頁；#165 起取代「大黃局」） ---------- */
 function rhuDraft(){const S=UI.s.rhu||(UI.s.rhu={});RHU_OFF.forEach(k=>{S[k]=Math.max(0,Math.floor(S[k]||0))});return S}
@@ -16575,10 +16605,10 @@ function rhuPostRoll(key){
   }
   const fr=K.ru.filter(isFree);
   if(K.ruRival&&fr.length&&fr.every(d=>K.ruRival[d.cid])){const d=fr.slice().sort((a,b)=>Number(a.big)-Number(b.big))[0];delete K.ruRival[d.cid]}   // 至少一張自己能談、不用跟同業搶
-  fr.forEach(d=>{if(rd()<A.p)d.rhu={n:rint(A.n[0],A.n[1])}});
 }
 /** 俄商卡片上的附單說明。 */
 function rhuAddLine(d){
+  return '';   // #170：附單拿掉，舊存檔的也不顯示
   if(!d||!d.rhu||d.kind==='bj'||d.kind==='mg')return '';
   if(rhuEmbOn())return '<div class="tiny muted">'+UT('kt.rhuAddEmb')+'</div>';
   return '<div class="tiny">'+UT('kt.rhuAdd',{n:d.rhu.n,a:cmFmt(rhuAddPrice('rhuTop')),b:cmFmt(rhuAddPrice('herb')),c:cmFmt(rhuAddPrice('rhuLow'))})+'</div>';
@@ -16587,6 +16617,7 @@ function rhuAddDraft(d){const S=UI.s.kya||{},A=S.rhu||(S.rhu={});RHU_KEYS.forEac
 const rhuAddMax=(d,k)=>{const A=rhuAddDraft(d),other=RHU_KEYS.filter(x=>x!==k).reduce((a,x)=>a+A[x],0);return Math.max(0,Math.min(G.kinv[k]||0,d.rhu.n-other))};
 /** 開談面板裡的附單：三等各拉幾箱，合計不超過這張附單的箱數。 */
 function rhuAddSheet(d){
+  return '';   // #170
   if(!rhuAddOpen(d))return '';
   const A=rhuAddDraft(d);RHU_KEYS.forEach(k=>{A[k]=Math.min(A[k],rhuAddMax(d,k))});
   let h='<div class="pixel-box" style="padding:6px;margin:6px 0"><div class="small bold">'+UT('kt.rhuAddT',{n:d.rhu.n})+'</div>';
@@ -16597,7 +16628,7 @@ function rhuAddSheet(d){
 }
 CHG.kyaRhu=el=>{const S=UI.s.kya,d=S&&kyaDeal(S.cid);if(!d||!d.rhu)return;const A=rhuAddDraft(d),k=el.dataset.k;A[k]=Math.max(0,Math.min(+el.value||0,rhuAddMax(d,k)));refreshSheet()};
 /** 開談時記下附單要交的箱數（成交時才從倉裡拿貨、付盧布）。 */
-function rhuAddTake(d){if(!rhuAddOpen(d))return null;const A=rhuAddDraft(d),o={};RHU_KEYS.forEach(k=>{if(A[k]>0)o[k]=A[k]});return Object.keys(o).length?o:null}
+function rhuAddTake(d){return null;if(!rhuAddOpen(d))return null;const A=rhuAddDraft(d),o={};RHU_KEYS.forEach(k=>{if(A[k]>0)o[k]=A[k]});return Object.keys(o).length?o:null}
 /** 成交：附單照倉裡現有的交（禁運時作罷）。 */
 {const _s=kyaSettle;kyaSettle=function(b){
   const r=_s.apply(this,arguments);
@@ -19484,7 +19515,7 @@ function eraSync(){
 }
 {const _s=kyaSync;kyaSync=function(){try{eraSync()}catch(e){console.error(e)}return _s.apply(this,arguments)}}
 
-/* 每一批俄商排好以後：至少一張自由單、至少一張沒同業搶；自由單掛附單（#165，07zzze_rhubarb.js 的 rhuPostRoll）。放在最外層，前期、轉型期、後期都經過。 */
+/* 每一批俄商排好以後：至少一張自由單、至少一張沒同業搶；#170 起不再掛附單（07zzze_rhubarb.js 的 rhuPostRoll）。放在最外層，前期、轉型期、後期都經過。 */
 {const _r=kyaRollRu;kyaRollRu=function(key){const r=_r.apply(this,arguments);try{if(typeof rhuPostRoll==='function')rhuPostRoll(key)}catch(e){console.error(e)}return r}}
 
 'use strict';
